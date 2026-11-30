@@ -55,39 +55,37 @@ export const ClassroomBenchSet: React.FC<
   return (
     <g>
       <Layer cam={cam} base={base} depth={0.55}>
-        {/* back wall of the classroom (behind the last row) */}
+        {/* back wall of the classroom (behind the last row). Visible window ≈ x 430–1640, y 900–1560 */}
         <rect x={-800} y={300} width={3600} height={1200} fill={wall} />
-        <rect x={-800} y={1170} width={3600} height={330} fill={band} />
-        <rect x={-800} y={1160} width={3600} height={12} fill={shade(band, -0.2)} />
-        {[[-200, 600], [400, 880], [1600, 700]].map(([x, y], i) => (
-          <ellipse key={i} cx={x} cy={y} rx={70 + i * 20} ry={22} fill={shade(wall, -0.18)} opacity={0.3} />
+        <rect x={-800} y={1260} width={3600} height={240} fill={band} />
+        <rect x={-800} y={1250} width={3600} height={12} fill={shade(band, -0.2)} />
+        {[[560, 1000], [1250, 960]].map(([x, y], i) => (
+          <ellipse key={i} cx={x} cy={y} rx={60 + i * 20} ry={18} fill={shade(wall, -0.18)} opacity={0.3} />
         ))}
-        {/* routine chart + map-like poster (no text beyond generic heading) */}
-        <rect x={-120} y={640} width={300} height={380} fill="#fbf6ea" stroke={INK} strokeWidth={2.5} />
-        {Array.from({length: 8}).map((_, i) => (
-          <line key={i} x1={-100} y1={700 + i * 40} x2={160} y2={700 + i * 40} stroke="#9fb3c8" strokeWidth={2} />
+        {/* routine chart (ruled lines only, no invented text) */}
+        <rect x={640} y={930} width={230} height={250} fill="#fbf6ea" stroke={INK} strokeWidth={2.5} />
+        {Array.from({length: 6}).map((_, i) => (
+          <line key={i} x1={655} y1={970 + i * 34} x2={855} y2={970 + i * 34} stroke="#9fb3c8" strokeWidth={2} />
         ))}
-        <rect x={420} y={600} width={420} height={300} fill="#dfe9d6" stroke={INK} strokeWidth={2.5} />
-        <path d="M470,800 q60,-120 140,-60 q60,40 120,-40 q40,-40 60,40 q-40,80 -140,70 q-120,-10 -180,-10Z" fill="#b9cf9a" stroke="#6f8a5a" strokeWidth={2} />
-        {/* side wall with the window (screen right) */}
-        <path d="M1700,250 L2300,40 L2300,1700 L1700,1500Z" fill={shade(wall, -0.08)} stroke={INK} strokeWidth={2.5} />
-        <path d="M1700,1170 L2300,1150 L2300,1700 L1700,1500Z" fill={shade(band, -0.08)} />
+        {/* side wall with the window (screen right; Mithu sits in the window column) */}
+        <path d="M1420,700 L2300,380 L2300,1800 L1420,1500Z" fill={shade(wall, -0.08)} stroke={INK} strokeWidth={2.5} />
+        <path d="M1420,1260 L2300,1220 L2300,1800 L1420,1500Z" fill={shade(band, -0.08)} />
         <clipPath id={`benchWin${uid}`}>
-          <path d="M1780,560 L2200,440 L2200,1070 L1780,1080Z" />
+          <path d="M1480,840 L1960,700 L1960,1230 L1480,1240Z" />
         </clipPath>
-        <path d="M1780,560 L2200,440 L2200,1070 L1780,1080Z" fill={rainy ? '#9aa6ae' : '#cfe6ea'} />
+        <path d="M1480,840 L1960,700 L1960,1230 L1480,1240Z" fill={rainy ? '#9aa6ae' : '#cfe6ea'} />
         <g clipPath={`url(#benchWin${uid})`}>
-          <rect x={1780} y={860} width={420} height={300} fill={rainy ? '#5f7a5c' : '#7fae6a'} />
-          <Tree x={2000} y={1250} s={0.9} seed={12} tint={rainy ? -0.3 : 0} />
-          {rainy ? <Rain x={1780} y={440} w={420} h={640} frame={frame} density={40} opacity={0.75} /> : null}
+          <rect x={1480} y={1060} width={480} height={200} fill={rainy ? '#5f7a5c' : '#7fae6a'} />
+          <Tree x={1760} y={1300} s={0.7} seed={12} tint={rainy ? -0.3 : 0} />
+          {rainy ? <Rain x={1480} y={700} w={480} h={560} frame={frame} density={60} opacity={0.8} /> : null}
         </g>
         {Array.from({length: 6}).map((_, k) => {
           const t = (k + 1) / 7;
-          return <line key={k} x1={1780 + 420 * t} y1={560 - 120 * t} x2={1780 + 420 * t} y2={1080 - 10 * t} stroke="#2d2b2a" strokeWidth={5} />;
+          return <line key={k} x1={1480 + 480 * t} y1={840 - 140 * t} x2={1480 + 480 * t} y2={1240 - 10 * t} stroke="#2d2b2a" strokeWidth={5} />;
         })}
-        <path d="M1780,820 L2200,755" stroke="#2d2b2a" strokeWidth={5} />
-        <path d="M1780,560 L2200,440 L2200,1070 L1780,1080Z" fill="none" stroke="#3f6f6a" strokeWidth={16} />
-        <path d="M1780,560 L2200,440 L2200,1070 L1780,1080Z" fill="none" stroke={INK} strokeWidth={2.5} />
+        <path d="M1480,1040 L1960,965" stroke="#2d2b2a" strokeWidth={5} />
+        <path d="M1480,840 L1960,700 L1960,1230 L1480,1240Z" fill="none" stroke="#3f6f6a" strokeWidth={16} />
+        <path d="M1480,840 L1960,700 L1960,1230 L1480,1240Z" fill="none" stroke={INK} strokeWidth={2.5} />
         {/* floor */}
         <rect x={-800} y={1500} width={3600} height={600} fill="#a59c8c" />
         {Array.from({length: 18}).map((_, i) => (

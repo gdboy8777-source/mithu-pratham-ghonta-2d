@@ -15,7 +15,7 @@ import {BazaarSet, BAZAAR} from '../env/sets/Bazaar';
 import {Character} from '../characters/Character';
 import {POSES, Pose} from '../characters/pose';
 import {MITHU, REHANA, MOU, CLASS_SIR, HEAD_SIR, TEACHER2, NAIM, HASHEM, CUSTOMER_A, CUSTOMER_B, NARRATOR_MOTHER, SUMON} from '../characters/cast';
-import {Book, TeaCup, Kettle} from '../props/Props';
+import {Book, TeaCup, Kettle, SandalPair} from '../props/Props';
 import SHOTS from '../../production/shot_times.json';
 
 const PACK = 'Key-scene board';
@@ -114,7 +114,7 @@ const ROW_BACK = (expr = 'neutral', look = 0) => (
 const NarratorDesk: React.FC<{open?: boolean; text?: string}> = ({open = true, text}) => (
   <g>
     {open ? (
-      <g transform={`translate(${BENCH.narratorX} ${BENCH.deskTop - 4})`}>
+      <g transform={`translate(${BENCH.narratorX} ${BENCH.deskTop - 4}) scale(0.55)`}>
         <path d="M-70,0 L0,-6 L70,0 L66,10 L0,6 L-66,10Z" fill="#fbf6e8" stroke={INK} strokeWidth={2} />
         <line x1={0} y1={-6} x2={0} y2={6} stroke={INK} strokeWidth={1.5} />
         {text ? (
@@ -125,7 +125,8 @@ const NarratorDesk: React.FC<{open?: boolean; text?: string}> = ({open = true, t
       </g>
     ) : null}
     {/* narrator = faceless POV: only a sleeve + hand at the desk edge */}
-    <path d={`M${BENCH.narratorX - 120},${BENCH.deskTop + 60} Q${BENCH.narratorX - 70},${BENCH.deskTop + 6} ${BENCH.narratorX - 30},${BENCH.deskTop + 2} L${BENCH.narratorX - 18},${BENCH.deskTop + 14} Q${BENCH.narratorX - 60},${BENCH.deskTop + 30} ${BENCH.narratorX - 90},${BENCH.deskTop + 80}Z`} fill="#f4f2ec" stroke={INK} strokeWidth={2} />
+    <path d={`M${BENCH.narratorX - 120},${BENCH.deskTop + 60} Q${BENCH.narratorX - 70},${BENCH.deskTop + 6} ${BENCH.narratorX - 30},${BENCH.deskTop + 2} L${BENCH.narratorX - 18},${BENCH.deskTop + 14} Q${BENCH.narratorX - 60},${BENCH.deskTop + 30} ${BENCH.narratorX - 90},${BENCH.deskTop + 80}Z`} fill="#e2e5e8" stroke={INK} strokeWidth={2} />
+    <path d={`M${BENCH.narratorX - 34},${BENCH.deskTop + 4} l14,12`} stroke="#b9bec4" strokeWidth={4} />
     <ellipse cx={BENCH.narratorX - 24} cy={BENCH.deskTop + 6} rx={12} ry={8} fill="#a8714a" stroke={INK} strokeWidth={1.5} />
   </g>
 );
@@ -135,7 +136,12 @@ const mithuSeated = (o: Partial<React.ComponentProps<typeof Character>> = {}) =>
 const mithuStanding = (o: Partial<React.ComponentProps<typeof Character>> = {}) => (
   <Character def={MITHU} outfit="school" x={BENCH.mithuX} y={BENCH.floor} scale={CHAR_SCALE} pose={POSES.headDown} turn={-15} expr="ashamed" {...o} />
 );
-const mathsBook = <Book kind="maths" x={BENCH.mithuX + 40} y={BENCH.deskTop - 6} s={0.42} rot={-84} />;
+const mathsBook = (
+  <g>
+    <path d={`M${BENCH.mithuX + 10},${BENCH.deskTop - 9} L${BENCH.mithuX + 70},${BENCH.deskTop - 9} L${BENCH.mithuX + 76},${BENCH.deskTop - 1} L${BENCH.mithuX + 4},${BENCH.deskTop - 1}Z`} fill="#2f6d9a" stroke={INK} strokeWidth={2} />
+    <rect x={BENCH.mithuX + 4} y={BENCH.deskTop - 2} width={72} height={4} fill="#e9e1cf" stroke={INK} strokeWidth={1} />
+  </g>
+);
 const lampGlow = (cam: Cam, s = 1): Glow[] => {
   const p = toScreen(cam, 1040, 1220);
   return [{x: p.x, y: p.y, r: 900 * p.s, strength: s}];
@@ -144,7 +150,7 @@ const reg = <Book kind="register" s={0.5} y={-10} />;
 const pointBoard: Pose = {armR: {out: 50, fwd: 40, elbow: 20, hand: 'point', front: true}, armL: {out: 6, fwd: 10, elbow: 30, hand: 'hold', front: true}};
 const palm: Pose = {armR: {out: 20, fwd: 45, elbow: 50, hand: 'open', front: true}, armL: {out: 8, fwd: 4, elbow: 10}};
 const pour: Pose = {armR: {out: 14, fwd: 40, elbow: 50, hand: 'hold', front: true}, armL: {out: 10, fwd: 40, elbow: 70, hand: 'hold', front: true}, lean: 6};
-const showPalm: Pose = {armR: {out: 18, fwd: 70, elbow: 95, hand: 'open', front: true}, armL: {out: 6, fwd: 10, elbow: 20}, headNod: 0.08};
+const showPalm: Pose = {armR: {out: 28, fwd: 62, elbow: 35, hand: 'open', front: true}, armL: {out: 6, fwd: 10, elbow: 20}, headNod: 0.1};
 
 // ================================================================= SHEETS
 export const KS01: React.FC = () => (
@@ -214,7 +220,7 @@ export const KS02: React.FC = () => (
       shots={[4, 4]}
       tod="morning"
       meta={{
-        size: 'Wide 28mm · ক্লাসের পেছন থেকে (one-point)',
+        size: 'Medium-wide 35mm · ক্লাসের পেছন থেকে, বোর্ড+দরজা ফ্রেমে',
         place: 'মিঠু ডান দরজায়, চোখ নিচে; স্যার বোর্ডের পাশে, দৃষ্টি দরজার দিকে',
         action: 'স্যার হাত তুলে প্রশ্ন; ছাত্ররা মাথা ঘুরিয়ে দেখে',
         props: 'ব্যাগ (মিঠুর কাঁধে) · টেবিলে হাজিরা খাতা · ঘড়ি',
@@ -227,6 +233,7 @@ export const KS02: React.FC = () => (
     >
       <ClassroomSet
         uid="k3"
+        cam={{x: 1130, y: 500, zoom: 2.1}}
         tod="morning"
         frame={10}
         seated={[
@@ -243,11 +250,11 @@ export const KS02: React.FC = () => (
       shots={[5, 5]}
       tod="morning"
       meta={{
-        size: 'MCU 70mm · reverse (বোর্ড থেকে) · স্যারের কাঁধ OTS',
-        place: 'মিঠু ডান-তৃতীয়াংশে, চোখ ডেস্কে; স্যারের পিঠ FG-বামে',
+        size: 'MCU 70mm · reverse (বোর্ডের দিক থেকে), eye level',
+        place: 'মিঠু ডান-তৃতীয়াংশে, চোখ ডেস্কে; স্যার অফ-স্ক্রিন বামে (eyeline বামে)',
         action: 'মিঠু মাথা নিচু, কিছু বলে না; পেছনের সারি তাকিয়ে থাকে',
         props: 'নীল কলম বুকপকেটে · হলুদ চায়ের দাগ পকেটের পাশে',
-        layers: 'FG স্যার (soft) · MG মিঠু+ডেস্ক · BG পেছনের সারি, জানালা',
+        layers: 'FG narrator-এর হাত · MG মিঠু+ডেস্ক · BG পেছনের সারি, জানালা',
         camera: 'locked → ধীর tilt দাগের দিকে (insert prelap)',
         emotion: 'লজ্জা, কিন্তু চোখে ক্লান্তি — দর্শক প্রশ্ন করুক',
         cue: 'narration চলতে থাকে — মিঠুর কোনো সংলাপ নেই (SH05 পুরো অংশ)',
@@ -261,7 +268,6 @@ export const KS02: React.FC = () => (
         rowBack={ROW_BACK('happy', 15)}
         actorsBack={mithuStanding()}
         deskItems={<NarratorDesk />}
-        fg={fig(CLASS_SIR, 990, 1760, {turn: 160, pose: POSES.holdFront})}
       />
     </Frame>
   </KS>
@@ -332,7 +338,7 @@ export const KS04: React.FC = () => (
         lips: 'নেই',
       }}
     >
-      <TeaStallSet uid="k7" tod="day" frame={40} bus={{x: 3200, scheme: 0, speed: 30}} actorsBack={<>{fig(REHANA, 870, STALL.platform, {turn: 15, pose: POSES.holdFront})}{fig(MITHU, 1110, STALL.platform, {outfit: 'shop', turn: -30, pose: POSES.carryKettle, expr: 'determined', holdR: <Kettle s={0.55} y={-6} />})}</>} actors={<>{fig(CUSTOMER_A, 760, STALL.benchSeat + 12, {anchor: 'hip', pose: POSES.sit, turn: 70, shadow: false})}</>} />
+      <TeaStallSet uid="k7" cam={{x: 1300, y: 1200, zoom: 0.72}} tod="day" frame={40} bus={{x: 2500, scheme: 0, speed: 30}} actorsBack={<>{fig(REHANA, 870, STALL.platform, {turn: 15, pose: POSES.holdFront})}{fig(MITHU, 1110, STALL.platform, {outfit: 'shop', turn: -30, pose: POSES.carryKettle, expr: 'determined', holdR: <Kettle s={0.55} y={-6} />})}</>} actors={<>{fig(CUSTOMER_A, 760, STALL.benchSeat + 12, {anchor: 'hip', pose: POSES.sit, turn: 70, shadow: false})}</>} />
     </Frame>
     <Frame
       x={980}
@@ -352,7 +358,7 @@ export const KS04: React.FC = () => (
         lips: 'রেহানা (D06, D08) · narrator-এর মা (D07)',
       }}
     >
-      <TeaStallSet uid="k8" cam={{x: 1060, y: 1260, zoom: 1.6}} tod="day" frame={40} actorsBack={fig(REHANA, 900, STALL.platform, {turn: 35, pose: POSES.holdFront, expr: 'worried', mouth: 'MID_E'})} actors={fig(NARRATOR_MOTHER, 1380, STALL.ground, {turn: -45, expr: 'gentle', pose: POSES.standRelaxed})} />
+      <TeaStallSet uid="k8" cam={{x: 1060, y: 1260, zoom: 1.6}} tod="day" frame={40} actorsBack={fig(REHANA, 900, STALL.platform, {turn: 35, pose: POSES.holdFront, expr: 'worried', mouth: 'MID_E'})} actors={fig(NARRATOR_MOTHER, 1300, STALL.ground, {turn: -45, expr: 'gentle', pose: POSES.standRelaxed})} />
     </Frame>
   </KS>
 );
@@ -365,7 +371,7 @@ export const KS05: React.FC = () => (
       title="ভোর ৪টার আগে ঘুম ভাঙা"
       shots={[16, 16]}
       tod="dawn4"
-      glows={lampGlow({x: 1100, y: 1150, zoom: 1.1})}
+      glows={[{x: 980, y: 930, r: 760, strength: 1}]}
       meta={{
         size: 'Medium-wide 35mm · ঘরের ভেতর, নিচু অ্যাঙ্গেল',
         place: 'মিঠু মাদুরের পাশে বামে; রেহানা ট্রাঙ্কের কাছে হারিকেন জ্বালান',
@@ -444,7 +450,7 @@ export const KS06: React.FC = () => (
         lips: 'নেই',
       }}
     >
-      <TeaStallSet uid="k12" tod="day" frame={60} actorsBack={fig(REHANA, 950, STALL.platform, {turn: -20, pose: POSES.wave, expr: 'gentle'})} actors={fig(MITHU, 380, STALL.ground + 10, {outfit: 'school', turn: -75, pose: POSES.runA, expr: 'determined'})} />
+      <TeaStallSet uid="k12" cam={{x: 820, y: 1230, zoom: 0.85}} tod="day" frame={60} actorsBack={fig(REHANA, 950, STALL.platform, {turn: -20, pose: POSES.wave, expr: 'gentle'})} actors={fig(MITHU, 380, STALL.ground + 10, {outfit: 'school', turn: -75, pose: POSES.runA, expr: 'determined'})} />
     </Frame>
   </KS>
 );
@@ -534,7 +540,7 @@ export const KS08: React.FC = () => (
         lips: 'নেই',
       }}
     >
-      <BazaarSet uid="k16" tod="afternoon" frame={30} actorsBack={fig(HASHEM, 1500, BAZAAR.shopFloor, {turn: 25, pose: POSES.standRelaxed})} actors={fig(MITHU, 1050, BAZAAR.road + 60, {outfit: 'school', turn: 75, pose: POSES.carryKettle, holdR: <TeaTray s={0.9} y={20} />, expr: 'tired'})} />
+      <BazaarSet uid="k16" cam={{x: 1300, y: 1320, zoom: 1.25}} tod="afternoon" frame={30} actorsBack={fig(HASHEM, 1500, BAZAAR.shopFloor, {turn: 25, pose: POSES.standRelaxed})} actors={fig(MITHU, 1050, BAZAAR.road + 60, {outfit: 'school', turn: 75, pose: POSES.carryKettle, holdR: <TeaTray s={0.9} y={20} />, expr: 'tired'})} />
     </Frame>
   </KS>
 );
@@ -559,7 +565,7 @@ export const KS09: React.FC = () => (
         lips: 'নেই (D21-এ স্যার অফ-স্ক্রিন)',
       }}
     >
-      <ClassroomBenchSet uid="k17" cam={BENCH.medium} tod="rain" frame={30} rowBack={ROW_BACK('neutral', 0)} deskItems={<NarratorDesk />} />
+      <ClassroomBenchSet uid="k17" cam={{x: 1180, y: 1250, zoom: 1.9}} tod="rain" frame={30} rowBack={ROW_BACK('neutral', 0)} deskItems={<NarratorDesk />} />
     </Frame>
     <Frame
       x={980}
@@ -579,7 +585,7 @@ export const KS09: React.FC = () => (
         lips: 'মিঠু (D25)',
       }}
     >
-      <TeaStallSet uid="k18" cam={{x: 1130, y: 1250, zoom: 2.7}} tod="rain" frame={30} rain actorsBack={fig(MITHU, 1130, STALL.platform, {outfit: 'shop', turn: -5, pose: showPalm, expr: 'tired', blisters: true, mouth: 'MID_E'})} />
+      <TeaStallSet uid="k18" cam={{x: 1130, y: 1170, zoom: 2.5}} tod="rain" frame={30} rain actorsBack={fig(MITHU, 1130, STALL.platform, {outfit: 'shop', turn: -5, pose: showPalm, expr: 'tired', blisters: true, mouth: 'MID_E'})} />
     </Frame>
   </KS>
 );
@@ -604,7 +610,7 @@ export const KS10: React.FC = () => (
         lips: 'মিঠু (D26)',
       }}
     >
-      <TeaStallSet uid="k19" cam={{x: 1080, y: 1240, zoom: 1.7}} tod="rain" frame={44} rain actorsBack={<>{fig(REHANA, 830, STALL.platform, {turn: 15, pose: POSES.slump, expr: 'tired'})}{fig(MITHU, 1160, STALL.platform, {outfit: 'shop', turn: -10, pose: POSES.holdFront, expr: 'gentle', mouth: 'OPEN_A_AA', holdR: <Book kind="maths" s={0.5} y={-30} />, blisters: true})}</>} />
+      <TeaStallSet uid="k19" cam={{x: 1060, y: 1190, zoom: 2.0}} tod="rain" frame={44} rain actorsBack={<>{fig(REHANA, 830, STALL.platform, {turn: 15, pose: POSES.slump, expr: 'tired'})}{fig(MITHU, 1160, STALL.platform, {outfit: 'shop', turn: -10, pose: POSES.holdFront, expr: 'gentle', mouth: 'OPEN_A_AA', holdR: <Book kind="maths" s={0.5} y={-30} />, blisters: true})}</>} />
     </Frame>
     <Frame
       x={980}
@@ -649,7 +655,7 @@ export const KS11: React.FC = () => (
         lips: 'রেহানা (D29, D30, D32) · স্যার (D31); শ্রোতারা স্থির',
       }}
     >
-      <MeetingRoomSet uid="k21" tod="neutral" frame={10} actorsBack={<>{fig(HEAD_SIR, 1180, MEETING.floor, {turn: 15, expr: 'worried'})}{fig(CLASS_SIR, 1500, MEETING.floor, {turn: 20, expr: 'stern'})}{fig(TEACHER2, 1800, MEETING.floor, {turn: 10})}</>} actors={<>{fig(REHANA, 2250, MEETING.floor + 120, {turn: -40, expr: 'sad', pose: POSES.palmsOpen, mouth: 'OPEN_A_AA'})}{fig(NARRATOR_MOTHER, 2560, MEETING.floor + 120, {turn: -40, expr: 'worried'})}</>} />
+      <MeetingRoomSet uid="k21" cam={{x: 1850, y: 1120, zoom: 0.92}} tod="neutral" frame={10} actorsBack={<>{fig(HEAD_SIR, 1180, MEETING.floor, {turn: 15, expr: 'worried'})}{fig(CLASS_SIR, 1500, MEETING.floor, {turn: 20, expr: 'stern'})}{fig(TEACHER2, 1800, MEETING.floor, {turn: 10})}</>} actors={<>{fig(REHANA, 2250, MEETING.floor + 120, {turn: -40, expr: 'sad', pose: POSES.palmsOpen, mouth: 'OPEN_A_AA'})}{fig(NARRATOR_MOTHER, 2560, MEETING.floor + 120, {turn: -40, expr: 'worried'})}</>} />
     </Frame>
     <Frame
       x={980}
@@ -669,7 +675,7 @@ export const KS11: React.FC = () => (
         lips: 'স্যার (D34, D36, D38) · মিঠু (D33, D35, D37, D39); D40 প্রতিশ্রুতি SH65-এ',
       }}
     >
-      <TeaStallSet uid="k22" cam={{x: 1050, y: 1250, zoom: 1.45}} tod="afternoon" frame={20} actorsBack={<>{fig(REHANA, 820, STALL.platform, {turn: 15, expr: 'worried'})}{fig(MITHU, 1160, STALL.platform, {outfit: 'school', turn: -35, pose: POSES.standRelaxed, expr: 'surprised', mouth: 'MID_E'})}</>} actors={fig(CLASS_SIR, 830, STALL.benchSeat + 12, {anchor: 'hip', pose: POSES.sit, turn: 60, shadow: false, expr: 'gentle', holdR: <TeaCup s={0.5} y={10} tea="milk" />, mouth: 'ROUND_O_U'})} />
+      <TeaStallSet uid="k22" cam={{x: 980, y: 1250, zoom: 1.45}} tod="afternoon" frame={20} actorsBack={<>{fig(REHANA, 900, STALL.platform, {turn: 15, expr: 'worried'})}{fig(MITHU, 1160, STALL.platform, {outfit: 'school', turn: -35, pose: POSES.standRelaxed, expr: 'surprised', mouth: 'MID_E'})}</>} actors={fig(CLASS_SIR, 700, STALL.benchSeat + 12, {anchor: 'hip', pose: POSES.sit, turn: 60, shadow: false, expr: 'gentle', holdR: <TeaCup s={0.5} y={10} tea="milk" />, mouth: 'ROUND_O_U'})} />
     </Frame>
   </KS>
 );
@@ -694,7 +700,7 @@ export const KS12: React.FC = () => (
         lips: 'নেই (narration)',
       }}
     >
-      <MeetingRoomSet uid="k23" layout="common" tod="neutral" frame={10} actors={<>{fig(HASHEM, 900, MEETING.floor, {turn: 40, pose: palm, expr: 'gentle'})}{fig(NAIM, 1250, MEETING.floor, {turn: 25, pose: POSES.holdFront, expr: 'happy'})}{fig(CLASS_SIR, 1700, MEETING.floor, {turn: -10})}{fig(REHANA, 2150, MEETING.floor, {turn: -40, expr: 'worried'})}</>} />
+      <MeetingRoomSet uid="k23" layout="common" cam={{x: 1525, y: 1170, zoom: 1.05}} tod="neutral" frame={10} actors={<>{fig(HASHEM, 900, MEETING.floor, {turn: 40, pose: palm, expr: 'gentle'})}{fig(NAIM, 1250, MEETING.floor, {turn: 25, pose: POSES.holdFront, expr: 'happy'})}{fig(CLASS_SIR, 1700, MEETING.floor, {turn: -10})}{fig(REHANA, 2150, MEETING.floor, {turn: -40, expr: 'worried'})}</>} />
     </Frame>
     <Frame
       x={980}
@@ -732,14 +738,14 @@ export const KS13: React.FC = () => (
         place: 'মিঠু গেটের ফাঁক দিয়ে ঢুকছে, দৃষ্টি সামনে ভবনের দিকে (ডানে)',
         action: 'পরিষ্কার সাদা শার্ট, জুতার ফিতা বাঁধা; হাতে কেটলি/ট্রে নেই',
         props: 'ব্যাগ · নীল কলম · ফিতা বাঁধা পুরোনো জুতা',
-        layers: 'FG গাছ, গেট · MG মিঠু · BG ভবন, পতাকা',
+        layers: 'FG গেটের খুঁটি · MG মিঠু · BG ভবন, গাছ (FG ঝোপ এই শটে বাদ)',
         camera: 'জুতা insert → tilt up → মুখ; তারপর বারান্দায় pan',
         emotion: 'শান্ত আনন্দ, নতুন শুরু',
         cue: 'POV: “আজকে এত আগে?” · মিঠু: “আজকে ঘণ্টা বাজার আগেই আইছি।”',
         lips: 'মিঠু (D47); POV অফ-স্ক্রিন',
       }}
     >
-      <SchoolExteriorSet uid="k25" cam={{x: 860, y: 1300, zoom: 1.15}} tod="morning" frame={10} actors={fig(MITHU, 980, SCHOOL.ground, {outfit: 'clean', turn: 50, pose: POSES.strap, expr: 'happy', lacesTied: true, mouth: 'OPEN_A_AA'})} />
+      <SchoolExteriorSet uid="k25" hideFg cam={{x: 900, y: 1280, zoom: 1.2}} tod="morning" frame={10} actors={fig(MITHU, 980, SCHOOL.ground, {outfit: 'clean', turn: 50, pose: POSES.strap, expr: 'happy', lacesTied: true, mouth: 'OPEN_A_AA'})} />
     </Frame>
     <Frame
       x={980}
@@ -805,7 +811,8 @@ export const KS14: React.FC = () => (
       }}
     >
       <FloorInsert wet={0.2}>
-        <Character def={REHANA} x={980} y={1060} scale={2.6} turn={20} pose={POSES.stand} newSandals />
+        <SandalPair x={470} y={900} s={3.2} rot={-8} />
+        <Character def={REHANA} x={1150} y={1010} scale={7.5} turn={20} pose={POSES.stand} newSandals shadow={false} />
       </FloorInsert>
     </Frame>
   </KS>
@@ -820,27 +827,24 @@ export const KS15: React.FC = () => (
       shots={[91, 95]}
       tod="morning"
       meta={{
-        size: 'Wide 28mm · পেছন থেকে (K03-এর মিরর)',
-        place: 'সুমন দরজায় চোখ নিচে; স্যার দরজার দিকে; মিঠু নিজের বেঞ্চে উঠে দাঁড়িয়ে স্যারের দিকে',
+        size: 'Medium 50mm · reverse (K04-এর মিরর: একই বেঞ্চ, এবার মাথা উঁচু)',
+        place: 'মিঠু নিজের বেঞ্চে দাঁড়িয়ে, দৃষ্টি স্ক্রিন-বামে (স্যার ও দরজায় সুমন অফ-স্ক্রিন)',
         action: 'মিঠু দাঁড়িয়ে নরম কিন্তু দৃঢ় কথা; স্যার থেমে সুমনের দিকে ফেরেন',
         props: 'ব্যাগ (সুমন) · হাজিরা খাতা টেবিলে',
-        layers: 'FG পেছনের বেঞ্চ · MG ক্লাস · BG বোর্ড, দরজা',
-        camera: 'locked → মিঠুর দিকে ধীর push',
+        layers: 'FG narrator-এর হাত · MG মিঠু+ডেস্ক · BG বিস্মিত পেছনের সারি, জানালা',
+        camera: 'SH91 দরজার wide (K03 framing) → এই reverse; D58-এ ধীর push',
         emotion: 'সহমর্মিতার উত্তরাধিকার',
         cue: 'মিঠু: “স্যার, আগে জিজ্ঞাসা করেন, ওর সকালটা কেমন কাটে।”',
         lips: 'মিঠু (D58) · স্যার (D57, D59)',
       }}
     >
-      <ClassroomSet
+      <ClassroomBenchSet
         uid="k29"
+        cam={{x: 1080, y: 1230, zoom: 2.2}}
         tod="morning"
-        frame={30}
-        seated={[
-          ...kidsNoTeacher(true, 'k29'),
-          standAt(CLASS_SIR, 0.6, 8.5, {turn: 70, pose: POSES.standRelaxed, expr: 'surprised'}),
-          standAt(SUMON, 3.25, 8.1, {outfit: 'school', turn: -60, pose: POSES.headDown, expr: 'ashamed'}),
-          standAt(MITHU, -2.7, 4.35, {outfit: 'clean', turn: 150, pose: POSES.standRelaxed, mouth: 'OPEN_A_AA', expr: 'determined'}),
-        ]}
+        rowBack={ROW_BACK('surprised', 25)}
+        actorsBack={mithuStanding({outfit: 'clean', pose: POSES.explain, turn: -40, expr: 'determined', mouth: 'OPEN_A_AA'})}
+        deskItems={<>{mathsBook}<NarratorDesk /></>}
       />
     </Frame>
     <Frame
