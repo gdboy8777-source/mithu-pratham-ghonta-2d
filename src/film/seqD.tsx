@@ -206,7 +206,16 @@ export const SEQ_D: ShotDef[] = [
     shot: 90,
     tod: 'morning',
     render: (c) => {
-      const cam = camMove({x: 960, y: 430, zoom: 2.0}, {x: 1400, y: 560, zoom: 2.0}, c.f, c.dur * 0.2, c.dur * 0.9);
+      // m10: wide (new class) → medium shot of Sumon at the door taking one hesitant step in
+      const cut = Math.round(c.dur * 0.55);
+      if (c.f >= cut) {
+        const lf = c.f - cut;
+        const st = seg(lf, 14, 40);
+        const sx = 3.55 - 0.18 * st;
+        const stepping = lf > 14 && lf < 40;
+        return <ClassWide c={c} uid="s90b" cam={classMCU(3.47, 7.95, 140, {span: 1.05, lead: 0.12})} board={<Chalk k="lesson" seed={5} />} drop={(k) => k.Z < 7.4 && k.X > 1.4} extra={[inClass(SUMON, sx, 7.95, {outfit: 'school', turn: -70, pose: stepping ? walk(lf * 3, 110, POSES.strap) : {...POSES.strap, headNod: 0.12}, expr: 'worried', talk: false})]} />;
+      }
+      const cam = camMove({x: 960, y: 430, zoom: 2.0}, {x: 1400, y: 560, zoom: 2.0}, c.f, c.dur * 0.2, cut);
       return <ClassWide c={c} uid="s90" cam={cam} board={<Chalk k="lesson" seed={5} />} extra={[inClass(CLASS_SIR, 0.4, 8.6, {turn: -40, pose: POSES.holdFront, holdL: reg}), sumonDoor({pose: POSES.strap})]} />;
     },
   },
@@ -219,7 +228,7 @@ export const SEQ_D: ShotDef[] = [
       const sp = cproj(2.6, 0, 8.3);
       const cam = c.f < d57 - 6 ? {x: 1130, y: 500, zoom: 2.1} : classMCU(2.6, 8.3, 168, {lead: 0.12});
       void sp;
-      return <ClassWide c={c} uid="s91" cam={cam} board={<Chalk k="lesson" seed={5} />} empty={false} extra={[inClass(CLASS_SIR, 2.6, 8.3, {turn: keyAt([[0, -60], [d57 - 30, 70]], c.f), pose: sw(c.f, d57, POSES.holdFront, palm), holdL: reg, expr: 'stern'}), sumonDoor()]} />;
+      return <ClassWide c={c} uid="s91" cam={cam} drop={(k) => c.f >= d57 - 6 && k.Z < 7.4 && k.X > 1.2} board={<Chalk k="lesson" seed={5} />} empty={false} extra={[inClass(CLASS_SIR, 2.6, 8.3, {turn: keyAt([[0, -60], [d57 - 30, 70]], c.f), pose: sw(c.f, d57, POSES.holdFront, palm), holdL: reg, expr: 'stern'}), sumonDoor()]} />;
     },
   },
   {
@@ -263,7 +272,7 @@ export const SEQ_D: ShotDef[] = [
       const d59b = dB('D59') - off;
       // M1: sir MCU (Sumon at the right edge of frame) for D59
       const cam = c.f >= d59 - 6 && c.f < d59b + 10 ? classMCU(2.9, 8.0, 168, {span: 0.85, lead: -0.14}) : camMove({x: 1150, y: 520, zoom: 2.0}, {x: 1230, y: 480, zoom: 2.6}, c.f, 0, d59);
-      return <ClassWide c={c} uid="s95" board={<Chalk k="lesson" seed={5} />} cam={cam} extra={[inClass(CLASS_SIR, tx, 8.0, {turn: keyAt([[0, 90], [d59 - 20, 60]], c.f), pose: c.f > d59 - 20 ? {...palm, lean: 14} : {...walk(c.f * 3, 120), armR: {out: 30, fwd: 40, elbow: 40, hand: 'open', front: true}}, expr: 'gentle'}), inClass(SUMON, sx, 7.95, {outfit: 'school', turn: -60, pose: POSES.strap, expr: 'sad', talk: false})]} />;
+      return <ClassWide c={c} uid="s95" board={<Chalk k="lesson" seed={5} />} cam={cam} drop={(k) => c.f >= d59 - 6 && c.f < d59b + 10 && k.Z < 7.4 && k.X > 1.4} extra={[inClass(CLASS_SIR, tx, 8.0, {turn: keyAt([[0, 90], [d59 - 20, 60]], c.f), pose: c.f > d59 - 20 ? {...palm, lean: 14} : {...walk(c.f * 3, 120), armR: {out: 30, fwd: 40, elbow: 40, hand: 'open', front: true}}, expr: 'gentle'}), inClass(SUMON, sx, 7.95, {outfit: 'school', turn: -60, pose: POSES.strap, expr: 'sad', talk: false})]} />;
     },
   },
   {
@@ -332,7 +341,24 @@ export const SEQ_D: ShotDef[] = [
       const p = pick(c.f, [c.dur * 0.4, c.dur * 0.55], [0, 1, 2]);
       if (p.i === 0) {
         const x = 300 + c.f * 14;
-        return <SchoolExteriorSet uid="s102a" hideFg cam={{x: 1100, y: 1280, zoom: 1.0}} tod="morning" frame={c.g} actors={<Actor def={MITHU} outfit="school" x={x} y={SCHOOL.ground} turn={80} pose={run(c.f * 14)} expr="worried" talk={false} />} />;
+        // m11: the remembered past (he used to run in late) gets a warm sepia grade + soft vignette
+        return (
+          <g>
+            <defs>
+              <filter id="pastSepia102" x="0" y="0" width="100%" height="100%">
+                <feColorMatrix type="matrix" values="0.39 0.69 0.19 0 0.02  0.35 0.62 0.17 0 0.01  0.27 0.48 0.13 0 0  0 0 0 1 0" />
+              </filter>
+              <radialGradient id="pastVig102" cx="50%" cy="50%" r="70%">
+                <stop offset="60%" stopColor="#2a1c10" stopOpacity={0} />
+                <stop offset="100%" stopColor="#2a1c10" stopOpacity={0.55} />
+              </radialGradient>
+            </defs>
+            <g filter="url(#pastSepia102)">
+              <SchoolExteriorSet uid="s102a" hideFg cam={{x: 1100, y: 1280, zoom: 1.0}} tod="morning" frame={c.g} actors={<Actor def={MITHU} outfit="school" x={x} y={SCHOOL.ground} turn={80} pose={run(c.f * 14)} expr="worried" talk={false} />} />
+            </g>
+            <rect width={1920} height={1080} fill="url(#pastVig102)" />
+          </g>
+        );
       }
       if (p.i === 1) return <ClockInsert h={8} m={55} />;
       return <Bench c={c} uid="s102c" cam={BENCH.medium} mithu={mithuSeat({def: MITHU, outfit: 'clean', pose: writeSit, turn: -12, expr: 'gentle'})} desk={<><OpenBook x={BENCH.mithuX + 40} /><OpenBook x={BENCH.narratorX} /></>} />;

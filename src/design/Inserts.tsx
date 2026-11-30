@@ -94,7 +94,7 @@ export const RegisterInsert: React.FC<{ink: 'late' | 'present' | 'absent' | 'reg
                       <clipPath id={`regNew${ink}`}>
                         <rect x={cx - cw / 2} y={cy - 50} width={cw * progress} height={70} />
                       </clipPath>
-                      <text x={cx} y={cy} fontFamily={FONT_BN} fontSize={ink === 'late' ? 34 : 28} fontWeight={700} textAnchor="middle" fill={ink === 'late' ? PALETTE.redInk : PALETTE.blackInk} clipPath={`url(#regNew${ink})`}>
+                      <text x={cx} y={cy} fontFamily={FONT_BN} fontSize={ink === 'late' ? 34 : 28} fontWeight={700} textAnchor="middle" fill={ink === 'late' ? PALETTE.redInk : '#141c3a'} clipPath={`url(#regNew${ink})`}>
                         {ink === 'late' ? 'দেরি' : 'উপস্থিত'}
                       </text>
                     </g>

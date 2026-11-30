@@ -154,7 +154,7 @@ export const SEQ_B: ShotDef[] = [
     render: (c) => {
       const off = c.g - c.f;
       const cam = push({x: 980, y: 1250, zoom: 1.9}, 0.06, c.f, c.dur, 0.7, 1);
-      return <Bench c={c} uid="s35" cam={cam} back="worried" look={20} mithu={<><Actor def={CLASS_SIR} x={700} y={BENCH.floor - 4} turn={55} pose={sw(c.f, dA('D17') - off, POSES.holdFront, palm)} holdL={reg} expr={exprAt([[0, 'stern'], [dA('D18') - off, 'angry']], c.f)} />{mithuStand({def: MITHU, turn: -35, expr: 'sad'})}</>} desk={<><DeskBook /><OpenBook x={BENCH.narratorX} /></>} />;
+      return <Bench c={c} uid="s35" cam={cam} back="worried" look={20} mithu={<><Actor def={CLASS_SIR} x={700} y={BENCH.floor - 4} turn={80} pose={{...sw(c.f, dA('D17') - off, POSES.holdFront, palm), headTurn: 0.3}} holdL={reg} expr={exprAt([[0, 'stern'], [dA('D18') - off, 'angry']], c.f)} />{mithuStand({def: MITHU, turn: -35, expr: 'sad'})}</>} desk={<><DeskBook /><OpenBook x={BENCH.narratorX} /></>} />;
     },
   },
   {
@@ -410,7 +410,7 @@ export const SEQ_B: ShotDef[] = [
     tod: 'neutral',
     render: (c) => {
       const cam = camMove({x: 2250, y: 1260, zoom: 3.6}, MEETING.rehanaClose, c.f, c.dur * 0.15, c.dur * 0.55);
-      return <Meeting c={c} uid="s53" cam={{...cam, y: keyAt([[0, 1420], [c.dur * 0.55, 1235]], c.f)}} rehana={{pose: {...POSES.holdFront, headNod: 0.08}, expr: 'sad'}} />;
+      return <Meeting c={c} uid="s53" cam={{...cam, y: keyAt([[0, 1300], [c.dur * 0.55, 1235]], c.f)}} rehana={{pose: {...POSES.holdFront, headNod: 0.08}, expr: 'sad'}} />;
     },
   },
   {

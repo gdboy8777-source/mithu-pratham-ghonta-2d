@@ -117,10 +117,10 @@ export const SEQ_A: ShotDef[] = [
     render: (c) => {
       const cam = camPath(
         [
-          [0, {x: 1160, y: 1235, zoom: 3.6}],
-          [c.dur * 0.35, {x: 1160, y: 1235, zoom: 3.8}],
-          [c.dur * 0.6, {x: 1172, y: 1268, zoom: 5.2}],
-          [c.dur * 0.8, {x: 1172, y: 1268, zoom: 5.2}],
+          [0, {x: 1160, y: 1218, zoom: 3.6}],
+          [c.dur * 0.35, {x: 1160, y: 1218, zoom: 3.8}],
+          [c.dur * 0.6, {x: 1172, y: 1242, zoom: 5.0}],
+          [c.dur * 0.8, {x: 1172, y: 1242, zoom: 5.0}],
           [c.dur, {x: 1110, y: 1250, zoom: 3.0}],
         ],
         c.f,

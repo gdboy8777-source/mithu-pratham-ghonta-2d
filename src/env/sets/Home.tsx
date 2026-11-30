@@ -130,9 +130,13 @@ export const HomeSet: React.FC<SetProps & {lamp?: boolean; window?: 'dark' | 'da
         <rect x={HOME.bed.x1 - 230} y={HOME.bed.top - 40} width={190} height={60} rx={26} fill="#f2ead8" stroke={INK} strokeWidth={2.5} />
       </g>
       {actors}
-      {/* mosquito-net corner strings */}
-      <path d={`M${HOME.bed.x0},700 L${HOME.bed.x0 + 10},${HOME.bed.top}`} stroke="#ffffff" strokeWidth={2} opacity={0.4} />
-      <path d={`M${HOME.bed.x1},700 L${HOME.bed.x1 - 10},${HOME.bed.top}`} stroke="#ffffff" strokeWidth={2} opacity={0.4} />
+      {/* m2: the mosquito net is folded up for the day and tied to a nail above the bed head (no lone string) */}
+      <g transform={`translate(${HOME.bed.x1 - 150} 760)`}>
+        <line x1={0} y1={-34} x2={0} y2={-6} stroke="#6b5a48" strokeWidth={3} />
+        <circle cx={0} cy={-36} r={4} fill="#5a4a3a" />
+        <path d="M-70,0 Q0,-14 70,0 Q78,30 60,52 Q0,70 -60,52 Q-78,30 -70,0Z" fill="#eef0ea" stroke={INK} strokeWidth={2} opacity={0.92} />
+        <path d="M-52,14 Q0,4 52,14 M-56,32 Q0,24 56,32" stroke="#c9cdc4" strokeWidth={2} fill="none" />
+      </g>
       {fg}
       {tod === 'night' || tod === 'dawn4' ? Array.from({length: 0}).map((_, i) => <circle key={i} cx={rand(i)} cy={0} r={0} />) : null}
     </Layer>

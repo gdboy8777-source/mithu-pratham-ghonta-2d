@@ -74,14 +74,14 @@ export const PlasterWall: React.FC<{x: number; y: number; w: number; h: number; 
   for (let i = 0; i < chips; i++) {
     const cx = x + 30 + (w - 60) * rand(seed * 37 + i);
     const cy = y + 30 + (h - 60) * rand(seed * 41 + i);
-    const s = 14 + 22 * rand(seed * 43 + i);
+    const s = 8 + 12 * rand(seed * 43 + i); // m1: smaller, quieter chips (no floating 'leaves')
     const pts: Pt[] = Array.from({length: 7}).map((_, k) => {
       const a = (k / 7) * Math.PI * 2;
       const rr = s * (0.6 + 0.5 * rand(seed * 47 + i * 7 + k));
       return [cx + Math.cos(a) * rr * 1.4, cy + Math.sin(a) * rr * 0.8] as Pt;
     });
-    els.push(<path key={`c${i}`} d={smoothClosed(pts, 0.6)} fill="#b56a4b" stroke={shade(color, -0.3)} strokeWidth={1.5} />);
-    els.push(<path key={`cl${i}`} d={`M${cx - s},${cy} L${cx + s},${cy} M${cx - s * 0.4},${cy - s * 0.6} L${cx - s * 0.4},${cy} M${cx + s * 0.5},${cy} L${cx + s * 0.5},${cy + s * 0.6}`} stroke="#8a4a33" strokeWidth={1.4} opacity={0.8} />);
+    els.push(<path key={`c${i}`} d={smoothClosed(pts, 0.6)} fill="#b98a72" stroke={shade(color, -0.22)} strokeWidth={1.2} opacity={0.6} />);
+    if (s > 14) els.push(<path key={`cl${i}`} d={`M${cx - s},${cy} L${cx + s},${cy} M${cx - s * 0.4},${cy - s * 0.6} L${cx - s * 0.4},${cy} M${cx + s * 0.5},${cy} L${cx + s * 0.5},${cy + s * 0.6}`} stroke="#8a4a33" strokeWidth={1.4} opacity={0.8} />);
   }
   return <g>{els}</g>;
 };

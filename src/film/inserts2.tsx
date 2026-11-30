@@ -28,7 +28,7 @@ export const ClockInsert: React.FC<{h: number; m: number; rain?: boolean}> = ({h
   const ha = ((h % 12) / 12) * 360 + (m / 60) * 30;
   return (
     <g>
-      <PlasterWall x={0} y={0} w={1920} h={1080} color={rain ? '#d6d4c8' : '#ece2c8'} seed={9} damp={0.6} />
+      <PlasterWall x={0} y={0} w={1920} h={1080} color={rain ? '#d6d4c8' : '#ece2c8'} seed={9} damp={0.12} chips={0} />
       <circle cx={960} cy={540} r={330} fill="#000" opacity={0.12} transform="translate(14 18)" />
       <circle cx={960} cy={540} r={330} fill="#b8332c" stroke={INK} strokeWidth={6} />
       <circle cx={960} cy={540} r={290} fill="#fbf7ec" stroke={INK} strokeWidth={4} />
@@ -166,9 +166,9 @@ export const GlassesInsert: React.FC<{p: number}> = ({p}) => {
   const y = 470 + 140 * Math.min(1, p * 1.3);
   return (
     <g>
-      <rect x={0} y={0} width={1920} height={1080} fill="#2f6d5a" />
+      <rect x={0} y={0} width={1920} height={1080} fill="#2f6d6a" />
       {Array.from({length: 30}).map((_, i) => (
-        <line key={i} x1={0} y1={i * 38} x2={1920} y2={i * 38 + 20} stroke="#2a6252" strokeWidth={3} />
+        <line key={i} x1={0} y1={i * 38} x2={1920} y2={i * 38 + 20} stroke="#25534f" strokeWidth={3} />
       ))}
       <ellipse cx={960} cy={y + 150} rx={380} ry={40} fill="#000" opacity={0.18 * Math.min(1, p * 1.3)} />
       <g transform={`translate(960 ${y})`}>
@@ -224,7 +224,7 @@ export const ScheduleInsert: React.FC<{p: number}> = ({p}) => {
       <rect x={0} y={0} width={1920} height={1080} fill="#efe6cf" />
       <rect x={380} y={455} width={1160 * Math.min(1, p * 1.6)} height={30} fill="#d8a24a" opacity={0.8} />
       {clock(380, 4, 0, '৪:০০', 'নাঈম দোকান খোলে', 1)}
-      {clock(960, 8, 30, '৮:৩০', 'নাঈমের কাজ', Math.min(1, p * 2.2))}
+      {clock(960, 8, 30, '৮:৩০', 'নাঈমের কাজ শেষ', Math.min(1, p * 2.2))}
       {clock(1540, 8, 55, '৮:৫৫', 'প্রথম ঘণ্টা — মিঠু স্কুলে', Math.max(0, Math.min(1, p * 2.2 - 1)))}
     </g>
   );
@@ -260,9 +260,9 @@ export const MoneyInsert: React.FC<{p: number}> = ({p}) => (
 /** Books, copybooks and a folded uniform placed on the table by the head teacher. */
 export const KitInsert: React.FC<{p: number}> = ({p}) => (
   <g>
-    <rect x={0} y={0} width={1920} height={1080} fill="#2f6d5a" />
+    <rect x={0} y={0} width={1920} height={1080} fill="#2f6d6a" />
     {Array.from({length: 30}).map((_, i) => (
-      <line key={i} x1={0} y1={i * 38} x2={1920} y2={i * 38 + 20} stroke="#2a6252" strokeWidth={3} />
+      <line key={i} x1={0} y1={i * 38} x2={1920} y2={i * 38 + 20} stroke="#25534f" strokeWidth={3} />
     ))}
     <g opacity={Math.min(1, p * 3)}>
       <Book kind="maths" x={620} y={560} s={2.6} rot={-6} worn={0} />
