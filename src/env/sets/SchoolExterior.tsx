@@ -171,8 +171,17 @@ export const SchoolExteriorSet: React.FC<SetProps> = ({uid = '', cam = SCHOOL.ba
       ) : null}
       {show('fg') && !hideFg ? (
         <Layer cam={cam} base={base} depth={1.35}>
-          <Tree x={-500} y={2300} s={2.2} seed={41} tint={rain ? -0.25 : -0.05} />
-          <Floor x={-3000} y={2350} w={10000} h={600} color={rain ? '#5c6b4a' : '#7d8c52'} seed={44} cracks={0} wet={0} />
+          <Tree x={420} y={2330} s={2.0} seed={41} tint={rain ? -0.25 : -0.05} />
+          <rect x={-3000} y={2190} width={10000} height={500} fill={rain ? '#55663f' : '#6f8a45'} />
+          {Array.from({length: 70}).map((_, i) => {
+            const x = -1000 + i * 90 + rand(i * 1.9) * 60;
+            return <path key={i} d={`M${x},2200 l10,-46 l8,46 l12,-34 l6,34`} stroke={rain ? '#3f5230' : '#56702f'} strokeWidth={5} fill="none" />;
+          })}
+          <g>
+            {[0, 1, 2, 3].map((k) => (
+              <circle key={k} cx={3950 + k * 90} cy={2150 - (k % 2) * 40} r={110} fill={rain ? '#3f5a38' : '#4f7a3f'} stroke={INK} strokeWidth={3} />
+            ))}
+          </g>
           {fg}
         </Layer>
       ) : null}

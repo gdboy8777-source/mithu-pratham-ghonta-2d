@@ -139,7 +139,7 @@ const Stall: React.FC<{cam?: Cam; tod?: string; frame?: number; shutter?: number
   return <TeaStallSet uid={uid} cam={cam} tod={tod} frame={frame} shutter={shutter} only={only} actorsBack={people ? a.back : null} actors={people ? a.front : null} bus={bus ? {x: 3300, scheme: 0, speed: 30} : undefined} rain={tod === 'rain'} />;
 };
 
-const SEAT_POSE = {...POSES.sit, armR: {out: 8, fwd: 45, elbow: 70, back: true}, armL: {out: 8, fwd: 45, elbow: 70, back: true}, lean: 10, headNod: 0.1};
+const SEAT_POSE = {...POSES.sit, armR: {out: 16, fwd: 18, elbow: 55, back: true}, armL: {out: 16, fwd: 18, elbow: 55, back: true}, lean: 8, headNod: 0.1};
 const noBag = (d: CharacterDef): CharacterDef => ({...d, outfits: {...d.outfits, school: {...d.outfits.school, bag: undefined}}});
 const KIDS = [noBag(SUMON), noBag(MITHU)];
 const classSeated = (empty?: boolean, uid = ''): Seated[] => {
@@ -290,7 +290,7 @@ export const ED02: React.FC = () => {
   return (
     <Sheet code="ED02" title="ED02 · চায়ের দোকান — ভোর ৪টা ও ভোরের আলো" subtitle="SH16–24 · labour montage: warm, not glamorous" pack={PACK}>
       <Panel x={40} y={120} w={900} label="ভোর ৪টা · deep blue + চুলার amber" sub="শাটার অর্ধেক তোলা, বাল্ব জ্বলছে" tod="dawn4" glows={stallGlows(cam, 'dawn4')}>
-        <TeaStallSet uid="a" cam={cam} tod="dawn4" frame={12} shutter={0.35} actorsBack={fig(REHANA, 1060, STALL.platform, {turn: 25, pose: POSES.holdFront, expr: 'tired'})} />
+        <TeaStallSet uid="a" cam={cam} tod="dawn4" frame={12} shutter={0.16} actorsBack={fig(REHANA, 1060, STALL.platform, {turn: 25, pose: POSES.holdFront, expr: 'tired'})} />
       </Panel>
       <Panel x={980} y={120} w={900} label="ভোর · টিনের কিনারায় কমলা আলো, ধোঁয়ায় আলো" sub="প্রথম খদ্দের, মিঠু কেটলি হাতে" tod="dawn" glows={stallGlows(cam, 'dawn')}>
         <Stall uid="b" cam={cam} tod="dawn" frame={40} />
@@ -374,13 +374,13 @@ export const ED04: React.FC = () => (
     <Panel x={980} y={120} w={900} label="বৃষ্টি · স্লেট নীল/ধূসর, গর্তে ঢেউ" sub="বৃষ্টি মুখ বা লেখা ঢাকবে না" tod="rain">
       <Stall uid="b" tod="rain" frame={44} />
     </Panel>
-    <Panel x={40} y={660} w={900} label="শেষ দৃশ্য · প্রাকৃতিক আলো, নাঈম চা বানায় (SH85–88, 99–100)" tod="day">
+    <Panel x={40} y={672} w={680} labelInside label="শেষ দৃশ্য · প্রাকৃতিক আলো, নাঈম চা বানায় (SH85–88, 99–100)" tod="day">
       <TeaStallSet uid="c" tod="day" frame={60} actorsBack={<>{fig(NAIM, 1240, STALL.platform, {turn: -20, pose: POSES.carryKettle})}{fig(REHANA, 900, STALL.platform, {turn: 10, expr: 'proud'})}</>} actors={fig(MITHU, 980, STALL.benchSeat + 12, {outfit: 'school', anchor: 'hip', pose: POSES.sitWrite, turn: 30, shadow: false, expr: 'happy'})} />
     </Panel>
     <Notes
-      x={1000}
-      y={700}
-      w={880}
+      x={780}
+      y={720}
+      w={1100}
       size={19}
       title="Continuity"
       lines={['কেটলি সব সময় ৩টি; চুলার উপরেরটি ধোঁয়া দেয়', 'শেষে দোকান ও ঋণ এখনও আছে — সেট অপরিবর্তিত, শুধু আলো স্বাভাবিক', 'বৃষ্টির দিনে বেঞ্চ খালি/কম মানুষ, মেঝে ভেজা', 'চলমান বাস FG রাস্তায় ডান→বাম; চাকা frame-driven ঘোরে', 'বাসের গায়ে শুধু সাধারণ রুট বোর্ড (“লোকাল”, “ঢাকা”) — কোনো কোম্পানি নাম নেই']}
@@ -783,7 +783,7 @@ export const ED13: React.FC = () => {
           <g>
             <CamFrame base={sb} c={STALL.medium} label="B" />
             <CamFrame base={sb} c={STALL.counterClose} label="C" color="#c48a10" />
-            <CamFrame base={sb} c={{x: 3000, y: 1150, zoom: 0.55}} label="pan end" color="#2c7be5" dash />
+            <CamFrame base={sb} c={{x: 3000, y: 1360, zoom: 0.55}} label="pan end" color="#2c7be5" dash />
             <Arrow pts={[pS(sb, 4300, 1560), pS(sb, 2400, 1560), pS(sb, 1400, 1530)]} color="#2c7be5" dash />
             <Arrow pts={[pS(sb, 1390, 1400), pS(sb, 1100, 1420), pS(sb, 900, 1450)]} color="#2c9e5b" dash />
           </g>
