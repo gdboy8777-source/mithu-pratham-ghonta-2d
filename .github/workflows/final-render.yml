@@ -1,0 +1,101 @@
+name: Final render (concat + audio mux + ffprobe + Release)
+
+on:
+  workflow_dispatch:
+    inputs:
+      segments_run_id:
+        description: "Run ID of a successful 'Render segments' run"
+        required: true
+      tag:
+        description: "Release tag"
+        required: true
+        default: "v1.0.0"
+
+permissions:
+  contents: write
+  actions: read
+
+jobs:
+  final:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install ffmpeg
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: segment-*
+          path: segs
+          merge-multiple: true
+          run-id: ${{ inputs.segments_run_id }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Concatenate segments + mux supplied audio
+        run: |
+          set -euo pipefail
+          ls -la segs
+          mkdir -p out
+          : > out/list.txt
+          for f in $(ls segs/seg_*.mp4 | sort); do echo "file '$PWD/$f'" >> out/list.txt; done
+          cat out/list.txt
+          ffmpeg -hide_banner -loglevel error -f concat -safe 0 -i out/list.txt -c copy out/video_only.mp4
+          ffmpeg -hide_banner -loglevel error -i out/video_only.mp4 -i "inputs/audio/Generated Audio November 30, 2026 - 12_04PM.wav" \
+            -map 0:v:0 -map 1:a:0 -c:v copy -c:a aac -b:a 192k -ar 48000 -movflags +faststart -shortest \
+            out/mithu_pratham_ghonta_1080p30.mp4
+          ls -la out
+      - name: ffprobe verification
+        run: |
+          set -euo pipefail
+          F=out/mithu_pratham_ghonta_1080p30.mp4
+          ffprobe -v error -show_entries stream=index,codec_type,codec_name,profile,width,height,pix_fmt,r_frame_rate,avg_frame_rate,nb_frames,sample_rate,channels,duration -show_entries format=duration,size,bit_rate -of json "$F" > out/ffprobe.json
+          N=$(ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 "$F")
+          echo "video packets: $N"
+          python3 - "$N" <<'PY'
+          import json, sys
+          d = json.load(open("out/ffprobe.json"))
+          v = [s for s in d["streams"] if s["codec_type"] == "video"][0]
+          a = [s for s in d["streams"] if s["codec_type"] == "audio"]
+          n = int(sys.argv[1])
+          dur = float(d["format"]["duration"])
+          checks = {
+            "codec h264": v["codec_name"] == "h264",
+            "1920x1080": (v["width"], v["height"]) == (1920, 1080),
+            "30 fps": v["r_frame_rate"] == "30/1",
+            "yuv420p": v.get("pix_fmt") == "yuv420p",
+            "frames 26610 (+/-1)": abs(n - 26610) <= 1,
+            "audio present": len(a) == 1,
+            "duration 886-888 s": 886.0 <= dur <= 888.0,
+          }
+          for k, ok in checks.items():
+              print(("PASS " if ok else "FAIL ") + k)
+          json.dump({"checks": checks, "video_packets": n, "duration": dur}, open("out/verify.json", "w"), indent=1)
+          sys.exit(0 if all(checks.values()) else 1)
+          PY
+          sha256sum "$F" | tee out/SHA256SUMS.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: final-mp4
+          path: |
+            out/mithu_pratham_ghonta_1080p30.mp4
+            out/ffprobe.json
+            out/verify.json
+            out/SHA256SUMS.txt
+          retention-days: 30
+          compression-level: 0
+      - name: Tag + GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          T="${{ inputs.tag }}"
+          cat > out/notes.md <<NOTES
+          Final render of **স্কুলে দেরি করে আসা ছেলেটা অলস ছিল না | প্রথম ঘণ্টা** (code-built 2D Remotion animation).
+
+          - 1920×1080, 16:9, 30 fps, H.264 (yuv420p) + AAC audio (supplied narration/dialogue track, unmodified timing)
+          - Segments run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ inputs.segments_run_id }}
+          - Final run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          - Commit: ${{ github.sha }}
+          - ffprobe checks: see ffprobe.json / verify.json
+          NOTES
+          gh release create "$T" out/mithu_pratham_ghonta_1080p30.mp4 out/ffprobe.json out/verify.json out/SHA256SUMS.txt \
+            --title "প্রথম ঘণ্টা — final film $T" --notes-file out/notes.md --target "${{ github.sha }}"

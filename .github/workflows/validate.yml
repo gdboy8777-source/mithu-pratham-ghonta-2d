@@ -1,0 +1,48 @@
+name: Validate
+
+on:
+  push:
+    branches: [main]
+    paths: ["src/**", "production/**", "scripts/smoke_shots.tsx", "package*.json", ".github/workflows/validate.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - name: Install
+        run: npm ci --no-audit --no-fund
+      - name: Typecheck
+        run: npx tsc --noEmit
+      - name: Shot smoke test (SVG markup of all 105 shots, 5 frames each)
+        run: |
+          mkdir -p tmp
+          npx esbuild scripts/smoke_shots.tsx --bundle --platform=node --jsx=automatic --loader:.json=json --external:remotion --outfile=tmp/smoke.cjs --log-level=warning
+          node tmp/smoke.cjs
+      - name: Stage audio into public/
+        run: |
+          mkdir -p public/audio
+          cp "inputs/audio/Generated Audio November 30, 2026 - 12_04PM.wav" public/audio/mithu.wav
+      - name: Install ffmpeg
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
+      - name: Ensure headless browser
+        run: npx remotion browser ensure
+      - name: Composition metadata vs audio
+        run: |
+          set -euo pipefail
+          npx remotion compositions src/index.ts --log=error > tmp/comps.txt
+          cat tmp/comps.txt | grep -E "^Main" | tee tmp/main.txt
+          grep -q "1920x1080" tmp/main.txt
+          grep -Eq "\b30\b" tmp/main.txt
+          grep -q "26610" tmp/main.txt
+          A=$(ffprobe -v error -show_entries format=duration -of csv=p=0 public/audio/mithu.wav)
+          python3 -c "import sys,math; a=float('$A'); f=math.ceil(a*30); print('audio',a,'s ->',f,'frames'); sys.exit(0 if f==26610 else 1)"

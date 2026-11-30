@@ -7,7 +7,7 @@ import {shade} from '../utils/geom';
 // Full-frame (1920×1080) insert shots for evidence beats. Text content is taken verbatim from the
 // script / storyboard (§4.3). No invented numbers.
 
-const Hand: React.FC<{x: number; y: number; s?: number; rot?: number; skin?: string; sleeve?: string}> = ({x, y, s = 1, rot = 0, skin = '#b07a52', sleeve = '#a9c7e3'}) => (
+export const Hand: React.FC<{x: number; y: number; s?: number; rot?: number; skin?: string; sleeve?: string}> = ({x, y, s = 1, rot = 0, skin = '#b07a52', sleeve = '#a9c7e3'}) => (
   <g transform={`translate(${x} ${y}) rotate(${rot}) scale(${s})`}>
     <path d="M-40,40 C-60,0 -40,-40 0,-44 C40,-48 70,-20 64,20 C60,50 30,70 0,70 C-20,70 -34,60 -40,40Z" fill={skin} stroke={INK} strokeWidth={3} />
     <path d="M-30,-30 C-60,-50 -70,-80 -50,-90 C-30,-96 -14,-70 -4,-44" fill={skin} stroke={INK} strokeWidth={3} />
@@ -16,7 +16,7 @@ const Hand: React.FC<{x: number; y: number; s?: number; rot?: number; skin?: str
   </g>
 );
 
-const InkPen: React.FC<{x: number; y: number; s: number; color: string}> = ({x, y, s, color}) => (
+export const InkPen: React.FC<{x: number; y: number; s: number; color: string}> = ({x, y, s, color}) => (
   <g transform={`translate(${x} ${y}) scale(${s})`}>
     <rect x={-5} y={-60} width={10} height={110} rx={4} fill={color} stroke={INK} strokeWidth={2.5} />
     <path d="M-5,50 L0,64 L5,50Z" fill="#d8d8dc" stroke={INK} strokeWidth={2} />
@@ -24,7 +24,7 @@ const InkPen: React.FC<{x: number; y: number; s: number; color: string}> = ({x, 
   </g>
 );
 
-const PaperPage: React.FC<{x: number; y: number; w: number; h: number; rot?: number; ruled?: number; margin?: boolean; children?: React.ReactNode; color?: string}> = ({x, y, w, h, rot = 0, ruled = 52, margin = true, children, color = '#fbf6e8'}) => (
+export const PaperPage: React.FC<{x: number; y: number; w: number; h: number; rot?: number; ruled?: number; margin?: boolean; children?: React.ReactNode; color?: string}> = ({x, y, w, h, rot = 0, ruled = 52, margin = true, children, color = '#fbf6e8'}) => (
   <g transform={`rotate(${rot} ${x + w / 2} ${y + h / 2})`}>
     <rect x={x + 14} y={y + 16} width={w} height={h} fill="#000" opacity={0.18} />
     <rect x={x} y={y} width={w} height={h} fill={color} stroke={INK} strokeWidth={3} />
@@ -36,10 +36,11 @@ const PaperPage: React.FC<{x: number; y: number; w: number; h: number; rot?: num
   </g>
 );
 
-const DeskTop: React.FC<{color?: string}> = ({color = '#7f5532'}) => <WoodPlanks x={0} y={0} w={1920} h={1080} color={color} plank={120} seed={11} wear={0.7} />;
+export const DeskTop: React.FC<{color?: string}> = ({color = '#7f5532'}) => <WoodPlanks x={0} y={0} w={1920} h={1080} color={color} plank={120} seed={11} wear={0.7} />;
 
 /** Attendance register close-up. `ink`: 'late' = red দেরি being written; 'present' = black উপস্থিত. */
-export const RegisterInsert: React.FC<{ink: 'late' | 'present'; progress?: number}> = ({ink, progress = 1}) => {
+export const RegisterInsert: React.FC<{ink: 'late' | 'present' | 'absent' | 'regular'; progress?: number; hand?: boolean}> = ({ink: mode, progress = 1, hand = true}) => {
+  const ink: 'late' | 'present' = mode === 'late' || mode === 'absent' ? 'late' : 'present';
   const rows = 9;
   const mithuRow = 4;
   const cols = 8;
@@ -70,6 +71,13 @@ export const RegisterInsert: React.FC<{ink: 'late' | 'present'; progress?: numbe
               const cx = x0 + c * cw + cw / 2;
               const cy = y0 + r * 72 + 48;
               if (r === mithuRow) {
+                if (mode === 'absent') {
+                  if (c < 5) return <text key={c} x={cx} y={cy} fontFamily={FONT_BN} fontSize={32} fontWeight={600} textAnchor="middle" fill={PALETTE.redInk} opacity={0.9}>দেরি</text>;
+                  return c < 8 ? <line key={c} x1={cx - 16} y1={cy - 10} x2={cx + 16} y2={cy - 10} stroke="#6a6a6a" strokeWidth={3} opacity={0.6} /> : null;
+                }
+                if (mode === 'regular') {
+                  return <text key={c} x={cx} y={cy} fontFamily={FONT_BN} fontSize={26} fontWeight={600} textAnchor="middle" fill={PALETTE.blackInk} opacity={c < 7 || progress > 0.5 ? 0.9 : 0}>উপস্থিত</text>;
+                }
                 const filled = ink === 'late' ? c < 5 : c < 6;
                 const isNew = ink === 'late' ? c === 5 : c === 6;
                 if (filled) {
@@ -101,12 +109,12 @@ export const RegisterInsert: React.FC<{ink: 'late' | 'present'; progress?: numbe
         <rect x={300} y={y0 + mithuRow * 72} width={1320} height={72} fill={ink === 'late' ? '#f6d9d4' : '#e4ecd9'} opacity={0.35} />
       </PaperPage>
       {/* teacher's hand with pen at the new entry */}
-      <g transform={`translate(${x0 + (ink === 'late' ? 5 : 6) * cw + cw * (0.3 + 0.6 * progress)} ${y0 + mithuRow * 72 + 40})`}>
+      {hand && mode !== 'absent' && mode !== 'regular' ? <g transform={`translate(${x0 + (ink === 'late' ? 5 : 6) * cw + cw * (0.3 + 0.6 * progress)} ${y0 + mithuRow * 72 + 40})`}>
         <g transform="rotate(-35)">
           <InkPen x={0} y={-60} s={2.2} color={ink === 'late' ? PALETTE.redInk : '#222'} />
         </g>
         <Hand x={60} y={20} s={1.1} rot={-30} sleeve="#a9c7e3" skin="#9c6b47" />
-      </g>
+      </g> : null}
     </g>
   );
 };

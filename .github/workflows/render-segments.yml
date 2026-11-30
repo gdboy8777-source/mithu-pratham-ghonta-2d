@@ -1,0 +1,67 @@
+name: Render segments (full film, parallel)
+
+on:
+  workflow_dispatch:
+    inputs:
+      segments:
+        description: "Number of equal frame-range segments (matrix size, max 20)"
+        required: true
+        default: "20"
+
+permissions:
+  contents: read
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+    steps:
+      - id: plan
+        run: |
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json
+          total = 26610
+          n = max(1, min(20, int("${{ inputs.segments }}")))
+          size = -(-total // n)
+          segs = [{"i": i, "a": i * size, "b": min(total, (i + 1) * size) - 1} for i in range(n) if i * size < total]
+          print("matrix=" + json.dumps({"include": segs}))
+          PY
+
+  render:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJson(needs.plan.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - name: Install
+        run: npm ci --no-audit --no-fund
+      - name: Stage audio into public/
+        run: |
+          mkdir -p public/audio
+          cp "inputs/audio/Generated Audio November 30, 2026 - 12_04PM.wav" public/audio/mithu.wav
+      - name: Ensure headless browser
+        run: npx remotion browser ensure
+      - name: Render frames ${{ matrix.a }}-${{ matrix.b }}
+        run: |
+          set -euo pipefail
+          mkdir -p out
+          ID=$(printf '%02d' ${{ matrix.i }})
+          npx remotion render src/index.ts Main "out/seg_${ID}.mp4" \
+            --frames=${{ matrix.a }}-${{ matrix.b }} --codec=h264 --crf=18 --pixel-format=yuv420p \
+            --muted --concurrency=4 --log=error
+          ls -la out
+          echo "${{ matrix.a }} ${{ matrix.b }} $(sha256sum out/seg_${ID}.mp4)" > "out/seg_${ID}.txt"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: segment-${{ matrix.i }}
+          path: out
+          retention-days: 14
+          compression-level: 0

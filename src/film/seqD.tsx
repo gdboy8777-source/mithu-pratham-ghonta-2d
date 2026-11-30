@@ -1,0 +1,312 @@
+// SEQ 11–14 · shots 81–105 (11:17.1 – 14:47.0). Staging follows KS13–KS15.
+import React from 'react';
+import {ShotDef, Actor, exprAt, keyAt} from './core';
+import {seg, camMove, camPath, push, posePath, walkTo, walk, run, osc, mixPose} from './anim';
+import {dA, dB} from './timing';
+import {Zm, pick, inClass, ClassWide, Bench, BENCH, mithuSeat, mithuStand, DeskBook, OpenBook, Stall, STALL, Students, EXTRAS} from './stage';
+import {RegisterInsert, LedgerInsert, BlisterInsert, FloorInsert} from '../design/Inserts';
+import {ResultInsert, PledgeInsert, ClockInsert, BookLedgerInsert, NotebookInsert} from './inserts2';
+import {SchoolExteriorSet, SCHOOL} from '../env/sets/SchoolExterior';
+import {HomeSet, HOME} from '../env/sets/Home';
+import {BoardSum} from '../design/EnvironmentSheets';
+import {Character} from '../characters/Character';
+import {POSES, Pose} from '../characters/pose';
+import {MITHU, REHANA, MOU, CLASS_SIR, NAIM, SUMON, CUSTOMER_A, CUSTOMER_B} from '../characters/cast';
+import {Book, Kettle, TeaCup, SandalPair} from '../props/Props';
+import {Cam} from '../env/Stage';
+import {cproj} from '../env/sets/Classroom';
+import {INK} from '../design/tokens';
+
+const reg = <Book kind="register" s={0.5} y={-10} />;
+const palm: Pose = {armR: {out: 20, fwd: 45, elbow: 50, hand: 'open', front: true}, armL: {out: 8, fwd: 4, elbow: 10}};
+const pour: Pose = {armR: {out: 14, fwd: 40, elbow: 50, hand: 'hold', front: true}, armL: {out: 10, fwd: 40, elbow: 70, hand: 'hold', front: true}, lean: 6};
+const pourTilt: Pose = {armR: {out: 18, fwd: 55, elbow: 35, hand: 'hold', front: true, handRot: -25}, armL: {out: 10, fwd: 42, elbow: 72, hand: 'hold', front: true}, lean: 8};
+const pourAt = (g: number, seed = 0): Pose => mixPose(pour, pourTilt, (1 + osc(g, 36, seed)) / 2);
+const resultPaper = <rect x={-30} y={-60} width={60} height={80} fill="#fbf6ea" stroke={INK} strokeWidth={2} />;
+const handOnHead: Pose = {armR: {out: 34, fwd: 40, elbow: 70, hand: 'open', front: true}, armL: {out: 8, fwd: 30, elbow: 70, hand: 'hold', front: true}};
+const writeSit: Pose = POSES.sitWrite;
+
+/** Sumon at the classroom door (screen-right), same spot as Mithu in shot 4 (axis lock). */
+const sumonDoor = (o: object = {}) => inClass(SUMON, 3.55, 7.95, {outfit: 'school', turn: -70, pose: POSES.headDown, expr: 'ashamed', talk: false, ...o});
+
+/** After-school stall (K30 geography): Rehana (new sandals) left, Naim at the stove, Mithu on the bench. */
+const Resolution: React.FC<{c: {g: number; f: number; dur: number; t: number}; cam: Cam; uid: string; mithu?: object | false; rehana?: object; naim?: object; customers?: boolean; mithuEnter?: number}> = ({c, cam, uid, mithu, rehana, naim, customers}) => (
+  <Stall
+    c={c}
+    uid={uid}
+    tod="afternoon"
+    cam={cam}
+    back={
+      <>
+        <Actor def={REHANA} x={860} y={STALL.platform} turn={25} expr="gentle" newSandals pose={{...POSES.holdFront, lean: 8}} holdR={<Book kind="credit" s={0.4} y={-10} />} {...rehana} />
+        <Actor def={NAIM} x={1300} y={STALL.platform} turn={-25} pose={pourAt(c.g, 5)} holdR={<Kettle s={0.55} y={-6} steam={0.5} />} talk={false} {...naim} />
+      </>
+    }
+    front={
+      <>
+        {mithu === false ? null : <Actor def={MITHU} outfit="school" x={1000} y={STALL.benchSeat + 12} anchor="hip" pose={writeSit} turn={35} shadow={false} expr="happy" holdL={<Book kind="personal" s={0.4} y={-10} />} {...mithu} />}
+        {customers ? (
+          <>
+            <Actor def={CUSTOMER_A} x={1640} y={STALL.ground} turn={-60} pose={{...POSES.standRelaxed, armR: {out: 10, fwd: 60, elbow: 90, hand: 'hold', front: true}}} holdR={<TeaCup s={0.5} y={6} />} talk={false} />
+            <Actor def={CUSTOMER_B} x={1820} y={STALL.ground + 10} turn={-70} pose={POSES.standRelaxed} talk={false} />
+          </>
+        ) : null}
+      </>
+    }
+  />
+);
+
+export const SEQ_D: ShotDef[] = [
+  {
+    shot: 81,
+    tod: 'morning',
+    render: (c) => {
+      const off = c.g - c.f;
+      const sirA = dA('D50') - off - 10;
+      const miA = dA('D51') - off - 8;
+      if (c.f < sirA) return <Zm z={1 + 0.05 * seg(c.f, 0, sirA)}>{<BlisterInsert sleeve="#fbfaf6" sleeveLine="#e2ddd0" />}</Zm>;
+      if (c.f < miA) return <Bench c={c} uid="s81s" cam={{x: 820, y: 1100, zoom: 3.0}} mithu={<><Actor def={CLASS_SIR} x={800} y={BENCH.floor - 4} turn={50} pose={POSES.holdFront} holdL={reg} expr="gentle" />{mithuSeat({def: MITHU, outfit: 'clean', pose: POSES.sit, turn: -30, expr: 'neutral'})}</>} desk={<OpenBook x={BENCH.narratorX} />} />;
+      return <Bench c={c} uid="s81m" cam={push({x: 1150, y: 1210, zoom: 3.2}, 0.04, c.f - miA, c.dur - miA)} mithu={<><Actor def={CLASS_SIR} x={800} y={BENCH.floor - 4} turn={50} pose={POSES.holdFront} holdL={reg} expr="gentle" />{mithuSeat({def: MITHU, outfit: 'clean', pose: POSES.sit, turn: -30, expr: 'happy'})}</>} desk={<><DeskBook /><OpenBook x={BENCH.narratorX} /></>} />;
+    },
+  },
+  {
+    shot: 82,
+    tod: 'morning',
+    render: (c) => {
+      if (c.f < c.dur * 0.55) return <Zm z={1 + 0.06 * seg(c.f, 0, c.dur * 0.55)} cx={760} cy={430}>{<ResultInsert later p={seg(c.f, 0, 20)} />}</Zm>;
+      const f = c.f - c.dur * 0.55;
+      return <SchoolExteriorSet uid="s82" cam={camMove(SCHOOL.verandah, {...SCHOOL.verandah, zoom: 1.2, x: 2300}, f, 0, c.dur * 0.45)} tod="morning" frame={c.g} actors={<><Actor def={MITHU} outfit="clean" x={2300} y={1500} turn={20} pose={POSES.holdFront} holdR={resultPaper} expr="proud" talk={false} /><Actor def={EXTRAS[0]} outfit="school" x={2550} y={1500} turn={-40} expr="happy" talk={false} /></>} />;
+    },
+  },
+  {
+    shot: 83,
+    tod: 'day',
+    render: (c) => {
+      const cam = camMove({x: 1430, y: 1150, zoom: 3.2}, {x: 1430, y: 1020, zoom: 3.0}, c.f, c.dur * 0.2, c.dur * 0.8);
+      return <HomeSet uid="s83" cam={cam} tod="day" window="day" lamp={false} actors={<><Actor def={MOU} x={1180} y={HOME.floor} turn={30} expr="happy" /><Actor def={REHANA} x={1430} y={HOME.floor} turn={10} expr={exprAt([[0, 'surprised'], [c.dur * 0.6, 'crying']], c.f)} pose={POSES.holdFront} holdR={resultPaper} /><Actor def={MITHU} outfit="school" x={1680} y={HOME.floor} turn={-40} expr="proud" /></>} />;
+    },
+  },
+  {
+    shot: 84,
+    tod: 'day',
+    render: (c) => {
+      const off = c.g - c.f;
+      const d52 = dA('D52') - off;
+      const cam = camPath([[0, {x: 1420, y: 1180, zoom: 1.35}], [d52, {x: 1500, y: 1080, zoom: 2.0}], [c.dur, {x: 1530, y: 1060, zoom: 2.5}]], c.f);
+      return <HomeSet uid="s84" cam={cam} tod="day" window="day" lamp={false} actors={<><Actor def={MOU} x={1180} y={HOME.floor} turn={30} expr="happy" /><Actor def={REHANA} x={1460} y={HOME.floor} turn={40} expr={exprAt([[0, 'crying'], [dB('D52') - off, 'gentle']], c.f)} pose={c.f > d52 - 20 ? handOnHead : POSES.holdFront} holdL={resultPaper} /><Actor def={MITHU} outfit="school" x={1620} y={HOME.floor} turn={-45} expr={exprAt([[0, 'proud'], [d52, 'gentle']], c.f)} pose={c.f > d52 + 30 ? {...POSES.stand, armR: {out: 30, fwd: 50, elbow: 60, hand: 'hold', front: true}} : POSES.stand} /></>} />;
+    },
+  },
+  {
+    shot: 85,
+    tod: 'afternoon',
+    render: (c) => {
+      const cam = camPath([[0, {x: 1500, y: 1220, zoom: 0.7}], [c.dur * 0.3, {x: 1450, y: 1220, zoom: 1.0}], [c.dur * 0.65, {x: 900, y: 1200, zoom: 1.25}], [c.dur, {x: 700, y: 1240, zoom: 1.2}]], c.f);
+      const m = walkTo(c.f, c.dur * 0.55, c.dur, 200, 560, 120, POSES.strap, POSES.strap);
+      return <Resolution c={c} uid="s85" cam={cam} customers mithu={{x: m.x, y: STALL.ground + 20, anchor: 'feet', turn: m.moving ? 75 : 40, pose: m.pose, holdL: undefined, expr: 'happy', shadow: true}} />;
+    },
+  },
+  {
+    shot: 86,
+    tod: 'afternoon',
+    render: (c) => {
+      const cam = camMove({x: 1000, y: 1250, zoom: 2.2}, {x: 920, y: 1230, zoom: 1.7}, c.f, 0, c.dur * 0.6);
+      return (
+        <Stall
+          c={c}
+          uid="s86"
+          tod="afternoon"
+          cam={cam}
+          back={<Actor def={NAIM} x={1300} y={STALL.platform} turn={-25} pose={pourAt(c.g, 5)} holdR={<Kettle s={0.55} y={-6} steam={0.5} />} talk={false} />}
+          front={
+            <>
+              <Actor def={REHANA} x={760} y={STALL.benchSeat + 12} anchor="hip" pose={writeSit} turn={40} shadow={false} expr="gentle" newSandals holdL={<Book kind="credit" s={0.4} y={-10} />} />
+              <Actor def={MITHU} outfit="school" x={980} y={STALL.benchSeat + 12} anchor="hip" pose={c.f > c.dur * 0.25 ? POSES.sit : writeSit} turn={c.f > c.dur * 0.25 ? -20 : 30} shadow={false} expr="gentle" holdL={<Book kind="maths" s={0.4} y={-10} />} />
+            </>
+          }
+        />
+      );
+    },
+  },
+  {
+    shot: 87,
+    tod: 'neutral',
+    render: (c) => <Zm z={1.04 + 0.06 * seg(c.f, c.dur * 0.6, c.dur)} cx={960} cy={keyAt([[0, 420], [c.dur * 0.7, 680]], c.f)}>{<LedgerInsert reveal={4} highlight={c.f > c.dur * 0.6 ? 3 : -1} />}</Zm>,
+  },
+  {
+    shot: 88,
+    tod: 'afternoon',
+    render: (c) => {
+      const off = c.g - c.f;
+      const d56b = dB('D56') - off + 8;
+      if (c.f < d56b)
+        return (
+          <Stall
+            c={c}
+            uid="s88"
+            tod="afternoon"
+            cam={camMove({x: 960, y: 1290, zoom: 3.0}, {x: 990, y: 1230, zoom: 3.2}, c.f, 0, dA('D56') - off)}
+            back={null}
+            front={<Actor def={MITHU} outfit="school" x={980} y={STALL.benchSeat + 12} anchor="hip" pose={{...POSES.sit, armR: {out: 10, fwd: 70, elbow: 40, hand: 'hold', front: true}}} turn={-25} shadow={false} expr={exprAt([[0, 'neutral'], [dA('D56') - off, 'happy']], c.f)} holdR={<Book kind="personal" s={0.4} y={-10} />} />}
+          />
+        );
+      return (
+        <Zm z={1 + 0.06 * seg(c.f, d56b, c.dur)} cx={1000} cy={760}>
+          <FloorInsert wet={0.2}>
+            <g transform="translate(470 960) scale(1 0.42)">
+              <SandalPair x={0} y={0} s={3.0} rot={-8} />
+            </g>
+            <Character def={REHANA} x={1150 - 60 * (1 - seg(c.f, d56b, d56b + 30))} y={1010} scale={7.5} turn={20} pose={POSES.stand} newSandals shadow={false} />
+          </FloorInsert>
+        </Zm>
+      );
+    },
+  },
+  {
+    shot: 89,
+    tod: 'neutral',
+    render: (c) => {
+      const off = c.g - c.f;
+      const w0 = dA('W05') - off;
+      const w1 = dB('W05') - off;
+      return <Zm z={1 + 0.07 * seg(c.f, 0, c.dur)} cx={960} cy={500}>{<PledgeInsert uid="s89" p={c.f < w0 ? 0 : seg(c.f, w0, w1, (t) => t)} />}</Zm>;
+    },
+  },
+  {
+    shot: 90,
+    tod: 'morning',
+    render: (c) => {
+      const cam = camMove({x: 960, y: 430, zoom: 2.0}, {x: 1400, y: 560, zoom: 2.0}, c.f, c.dur * 0.2, c.dur * 0.9);
+      return <ClassWide c={c} uid="s90" cam={cam} board={<BoardSum />} extra={[inClass(CLASS_SIR, 0.4, 8.6, {turn: -40, pose: POSES.holdFront, holdL: reg}), sumonDoor({pose: POSES.strap})]} />;
+    },
+  },
+  {
+    shot: 91,
+    tod: 'morning',
+    render: (c) => {
+      const off = c.g - c.f;
+      const d57 = dA('D57') - off;
+      const sp = cproj(2.6, 0, 8.3);
+      const cam = c.f < d57 - 6 ? {x: 1130, y: 500, zoom: 2.1} : {x: sp.x + 40, y: sp.y - 150, zoom: 3.0};
+      return <ClassWide c={c} uid="s91" cam={cam} empty={false} extra={[inClass(CLASS_SIR, 2.6, 8.3, {turn: keyAt([[0, -60], [d57 - 30, 70]], c.f), pose: c.f > d57 ? palm : POSES.holdFront, holdL: reg, expr: 'stern'}), sumonDoor()]} />;
+    },
+  },
+  {
+    shot: 92,
+    tod: 'morning',
+    render: (c) => {
+      const sp = cproj(3.55, 0, 7.95);
+      return <ClassWide c={c} uid="s92" cam={{x: sp.x, y: sp.y - 190, zoom: 4.6}} extra={[sumonDoor({blink: c.f > c.dur * 0.6 && c.f < c.dur * 0.6 + 5 ? 1 : undefined})]} />;
+    },
+  },
+  {
+    shot: 93,
+    tod: 'morning',
+    render: (c) => {
+      const t = seg(c.f, c.dur * 0.2, c.dur * 0.7);
+      const cam = camMove({x: 1150, y: 1290, zoom: 2.8}, {x: 1150, y: 1180, zoom: 2.6}, c.f, c.dur * 0.2, c.dur * 0.75);
+      const node = t < 0.5 ? mithuSeat({def: MITHU, outfit: 'clean', pose: mixPose(POSES.sit, {...POSES.sit, lean: 20}, t * 2), turn: -25, expr: 'determined'}) : mithuStand({def: MITHU, outfit: 'clean', pose: mixPose({...POSES.stand, lean: 15}, POSES.stand, (t - 0.5) * 2), turn: -40, expr: 'determined', y: BENCH.floor + (1 - t) * 40});
+      return <Bench c={c} uid="s93" cam={cam} back="surprised" look={20} mithu={node} desk={<><DeskBook /><OpenBook x={BENCH.narratorX} /></>} />;
+    },
+  },
+  {
+    shot: 94,
+    tod: 'morning',
+    render: (c) => {
+      const off = c.g - c.f;
+      const end = dB('D58') - off + 10;
+      if (c.f < end) return <Bench c={c} uid="s94" cam={push({x: 1080, y: 1230, zoom: 2.2}, 0.1, c.f, end)} back="surprised" look={25} mithu={mithuStand({def: MITHU, outfit: 'clean', pose: POSES.explain, turn: -40, expr: 'determined'})} desk={<><DeskBook /><OpenBook x={BENCH.narratorX} /></>} />;
+      return <ClassWide c={c} uid="s94w" cam={{x: 1000, y: 560, zoom: 1.2}} extra={[inClass(CLASS_SIR, 2.6, 8.3, {turn: 160, pose: POSES.holdFront, holdL: reg, expr: 'surprised'}), sumonDoor()]} />;
+    },
+  },
+  {
+    shot: 95,
+    tod: 'morning',
+    render: (c) => {
+      const off = c.g - c.f;
+      const d59 = dA('D59') - off;
+      // sir crouches to Sumon at the door (D59 on screen), then leads him to the bench beside Mithu
+      const lead = seg(c.f, 0, d59 - 30);
+      const sx = 3.55 - lead * 0.25;
+      const tx = 2.6 + lead * 0.3;
+      const cam = camMove({x: 1150, y: 520, zoom: 2.0}, {x: 1230, y: 480, zoom: 2.6}, c.f, 0, d59);
+      return <ClassWide c={c} uid="s95" cam={cam} extra={[inClass(CLASS_SIR, tx, 8.0, {turn: keyAt([[0, 90], [d59 - 20, 60]], c.f), pose: c.f > d59 - 20 ? {...palm, lean: 14} : {...walk(c.f * 3, 120), armR: {out: 30, fwd: 40, elbow: 40, hand: 'open', front: true}}, expr: 'gentle'}), inClass(SUMON, sx, 7.95, {outfit: 'school', turn: -60, pose: POSES.strap, expr: 'sad', talk: false})]} />;
+    },
+  },
+  {
+    shot: 96,
+    tod: 'morning',
+    render: (c) => (
+      <Bench
+        c={c}
+        uid="s96"
+        cam={push({x: 1050, y: 1260, zoom: 2.0}, 0.05, c.f, c.dur)}
+        mithu={
+          <>
+            <Actor def={CLASS_SIR} x={560} y={BENCH.floor - 10} turn={60} pose={{...POSES.holdFront, lean: 12, headNod: 0.12}} holdL={reg} expr="gentle" talk={false} />
+            <Actor def={SUMON} outfit="school" x={700} y={BENCH.floor - 10} turn={-60} pose={POSES.strap} expr="sad" talk={false} />
+            {mithuSeat({def: MITHU, outfit: 'clean', pose: writeSit, turn: -12, expr: 'gentle'})}
+          </>
+        }
+        desk={<><OpenBook x={BENCH.mithuX + 40} /><OpenBook x={BENCH.narratorX} /></>}
+      />
+    ),
+  },
+  {
+    shot: 97,
+    tod: 'morning',
+    render: (c) => {
+      const cam = camMove({x: 900, y: 640, zoom: 2.2}, {x: 960, y: 560, zoom: 1.05}, c.f, 0, c.dur);
+      return <ClassWide c={c} uid="s97" cam={cam} extra={[inClass(CLASS_SIR, 1.6, 8.0, {turn: 120, pose: {...POSES.holdFront, headNod: 0.1}, holdL: reg, expr: 'gentle', talk: false}), inClass(SUMON, 1.9, 7.6, {outfit: 'school', turn: 200, pose: POSES.strap, talk: false})]} />;
+    },
+  },
+  {
+    shot: 98,
+    tod: 'morning',
+    render: (c) => {
+      if (c.f < c.dur * 0.45) return <SchoolExteriorSet uid="s98" cam={camMove({x: 1300, y: 1250, zoom: 0.62}, {x: 1700, y: 1250, zoom: 0.62}, c.f, 0, c.dur * 0.45)} tod="morning" frame={c.g} actors={<Students c={c} ground={SCHOOL.ground} n={4} x0={900} x1={2600} seed={41} />} />;
+      return <Bench c={c} uid="s98b" cam={camMove(BENCH.base, BENCH.medium, c.f, c.dur * 0.45, c.dur)} mithu={mithuSeat({def: MITHU, outfit: 'clean', pose: writeSit, turn: -12, expr: 'gentle'})} desk={<><OpenBook x={BENCH.mithuX + 40} /><OpenBook x={BENCH.narratorX} /></>} />;
+    },
+  },
+  {
+    shot: 99,
+    tod: 'afternoon',
+    render: (c) => {
+      if (c.f < 40) return <Zm z={1.04}>{<NotebookInsert uid="s99" lines={['২৫০ × ৫ = ১২৫০']} sums p={1} />}</Zm>;
+      const m = walkTo(c.f, 40, c.dur * 0.75, 300, 1000, 120, POSES.strap, POSES.strap);
+      return <Resolution c={c} uid="s99b" cam={camMove({x: 1150, y: 1230, zoom: 1.0}, {x: 1150, y: 1230, zoom: 1.15}, c.f, 40, c.dur)} mithu={{x: m.x, y: STALL.ground + 20, anchor: 'feet', turn: m.moving ? 75 : 30, pose: m.pose, holdL: undefined, expr: 'happy', shadow: true}} />;
+    },
+  },
+  {shot: 100, tod: 'afternoon', render: (c) => <Resolution c={c} uid="s100" cam={{x: 1150, y: 1230, zoom: 1.15}} customers />},
+  {shot: 101, tod: 'neutral', render: (c) => <Zm z={1 + 0.03 * seg(c.f, 0, c.dur)} cx={1180} cy={560}>{<RegisterInsert ink="regular" progress={1} hand={false} />}</Zm>},
+  {
+    shot: 102,
+    tod: 'morning',
+    render: (c) => {
+      const p = pick(c.f, [c.dur * 0.4, c.dur * 0.55], [0, 1, 2]);
+      if (p.i === 0) {
+        const x = 300 + c.f * 14;
+        return <SchoolExteriorSet uid="s102a" hideFg cam={{x: 1100, y: 1280, zoom: 1.0}} tod="morning" frame={c.g} actors={<Actor def={MITHU} outfit="school" x={x} y={SCHOOL.ground} turn={80} pose={run(c.f * 14)} expr="worried" talk={false} />} />;
+      }
+      if (p.i === 1) return <ClockInsert h={8} m={50} />;
+      return <Bench c={c} uid="s102c" cam={BENCH.medium} mithu={mithuSeat({def: MITHU, outfit: 'clean', pose: writeSit, turn: -12, expr: 'gentle'})} desk={<><OpenBook x={BENCH.mithuX + 40} /><OpenBook x={BENCH.narratorX} /></>} />;
+    },
+  },
+  {
+    shot: 103,
+    tod: 'morning',
+    render: (c) => {
+      const cam = camPath([[0, {x: 1100, y: 540, zoom: 1.4}], [c.dur * 0.6, {x: 1260, y: 520, zoom: 2.0}], [c.dur, {x: 1000, y: 600, zoom: 1.9}]], c.f);
+      return <ClassWide c={c} uid="s103" cam={cam} board={<BoardSum />} />;
+    },
+  },
+  {shot: 104, tod: 'neutral', render: (c) => <Zm z={1 + 0.05 * seg(c.f, 0, c.dur)} cx={900} cy={540}>{<BookLedgerInsert p={1} />}</Zm>},
+  {
+    shot: 105,
+    tod: 'morning',
+    render: (c) => <Bench c={c} uid="s105" cam={camMove(BENCH.medium, {x: 1000, y: 1150, zoom: 1.3}, c.f, 0, c.dur)} mithu={mithuSeat({def: MITHU, outfit: 'clean', pose: writeSit, turn: -12, expr: 'gentle'})} desk={<><OpenBook x={BENCH.mithuX + 40} /><OpenBook x={BENCH.narratorX} /></>} />,
+  },
+];
+void posePath;
+void walk;
+void DeskBook;
+void STALL;

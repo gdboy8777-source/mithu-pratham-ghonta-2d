@@ -1,0 +1,65 @@
+name: Preview (QA stills + motion clips)
+
+on:
+  workflow_dispatch:
+    inputs:
+      frames:
+        description: "Comma-separated global frames for stills (e.g. 30,700,1500)"
+        required: true
+        default: "30,700,1500"
+      clips:
+        description: "Comma-separated frame ranges for short H.264 motion clips (e.g. 600-750,1580-1700); empty = none"
+        required: false
+        default: ""
+      tag:
+        description: "Artifact label"
+        required: true
+        default: "qa"
+
+permissions:
+  contents: read
+
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - name: Install
+        run: npm ci --no-audit --no-fund
+      - name: Typecheck
+        run: npx tsc --noEmit
+      - name: Stage audio into public/
+        run: |
+          mkdir -p public/audio
+          cp "inputs/audio/Generated Audio November 30, 2026 - 12_04PM.wav" public/audio/mithu.wav
+      - name: Ensure headless browser
+        run: npx remotion browser ensure
+      - name: Bundle once
+        run: npx remotion bundle src/index.ts --out-dir=tmp/bundle --log=error
+      - name: Render stills
+        run: |
+          set -euo pipefail
+          mkdir -p out/stills
+          for f in $(echo "${{ inputs.frames }}" | tr ',' ' '); do
+            npx remotion still tmp/bundle Main "out/stills/f$(printf '%05d' $f).jpg" --frame=$f --image-format=jpeg --jpeg-quality=88 --log=error
+          done
+          ls -la out/stills
+      - name: Render motion clips
+        if: ${{ inputs.clips != '' }}
+        run: |
+          set -euo pipefail
+          mkdir -p out/clips
+          for r in $(echo "${{ inputs.clips }}" | tr ',' ' '); do
+            npx remotion render tmp/bundle Main "out/clips/clip_${r}.mp4" --frames=$r --codec=h264 --crf=23 --concurrency=4 --log=error
+          done
+          ls -la out/clips
+      - uses: actions/upload-artifact@v4
+        with:
+          name: preview-${{ inputs.tag }}
+          path: out
+          retention-days: 14

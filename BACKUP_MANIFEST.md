@@ -12,7 +12,8 @@
 | Character designs (APPROVED 2026-11-30) | `approvals/character_designs/` (CD01–CD17, PDF, APPROVAL.md) | Git (stills run 46501276204) | — | ✅ commit 347cb58 |
 | Environment designs (APPROVED 2026-11-30) | `approvals/environment_designs/` (ED01–ED14, PDF, APPROVAL.md) | Git (stills run 46506547823) | — | ✅ commit bd5ba38 |
 | Key-scene board (APPROVED 2026-11-30) | `approvals/key_scenes/` (KS01–KS15, PDF, README) + `production/shot_times.json` | Git (stills run 46510924003) | — | ✅ commit d3918fe |
-| Key-scene board | `approvals/key_scenes/` | Git | — | pending |
+| Animation source (Stage 7–8) | `src/film/` (105 shot definitions, lip-sync, camera), `src/Root.tsx` (Main 1920×1080, 30 fps, 26 610 frames), `scripts/smoke_shots.tsx` | Git | — | see commit log |
+| Render workflows | `.github/workflows/{validate,preview,render-segments,final-render}.yml` | Git | — | see commit log |
 | Final MP4 | GitHub Release asset | Release | — | pending |
 
 Not stored: secrets/tokens (never committed), `node_modules`, caches, temporary frames, render chunks.
