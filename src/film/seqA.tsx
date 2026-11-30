@@ -90,7 +90,7 @@ export const SEQ_A: ShotDef[] = [
       const d1 = dA('D01') - (c.g - c.f);
       const mx = keyAt([[0, 4.2], [d1 - 25, 3.55]], c.f);
       const walking = c.f < d1 - 25;
-      const cam = push({x: 1130, y: 500, zoom: 2.1}, 0.06, c.f, c.dur);
+      const cam = push({x: 1160, y: 500, zoom: 2.1}, 0.16, c.f, c.dur);
       const sirE = exprAt([[0, 'stern'], [d1, 'angry']], c.f);
       return (
         <ClassWide

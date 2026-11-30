@@ -262,7 +262,7 @@ export const SEQ_B: ShotDef[] = [
       const mouCut = d23 + (dB('D23') - dA('D23')) * 0.45;
       const back = d23 + (dB('D23') - dA('D23')) * 0.62;
       if (c.f >= mouCut && c.f < back)
-        return <HomeSet uid="s45m" cam={camMove({x: 1580, y: 1180, zoom: 1.9}, {x: 1600, y: 1190, zoom: 2.0}, c.f, mouCut, back)} tod="rain" window="rain" lamp={false} actorsBack={<Mora x={1600} y={HOME.floor} />} actors={<Actor def={MOU} x={1600} y={HOME.floor - MORA_H} anchor="hip" pose={{...POSES.slump, legR: POSES.sit.legR, legL: POSES.sit.legL}} turn={10} expr="tired" blink={0.5} talk={false} />} />;
+        return <HomeSet uid="s45m" cam={camMove({x: 1580, y: 1320, zoom: 1.9}, {x: 1600, y: 1330, zoom: 2.0}, c.f, mouCut, back)} tod="rain" window="rain" lamp={false} actors={<Actor def={MOU} x={1600} y={HOME.floor} pose={{...POSES.slump, armR: {out: 30, fwd: 40, elbow: 140, hand: 'open', front: true}}} turn={15} expr="tired" blink={0.5} talk={false} />} />;
       if (c.f >= back) return <Stall c={c} uid="s45c" tod="rain" rain cam={{x: 1160, y: 1160, zoom: 2.6}} back={<Actor def={MITHU} outfit="shop" x={1160} y={STALL.platform} turn={-10} pose={pourAt(c.g, 3)} holdR={<Kettle s={0.55} y={-6} />} expr="sad" blisters />} />;
       return <Stall c={c} uid="s45" tod="rain" rain cam={push({x: 860, y: 1150, zoom: 2.6}, 0.04, c.f, mouCut)} back={<Actor def={REHANA} x={830} y={STALL.platform} turn={30} pose={POSES.slump} expr={exprAt([[0, 'tired'], [d23, 'sad']], c.f)} />} />;
     },

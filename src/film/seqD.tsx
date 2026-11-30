@@ -195,7 +195,7 @@ export const SEQ_D: ShotDef[] = [
     tod: 'morning',
     render: (c) => {
       const sp = cproj(3.55, 0, 7.95);
-      return <ClassWide c={c} uid="s92" cam={{x: sp.x + 10, y: sp.y - 215, zoom: 5.4}} extra={[sumonDoor({blink: c.f > c.dur * 0.6 && c.f < c.dur * 0.6 + 5 ? 1 : undefined})]} />;
+      return <ClassWide c={c} uid="s92" drop={(k) => k.X > 0.8 && k.Z > 5.5} cam={{x: sp.x + 10, y: sp.y - 215, zoom: 5.4}} extra={[sumonDoor({blink: c.f > c.dur * 0.6 && c.f < c.dur * 0.6 + 5 ? 1 : undefined})]} />;
     },
   },
   {

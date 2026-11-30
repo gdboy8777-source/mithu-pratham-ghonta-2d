@@ -44,8 +44,8 @@ export const inClass = (def: CharacterDef, X: number, Z: number, o: AP = {}): Se
   const p = cproj(X, 0, Z);
   return {X, Z: Z + 0.35, node: <Actor def={def} x={p.x} y={p.y} scale={charScaleAt(Z)} pose={POSES.stand} expr="neutral" {...o} />};
 };
-export const ClassWide: React.FC<{c: Ctx; cam?: Cam; empty?: boolean; extra?: Seated[]; board?: React.ReactNode; tod?: string; uid: string}> = ({c, cam, empty = false, extra = [], board, tod = 'morning', uid}) => (
-  <ClassroomSet uid={uid} cam={cam} tod={tod} frame={c.g} windowRain={tod === 'rain'} boardText={board} seated={[...kids(empty, uid), ...extra]} />
+export const ClassWide: React.FC<{c: Ctx; cam?: Cam; empty?: boolean; extra?: Seated[]; board?: React.ReactNode; tod?: string; uid: string; drop?: (s: Seated) => boolean}> = ({c, cam, empty = false, extra = [], board, tod = 'morning', uid, drop}) => (
+  <ClassroomSet uid={uid} cam={cam} tod={tod} frame={c.g} windowRain={tod === 'rain'} boardText={board} seated={[...kids(empty, uid).filter((k) => !(drop && drop(k))), ...extra]} />
 );
 
 // ------------------------------------------------------------------ reverse bench (from the board side)

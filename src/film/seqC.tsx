@@ -178,7 +178,7 @@ export const SEQ_C: ShotDef[] = [
       const m37 = dA('D37') - off - 8;
       const s38 = dA('D38') - off - 4;
       const toMithu = dB('D38') - off + 12;
-      const mithuCam: Cam = {x: 1160, y: 1090, zoom: 3.2};
+      const mithuCam: Cam = {x: 1160, y: 1145, zoom: 3.2};
       const sirCam: Cam = {x: 740, y: 1290, zoom: 2.8};
       if (c.f < c.dur * 0.3) return <SirStall c={c} uid="s63" cam={camMove({x: 980, y: 1250, zoom: 1.6}, {x: 900, y: 1220, zoom: 1.9}, c.f, 0, c.dur * 0.3)} sir={{pose: lean}} mithu={{expr: 'neutral'}} />;
       if (c.f < m37) return <SirStall c={c} uid="s63s" cam={sirCam} sir={{pose: lean, expr: 'gentle'}} />;
@@ -190,7 +190,7 @@ export const SEQ_C: ShotDef[] = [
   {
     shot: 64,
     tod: 'afternoon',
-    render: (c) => <SirStall c={c} uid="s64" cam={push({x: 1160, y: 1090, zoom: 3.2}, 0.1, c.f, c.dur)} mithu={{expr: exprAt([[0, 'gentle'], [c.dur * 0.45, 'sad']], c.f), pose: posePath([[0, POSES.holdFront], [c.dur * 0.3, POSES.standRelaxed]], c.f)}} />,
+    render: (c) => <SirStall c={c} uid="s64" cam={push({x: 1160, y: 1145, zoom: 3.2}, 0.1, c.f, c.dur)} mithu={{expr: exprAt([[0, 'gentle'], [c.dur * 0.45, 'sad']], c.f), pose: posePath([[0, POSES.holdFront], [c.dur * 0.3, POSES.standRelaxed]], c.f)}} />,
   },
   {
     shot: 65,
