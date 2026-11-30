@@ -14,6 +14,8 @@
 | Key-scene board (APPROVED 2026-11-30) | `approvals/key_scenes/` (KS01–KS15, PDF, README) + `production/shot_times.json` | Git (stills run 46510924003) | — | ✅ commit d3918fe |
 | Animation source (Stage 7–8) | `src/film/` (105 shot definitions, lip-sync, camera), `src/Root.tsx` (Main 1920×1080, 30 fps, 26 610 frames), `scripts/smoke_shots.tsx` | Git | — | see commit log |
 | Render workflows | `.github/workflows/{validate,preview,render-segments,final-render}.yml` | Git | — | see commit log |
-| Final MP4 | GitHub Release asset | Release | — | pending |
+| Final MP4 | `mithu_pratham_ghonta_1080p30.mp4` (188 747 959 B) + `ffprobe.json`, `verify.json`, `SHA256SUMS.txt` — [https://github.com/gdboy8777-source/mithu-pratham-ghonta-2d/releases/tag/v1.0.0](https://github.com/gdboy8777-source/mithu-pratham-ghonta-2d/releases/tag/v1.0.0) | GitHub Release `v1.0.0` (tag → commit 96dc4ba) | `86da6ef378c751f7ce8233688e3b75a12fc24972363c39c50f6bc0f1e0263940` | ✅ re-downloaded and hash re-checked |
+| QA evidence | `production/quality_report.md`, `production/qa/` (contact sheets, motion-clip strips, release ffprobe/verify JSON) | Git | — | see commit log |
+| Camera plan | `production/camera_plan.md` (made by `scripts/camera_plan.py`) | Git | — | see commit log |
 
 Not stored: secrets/tokens (never committed), `node_modules`, caches, temporary frames, render chunks.

@@ -1,0 +1,13 @@
+{
+ "checks": {
+  "codec h264": true,
+  "1920x1080": true,
+  "30 fps": true,
+  "yuv420p": true,
+  "frames 26610 (+/-1)": true,
+  "audio present": true,
+  "duration 886-888 s": true
+ },
+ "video_packets": 26610,
+ "duration": 887.000011
+}
