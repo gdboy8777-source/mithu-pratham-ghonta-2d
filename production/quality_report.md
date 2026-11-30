@@ -90,3 +90,13 @@ The file was downloaded back from the Release URL and checked outside the workfl
 3. **SH89 pledge hold:** the full pledge holds for about 0.6 s after the last spoken word, because the next narration line begins straight away at 777.2 s. The writing is fully legible during the last two words.
 4. **Lip-sync style:** lip-sync uses an 8-viseme cartoon set. It is not phoneme-accurate for Bengali, and it only matches syllable timing.
 5. **Wide shots:** in wide classroom frames the secondary students are simplified (seen from behind, without individual animation).
+
+---
+
+## v1.1.0 (audit fixes)
+- Commit `de1de84`; render-segments run 46532727145 (20/20 segments OK) → final-render run 46533239304.
+- Release: https://github.com/gdboy8777-source/mithu-pratham-ghonta-2d/releases/tag/v1.1.0
+- MP4: H.264 1920×1080, 30 fps, yuv420p, 26,610 frames, 887.0 s, audio present (original audio, unchanged). 180,390,714 bytes.
+- SHA-256 `e860ffba9fa01690886f42850dad17680033a2b5093a6e2a59a98aa17af05a68` (verified on the downloaded file).
+- QA: tsc clean; dense smoke 0 problems; remote previews v11a1, v11b1, v11b2, v11c1 reviewed; frames from the released MP4 spot-checked.
+- Fix status per audit item: see `production/audit_report.md` → "v1.1.0 fix status".
