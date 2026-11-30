@@ -7,7 +7,7 @@ import {Zm, pick, inClass, ClassWide, Bench, BENCH, mithuSeat, mithuStand, DeskB
 import {EssayInsert, LedgerInsert, BlisterInsert, RegisterInsert, TeaTray} from '../design/Inserts';
 import {NotebookInsert, ResultInsert, ClockInsert, TwoHandsInsert} from './inserts2';
 import {SchoolExteriorSet, SCHOOL} from '../env/sets/SchoolExterior';
-import {HomeSet, HOME} from '../env/sets/Home';
+import {HomeSet, HOME, Mora, MORA_H} from '../env/sets/Home';
 import {BazaarSet, BAZAAR} from '../env/sets/Bazaar';
 import {MeetingRoomSet, MEETING} from '../env/sets/MeetingRoom';
 import {BoardSum, stallGlows} from '../design/EnvironmentSheets';
@@ -16,6 +16,7 @@ import {MITHU, REHANA, MOU, CLASS_SIR, HEAD_SIR, TEACHER2, NARRATOR_MOTHER, HASH
 import {Book, Kettle, TeaCup} from '../props/Props';
 import {LocalBus} from '../env/vehicles';
 import {CHAR_SCALE} from '../env/Stage';
+import {cproj} from '../env/sets/Classroom';
 import {INK, FONT_BN} from '../design/tokens';
 
 const reg = <Book kind="register" s={0.5} y={-10} />;
@@ -26,11 +27,14 @@ const pourTilt: Pose = {armR: {out: 18, fwd: 55, elbow: 35, hand: 'hold', front:
 const pourAt = (g: number, seed = 0): Pose => mixPose(pour, pourTilt, (1 + osc(g, 36, seed)) / 2);
 const offer: Pose = {armR: {out: 10, fwd: 70, elbow: 30, hand: 'hold', front: true}, armL: {out: 10, fwd: 70, elbow: 30, hand: 'hold', front: true}};
 const handsLap: Pose = {...POSES.sit, armR: {out: 10, fwd: 40, elbow: 80, hand: 'relaxed', front: true}, armL: {out: 10, fwd: 40, elbow: 80, hand: 'relaxed', front: true}};
-const essayTitle = (
-  <text x={960} y={250} fontFamily={FONT_BN} fontSize={34} fontWeight={700} fill="#f3f1e8" textAnchor="middle">
-    আমার জীবনের লক্ষ্য
-  </text>
-);
+const essayTitle = (() => {
+  const p = cproj(0, 2.05, 9.39);
+  return (
+    <text x={p.x} y={p.y} fontFamily={FONT_BN} fontSize={40 * (p.s / 110)} fontWeight={700} fill="#f3f1e8" textAnchor="middle" opacity={0.92}>
+      আমার জীবনের লক্ষ্য
+    </text>
+  );
+})();
 
 /** Meeting room cast in the approved K21 geography. */
 const teachers = (o: {head?: Partial<React.ComponentProps<typeof Actor>>; sir?: Partial<React.ComponentProps<typeof Actor>>; t2?: Partial<React.ComponentProps<typeof Actor>>} = {}) => (
@@ -176,7 +180,7 @@ export const SEQ_B: ShotDef[] = [
         case 1:
           return <Stall c={c} uid="s39b" tod="afternoon" cam={{x: STALL.kettleX[1], y: 1150, zoom: 4.5}} back={null} />;
         case 2:
-          return <ClockInsert h={2} m={30} />;
+          return <ClockInsert h={8} m={30} />;
         case 3:
           return <Stall c={c} uid="s39c" tod="afternoon" cam={{x: 1500, y: 1230, zoom: 0.7}} bus={{x: 3200 - lf * 26}} back={<Actor def={MITHU} outfit="school" x={1080} y={STALL.platform} turn={-10} pose={pourAt(c.g)} holdR={<Kettle s={0.55} y={-6} />} expr="determined" />} />;
         case 4:
@@ -258,7 +262,7 @@ export const SEQ_B: ShotDef[] = [
       const mouCut = d23 + (dB('D23') - dA('D23')) * 0.45;
       const back = d23 + (dB('D23') - dA('D23')) * 0.62;
       if (c.f >= mouCut && c.f < back)
-        return <HomeSet uid="s45m" cam={camMove({x: 1580, y: 1180, zoom: 1.9}, {x: 1600, y: 1190, zoom: 2.0}, c.f, mouCut, back)} tod="rain" window="rain" lamp={false} actors={<Actor def={MOU} x={1600} y={HOME.bed.top + 6} anchor="hip" pose={{...POSES.sit, headTilt: 0.15} as Pose} turn={10} expr="tired" blink={0.5} talk={false} />} />;
+        return <HomeSet uid="s45m" cam={camMove({x: 1580, y: 1180, zoom: 1.9}, {x: 1600, y: 1190, zoom: 2.0}, c.f, mouCut, back)} tod="rain" window="rain" lamp={false} actorsBack={<Mora x={1600} y={HOME.floor} />} actors={<Actor def={MOU} x={1600} y={HOME.floor - MORA_H} anchor="hip" pose={{...POSES.slump, legR: POSES.sit.legR, legL: POSES.sit.legL}} turn={10} expr="tired" blink={0.5} talk={false} />} />;
       if (c.f >= back) return <Stall c={c} uid="s45c" tod="rain" rain cam={{x: 1160, y: 1160, zoom: 2.6}} back={<Actor def={MITHU} outfit="shop" x={1160} y={STALL.platform} turn={-10} pose={pourAt(c.g, 3)} holdR={<Kettle s={0.55} y={-6} />} expr="sad" blisters />} />;
       return <Stall c={c} uid="s45" tod="rain" rain cam={push({x: 860, y: 1150, zoom: 2.6}, 0.04, c.f, mouCut)} back={<Actor def={REHANA} x={830} y={STALL.platform} turn={30} pose={POSES.slump} expr={exprAt([[0, 'tired'], [d23, 'sad']], c.f)} />} />;
     },
@@ -355,7 +359,7 @@ export const SEQ_B: ShotDef[] = [
     tod: 'neutral',
     render: (c) => {
       const cam = camMove({x: 2250, y: 1260, zoom: 3.6}, MEETING.rehanaClose, c.f, c.dur * 0.15, c.dur * 0.55);
-      return <Meeting c={c} uid="s53" cam={{...cam, y: keyAt([[0, 1300], [c.dur * 0.55, 1080]], c.f)}} rehana={{pose: {...POSES.holdFront, headNod: 0.08}, expr: 'sad'}} />;
+      return <Meeting c={c} uid="s53" cam={{...cam, y: keyAt([[0, 1420], [c.dur * 0.55, 1235]], c.f)}} rehana={{pose: {...POSES.holdFront, headNod: 0.08}, expr: 'sad'}} />;
     },
   },
   {
@@ -386,7 +390,7 @@ export const SEQ_B: ShotDef[] = [
       const mid = dA('D29') - off + (dB('D29') - dA('D29')) * 0.5;
       if (c.f >= mid && c.f < mid + 50) return <Stall c={c} uid="s56c" tod="dawn4" cam={STALL.medium} shutter={0.3} back={null} />;
       const cam = push(MEETING.rehanaClose, 0.08, c.f, c.dur);
-      return <Meeting c={c} uid="s56" cam={{...cam, y: 1080}} rehana={{expr: 'sad', pose: c.f > mid ? POSES.palmsOpen : POSES.holdFront}} />;
+      return <Meeting c={c} uid="s56" cam={{...cam, y: 1235}} rehana={{expr: 'sad', pose: c.f > mid ? POSES.palmsOpen : POSES.holdFront}} />;
     },
   },
 ];

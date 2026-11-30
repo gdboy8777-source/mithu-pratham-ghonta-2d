@@ -147,7 +147,7 @@ export const SEQ_A: ShotDef[] = [
             board={
               <g>
                 <clipPath id="s7clip">
-                  <rect x={700} y={300} width={500 * reveal} height={260} />
+                  <rect x={cproj(-2, 2.45, 9.39).x} y={cproj(-2, 2.45, 9.39).y} width={(cproj(2, 2.45, 9.39).x - cproj(-2, 2.45, 9.39).x) * reveal} height={cproj(-2, 1.05, 9.39).y - cproj(-2, 2.45, 9.39).y} />
                 </clipPath>
                 <g clipPath="url(#s7clip)">
                   <BoardSum />

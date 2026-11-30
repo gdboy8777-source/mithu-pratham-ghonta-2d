@@ -83,7 +83,7 @@ export const SEQ_D: ShotDef[] = [
     tod: 'day',
     render: (c) => {
       const cam = camMove({x: 1430, y: 1150, zoom: 3.2}, {x: 1430, y: 1020, zoom: 3.0}, c.f, c.dur * 0.2, c.dur * 0.8);
-      return <HomeSet uid="s83" cam={cam} tod="day" window="day" lamp={false} actors={<><Actor def={MOU} x={1180} y={HOME.floor} turn={30} expr="happy" /><Actor def={REHANA} x={1430} y={HOME.floor} turn={10} expr={exprAt([[0, 'surprised'], [c.dur * 0.6, 'crying']], c.f)} pose={POSES.holdFront} holdR={resultPaper} /><Actor def={MITHU} outfit="school" x={1680} y={HOME.floor} turn={-40} expr="proud" /></>} />;
+      return <HomeSet uid="s83" cam={cam} tod="day" window="day" lamp={false} actors={<><Actor def={MOU} x={980} y={HOME.floor} turn={30} expr="happy" /><Actor def={REHANA} x={1430} y={HOME.floor} turn={10} expr={exprAt([[0, 'surprised'], [c.dur * 0.6, 'crying']], c.f)} pose={POSES.holdFront} holdR={resultPaper} /><Actor def={MITHU} outfit="school" x={1680} y={HOME.floor} turn={-40} expr="proud" /></>} />;
     },
   },
   {
@@ -195,7 +195,7 @@ export const SEQ_D: ShotDef[] = [
     tod: 'morning',
     render: (c) => {
       const sp = cproj(3.55, 0, 7.95);
-      return <ClassWide c={c} uid="s92" cam={{x: sp.x, y: sp.y - 190, zoom: 4.6}} extra={[sumonDoor({blink: c.f > c.dur * 0.6 && c.f < c.dur * 0.6 + 5 ? 1 : undefined})]} />;
+      return <ClassWide c={c} uid="s92" cam={{x: sp.x + 10, y: sp.y - 215, zoom: 5.4}} extra={[sumonDoor({blink: c.f > c.dur * 0.6 && c.f < c.dur * 0.6 + 5 ? 1 : undefined})]} />;
     },
   },
   {
@@ -255,7 +255,7 @@ export const SEQ_D: ShotDef[] = [
     shot: 97,
     tod: 'morning',
     render: (c) => {
-      const cam = camMove({x: 900, y: 640, zoom: 2.2}, {x: 960, y: 560, zoom: 1.05}, c.f, 0, c.dur);
+      const cam = camMove({x: 920, y: 560, zoom: 2.2}, {x: 960, y: 540, zoom: 1.05}, c.f, 0, c.dur);
       return <ClassWide c={c} uid="s97" cam={cam} extra={[inClass(CLASS_SIR, 1.6, 8.0, {turn: 120, pose: {...POSES.holdFront, headNod: 0.1}, holdL: reg, expr: 'gentle', talk: false}), inClass(SUMON, 1.9, 7.6, {outfit: 'school', turn: 200, pose: POSES.strap, talk: false})]} />;
     },
   },
@@ -287,7 +287,7 @@ export const SEQ_D: ShotDef[] = [
         const x = 300 + c.f * 14;
         return <SchoolExteriorSet uid="s102a" hideFg cam={{x: 1100, y: 1280, zoom: 1.0}} tod="morning" frame={c.g} actors={<Actor def={MITHU} outfit="school" x={x} y={SCHOOL.ground} turn={80} pose={run(c.f * 14)} expr="worried" talk={false} />} />;
       }
-      if (p.i === 1) return <ClockInsert h={8} m={50} />;
+      if (p.i === 1) return <ClockInsert h={8} m={55} />;
       return <Bench c={c} uid="s102c" cam={BENCH.medium} mithu={mithuSeat({def: MITHU, outfit: 'clean', pose: writeSit, turn: -12, expr: 'gentle'})} desk={<><OpenBook x={BENCH.mithuX + 40} /><OpenBook x={BENCH.narratorX} /></>} />;
     },
   },

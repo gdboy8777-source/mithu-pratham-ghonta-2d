@@ -117,7 +117,7 @@ export const SEQ_C: ShotDef[] = [
       const rehA = dA('D32') - off - 10;
       if (c.f < sirA) return <Zm z={1 + 0.03 * seg(c.f, 0, sirA)}>{<TwoHandsInsert f={c.g} />}</Zm>;
       if (c.f < Math.max(sirB, rehA)) return <Meeting c={c} uid="s57s" cam={{x: 1480, y: 1080, zoom: 2.8}} sir={{turn: 40, pose: palm, expr: 'stern'}} />;
-      return <Meeting c={c} uid="s57r" cam={push({...MEETING.rehanaClose, y: 1080}, 0.04, c.f - rehA, c.dur - rehA)} rehana={{expr: 'crying', pose: POSES.palmsOpen}} />;
+      return <Meeting c={c} uid="s57r" cam={push({...MEETING.rehanaClose, y: 1235}, 0.04, c.f - rehA, c.dur - rehA)} rehana={{expr: 'crying', pose: POSES.palmsOpen}} />;
     },
   },
   {
@@ -126,7 +126,7 @@ export const SEQ_C: ShotDef[] = [
     render: (c) => {
       const off = c.g - c.f;
       const end32 = dB('D32') - off;
-      if (c.f < end32 + 12) return <Meeting c={c} uid="s58" cam={push({...MEETING.rehanaClose, y: 1080}, 0.1, c.f, end32)} rehana={{expr: 'crying', pose: POSES.palmsOpen}} />;
+      if (c.f < end32 + 12) return <Meeting c={c} uid="s58" cam={push({...MEETING.rehanaClose, y: 1235}, 0.1, c.f, end32)} rehana={{expr: 'crying', pose: POSES.palmsOpen}} />;
       return <Meeting c={c} uid="s58w" cam={{x: 1850, y: 1120, zoom: 0.92}} head={{pose: POSES.headDown}} sir={{expr: 'sad', pose: POSES.headDown}} t2={{expr: 'sad'}} rehana={{expr: 'sad', pose: POSES.headDown}} />;
     },
   },
@@ -165,9 +165,9 @@ export const SEQ_C: ShotDef[] = [
       const off = c.g - c.f;
       const a = dB('D34') - off + 8;
       const b = Math.min(c.dur - 45, dB('D35') - off);
-      if (c.f < a) return <SirStall c={c} uid="s62" cam={{x: 720, y: 1150, zoom: 3.2}} sir={{expr: 'surprised', pose: sip}} rehana={false} />;
+      if (c.f < a) return <SirStall c={c} uid="s62" cam={{x: 720, y: 1290, zoom: 3.0}} sir={{expr: 'surprised', pose: sip}} rehana={false} />;
       if (c.f < b) return <SpoonInsert p={seg(c.f, a + 4, b - 10)} />;
-      return <SirStall c={c} uid="s62b" cam={{x: 720, y: 1150, zoom: 3.6}} sir={{expr: 'gentle'}} rehana={false} />;
+      return <SirStall c={c} uid="s62b" cam={{x: 720, y: 1290, zoom: 3.4}} sir={{expr: 'gentle'}} rehana={false} />;
     },
   },
   {
@@ -179,7 +179,7 @@ export const SEQ_C: ShotDef[] = [
       const s38 = dA('D38') - off - 4;
       const toMithu = dB('D38') - off + 12;
       const mithuCam: Cam = {x: 1160, y: 1090, zoom: 3.2};
-      const sirCam: Cam = {x: 760, y: 1160, zoom: 2.8};
+      const sirCam: Cam = {x: 740, y: 1290, zoom: 2.8};
       if (c.f < c.dur * 0.3) return <SirStall c={c} uid="s63" cam={camMove({x: 980, y: 1250, zoom: 1.6}, {x: 900, y: 1220, zoom: 1.9}, c.f, 0, c.dur * 0.3)} sir={{pose: lean}} mithu={{expr: 'neutral'}} />;
       if (c.f < m37) return <SirStall c={c} uid="s63s" cam={sirCam} sir={{pose: lean, expr: 'gentle'}} />;
       if (c.f < s38) return <SirStall c={c} uid="s63m" cam={mithuCam} mithu={{expr: 'surprised'}} />;
@@ -198,7 +198,7 @@ export const SEQ_C: ShotDef[] = [
     render: (c) => {
       const off = c.g - c.f;
       const re = dB('D40') - off + 6;
-      if (c.f < re) return <SirStall c={c} uid="s65" cam={push({x: 760, y: 1160, zoom: 2.6}, 0.08, c.f, re)} sir={{expr: 'determined', pose: {...POSES.sit, armR: {out: 20, fwd: 50, elbow: 40, hand: 'open', front: true}}, holdR: undefined}} />;
+      if (c.f < re) return <SirStall c={c} uid="s65" cam={push({x: 760, y: 1290, zoom: 2.6}, 0.08, c.f, re)} sir={{expr: 'determined', pose: {...POSES.sit, armR: {out: 20, fwd: 50, elbow: 40, hand: 'open', front: true}}, holdR: undefined}} />;
       return <SirStall c={c} uid="s65b" cam={{x: 1060, y: 1150, zoom: 2.2}} mithu={{expr: 'surprised'}} />;
     },
   },
@@ -261,7 +261,7 @@ export const SEQ_C: ShotDef[] = [
   {
     shot: 72,
     tod: 'neutral',
-    render: (c) => <Common c={c} uid="s72" layout="k24" cam={push({x: 1560, y: 1150, zoom: 2.8}, 0.05, c.f, c.dur)} rehana={{expr: 'worried', pose: {...POSES.holdFront, armR: {out: 8, fwd: 30, elbow: 90, hand: 'fist', front: true}, armL: {out: 8, fwd: 30, elbow: 90, hand: 'fist', front: true}}}} mithu={{talk: false}} />,
+    render: (c) => <Common c={c} uid="s72" layout="k24" cam={push({x: 1580, y: 1210, zoom: 3.3}, 0.05, c.f, c.dur)} rehana={{expr: 'worried', pose: {...POSES.holdFront, armR: {out: 8, fwd: 30, elbow: 90, hand: 'fist', front: true}, armL: {out: 8, fwd: 30, elbow: 90, hand: 'fist', front: true}}}} mithu={{talk: false}} />,
   },
   {
     shot: 73,
