@@ -244,6 +244,8 @@ export const SEQ_A: ShotDef[] = [
             <>
               <Actor def={CUSTOMER_A} x={760} y={STALL.benchSeat + 12} anchor="hip" pose={{...POSES.sit, armR: {out: 10, fwd: 60, elbow: 90, hand: 'hold', front: true}}} holdR={<TeaCup s={0.5} y={6} />} turn={60} shadow={false} />
               <Actor def={CUSTOMER_B} x={1450} y={STALL.ground} turn={-50} pose={POSES.standRelaxed} />
+              {/* M15: the bus stand is busy — passers-by on the pavement */}
+              <Students c={c} ground={STALL.ground + 40} n={4} x0={600} x1={4200} seed={31} />
             </>
           }
         />
@@ -441,7 +443,7 @@ export const SEQ_A: ShotDef[] = [
           uid="s24b"
           cam={{x: Math.max(250, x + 200), y: 1240, zoom: 0.85}}
           back={<Actor def={REHANA} x={950} y={STALL.platform} turn={-20} pose={sw(f, 50, POSES.wave, POSES.holdFront)} expr="gentle" />}
-          front={<Actor def={MITHU} outfit="school" x={x} y={STALL.ground + 10} turn={-75} pose={run(f * 14)} expr="determined" />}
+          front={<><Students c={c} ground={STALL.ground + 50} n={3} x0={900} x1={4000} seed={44} /><Actor def={MITHU} outfit="school" x={x} y={STALL.ground + 10} turn={-75} pose={run(f * 14)} expr="determined" /></>}
         />
       );
     },
@@ -449,7 +451,7 @@ export const SEQ_A: ShotDef[] = [
   {
     shot: 25,
     tod: 'afternoon',
-    render: (c) => <Bench c={c} uid="s25" tod="afternoon" cam={push({x: 1100, y: 1250, zoom: 2.3}, 0.08, c.f, c.dur, 0.4, 1)} back="neutral" mithu={mithuStand({outfit: 'school', pose: POSES.strap, expr: 'tired', turn: -30, def: MITHU})} desk={<OpenBook x={BENCH.narratorX} />} />,
+    render: (c) => <Bench c={c} uid="s25" tod="afternoon" cam={push({x: 1100, y: 1250, zoom: 2.3}, 0.08, c.f, c.dur, 0.4, 1)} back="neutral" mithu={mithuStand({outfit: 'school', pose: POSES.strap, expr: 'tired', turn: keyAt([[0, -30], [c.dur * 0.25, -30], [c.dur * 0.4, -4]], c.f), def: MITHU})} desk={<OpenBook x={BENCH.narratorX} />} />, // M13: he turns to the POV lens for the narrator's question
   },
   {
     shot: 26,

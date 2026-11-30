@@ -8,7 +8,7 @@ import {Chalk, Zm, pick, inClass, ClassWide, Bench, BENCH, mithuSeat, mithuStand
 import {RegisterInsert, LedgerInsert, BlisterInsert, FloorInsert} from '../design/Inserts';
 import {ResultInsert, PledgeInsert, ClockInsert, BookLedgerInsert, NotebookInsert} from './inserts2';
 import {SchoolExteriorSet, SCHOOL} from '../env/sets/SchoolExterior';
-import {HomeSet, HOME} from '../env/sets/Home';
+import {HomeSet, HOME, Mora, MORA_H} from '../env/sets/Home';
 import {BoardSum} from '../design/EnvironmentSheets';
 import {Character} from '../characters/Character';
 import {POSES, Pose} from '../characters/pose';
@@ -133,7 +133,7 @@ export const SEQ_D: ShotDef[] = [
     shot: 86,
     tod: 'afternoon',
     render: (c) => {
-      const cam = camMove({x: 1000, y: 1250, zoom: 2.2}, {x: 920, y: 1230, zoom: 1.7}, c.f, 0, c.dur * 0.6);
+      const cam = camMove({x: 1100, y: 1250, zoom: 2.0}, {x: 1060, y: 1230, zoom: 1.6}, c.f, 0, c.dur * 0.6);
       return (
         <Stall
           c={c}
@@ -144,7 +144,9 @@ export const SEQ_D: ShotDef[] = [
           front={
             <>
               <Actor def={REHANA} x={760} y={STALL.benchSeat + 12} anchor="hip" pose={writeSit} turn={40} shadow={false} expr="gentle" newSandals holdL={<Book kind="credit" s={0.4} y={-10} />} />
-              <Actor def={MITHU} outfit="school" x={980} y={STALL.benchSeat + 12} anchor="hip" pose={sw(c.f, c.dur * 0.25, writeSit, POSES.sit)} turn={c.f > c.dur * 0.25 ? -20 : 30} shadow={false} expr="gentle" holdL={<Book kind="maths" s={0.4} y={-10} />} />
+              {/* m6: “ছোট টুলে” — Mithu on a small cane stool beside the stall, book open */}
+              <Mora x={1360} y={STALL.ground} s={0.85} />
+              <Actor def={MITHU} outfit="school" x={1360} y={STALL.ground - MORA_H * 0.85} anchor="hip" pose={sw(c.f, c.dur * 0.25, writeSit, POSES.sit)} turn={c.f > c.dur * 0.25 ? -20 : 30} expr="gentle" holdL={<Book kind="maths" s={0.4} y={-10} />} />
             </>
           }
         />
@@ -213,7 +215,7 @@ export const SEQ_D: ShotDef[] = [
         const st = seg(lf, 14, 40);
         const sx = 3.55 - 0.18 * st;
         const stepping = lf > 14 && lf < 40;
-        return <ClassWide c={c} uid="s90b" cam={classMCU(3.47, 7.95, 140, {span: 1.05, lead: 0.12})} board={<Chalk k="lesson" seed={5} />} drop={(k) => k.Z < 7.4 && k.X > 1.4} extra={[inClass(SUMON, sx, 7.95, {outfit: 'school', turn: -70, pose: stepping ? walk(lf * 3, 110, POSES.strap) : {...POSES.strap, headNod: 0.12}, expr: 'worried', talk: false})]} />;
+        return <ClassWide c={c} uid="s90b" cam={classMCU(3.47, 7.95, 140, {span: 1.05, lead: 0.12})} board={<Chalk k="lesson" seed={5} />} drop={(k) => k.Z < 7.7} extra={[inClass(SUMON, sx, 7.95, {outfit: 'school', turn: -70, pose: stepping ? walk(lf * 3, 110, POSES.strap) : {...POSES.strap, headNod: 0.12}, expr: 'worried', talk: false})]} />;
       }
       const cam = camMove({x: 960, y: 430, zoom: 2.0}, {x: 1400, y: 560, zoom: 2.0}, c.f, c.dur * 0.2, cut);
       return <ClassWide c={c} uid="s90" cam={cam} board={<Chalk k="lesson" seed={5} />} extra={[inClass(CLASS_SIR, 0.4, 8.6, {turn: -40, pose: POSES.holdFront, holdL: reg}), sumonDoor({pose: POSES.strap})]} />;

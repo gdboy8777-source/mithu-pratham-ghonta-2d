@@ -103,3 +103,30 @@ Severity: 🔴 **Critical** = a story/logic error any viewer will notice · 🟠
 2. **Round B — Major:** idle animation (one core change, helps every shot), pose transitions and hand exits (in the helpers), dialogue MCU cutaways, jump-cut fixes, extras variety, composition.
 3. **Round C — Minor plus title/end cards.**
 4. Then remote render v1.1.0, full QA again (including this audit), and a Release.
+
+---
+
+## v1.1.0 fix status (re-audit after remote previews v11a1, v11b1, v11b2, v11c1)
+
+| Group | Status |
+|---|---|
+| C1–C20 | **Fixed** (Round A). Re-audit found SH45 Mou not visible: fixed (she now lies on the pillow under the kantha). SH77 insert now shows only book + geometry box; SH77 wide has no bag. |
+| M1 | **Fixed**: speaker MCU for the dialogue span in SH04 (D01), SH08 (D02), SH42 (D21), SH55 (D28), SH78 (D47), SH84 (D52), SH91 (D57), SH95 (D59). SH49 (D26) already had an MCU. |
+| M2 | **Fixed**: Hashem MCU for D42 → Naim + Rehana reaction. |
+| M3 | **Fixed**: SH74 Rehana MCU (turned to Mithu) → Mithu MCU with a nod → Rehana MCU (D44) → two-shot (D45). |
+| M4 | **Fixed**: one continuous push across SH57→58; SH64 eases from the SH63 pose; SH99→100 cuts to a Rehana MCU (no sitting jump). |
+| M5 | **Fixed** for SH02, SH59, SH80 (hand eases out of frame over ~12 frames). |
+| M6 | **Fixed**: 18 pose switches now blend over 10 frames (`sw`). |
+| M7 | **Fixed**: SH49 flips through three filled pages (abstract working + ticks, then the two approved sums). |
+| M8 | **Fixed**: idle life in `<Actor>` (breath, head sway, weight shift, elbow drift). |
+| M9 | **Fixed**: varied extras (Round A) + back-row kids moved clear of Mithu's silhouette. |
+| M11 | **Fixed**: SH05 headroom, SH53 opens on the face, SH83 end, SH100, foreground heads cleared in SH90/91/95 MCUs. Edge clamp for every insert zoom. |
+| M12 | **Fixed**: palmsOpen lowered/bent. |
+| M13 | **Fixed** SH25 (Mithu turns to the POV lens) and SH35 (sir turns to Mithu). SH15 unchanged. |
+| M15 | **Partly**: passers-by added at the bus stand (SH12, SH24). |
+| M16 | **Fixed**: opening title “প্রথম ঘণ্টা”, end card (title + “কমেন্টে লিখেন”) over the last 4 s, 14-frame dissolves into SH52, 60, 75, 82, 90 (time jumps). |
+| m1, m2, m4, m5, m6, m10, m11 | **Fixed** (quieter wall chips; folded mosquito net; “নাঈমের কাজ শেষ”; teal table; Mithu on a small stool in SH86; Sumon medium shot with a hesitant step; sepia “past” grade in SH102). |
+| m8 | **Partly**: উপস্থিত now in deep blue-black ink; register history continuity not changed. |
+| **Deferred to a later round** | M10 (new classroom angles), M14 (missing beats), the rest of M15 (bazaar tiling, SH20/38/43/60), m3, m7, m9, and m12 (ambience/music — needs your approval). |
+
+Locked shot timing and the original audio are unchanged.
