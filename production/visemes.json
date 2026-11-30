@@ -1,0 +1,4487 @@
+{
+ "fps": 30,
+ "viseme_set": [
+  "REST",
+  "CLOSED_MBP",
+  "OPEN_A_AA",
+  "WIDE_I_EE",
+  "MID_E",
+  "ROUND_O_U",
+  "FV",
+  "TONGUE_ALVEOLAR"
+ ],
+ "spans": [
+  {
+   "span_id": "D02",
+   "speaker": "class_sir",
+   "start_frame": 1540,
+   "end_frame": 1686,
+   "cues": [
+    {
+     "viseme": "MID_E",
+     "start_frame": 1540,
+     "end_frame": 1541
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 1542,
+     "end_frame": 1543
+    },
+    {
+     "viseme": "OPEN_A_AA",
+     "start_frame": 1543,
+     "end_frame": 1544
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 1544,
+     "end_frame": 1547
+    },
+    {
+     "viseme": "OPEN_A_AA",
+     "start_frame": 1547,
+     "end_frame": 1548
+    },
+    {
+     "viseme": "OPEN_A_AA",
+     "start_frame": 1549,
+     "end_frame": 1550
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 1550,
+     "end_frame": 1551
+    },
+    {
+     "viseme": "WIDE_I_EE",
+     "start_frame": 1551,
+     "end_frame": 1552
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 1552,
+     "end_frame": 1553
+    },
+    {
+     "viseme": "WIDE_I_EE",
+     "start_frame": 1553,
+     "end_frame": 1554
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 1556,
+     "end_frame": 1557
+    },
+    {
+     "viseme": "MID_E",
+     "start_frame": 1558,
+     "end_frame": 1559
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 1559,
+     "end_frame": 1560
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 1561,
+     "end_frame": 1562
+    },
+    {
+     "viseme": "OPEN_A_AA",
+     "start_frame": 1562,
+     "end_frame": 1564
+    },
+    {
+     "viseme": "CLOSED_MBP",
+     "start_frame": 1565,
+     "end_frame": 1566
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 1568,
+     "end_frame": 1569
+    },
+    {
+     "viseme": "ROUND_O_U",
+     "start_frame": 1569,
+     "end_frame": 1570
+    },
+    {
+     "viseme": "WIDE_I_EE",
+     "start_frame": 1570,
+     "end_frame": 1571
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 1571,
+     "end_frame": 1572
+    },
+    {
+     "viseme": "OPEN_A_AA",
+     "start_frame": 1573,
+     "end_frame": 1574
+    },
+    {
+     "viseme": "CLOSED_MBP",
+     "start_frame": 1576,
+     "end_frame": 1577
+    },
+    {
+     "viseme": "OPEN_A_AA",
+     "start_frame": 1578,
+     "end_frame": 1579
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 1580,
+     "end_frame": 1581
+    },
+    {
+     "viseme": "WIDE_I_EE",
+     "start_frame": 1581,
+     "end_frame": 1582
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 1583,
+     "end_frame": 1584
+    },
+    {
+     "viseme": "OPEN_A_AA",
+     "start_frame": 1583,
+     "end_frame": 1584
+    },
+    {
+     "viseme": "OPEN_A_AA",
+     "start_frame": 1585,
+     "end_frame": 1587
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 1587,
+     "end_frame": 1588
+    },
+    {
+     "viseme": "OPEN_A_AA",
+     "start_frame": 1588,
+     "end_frame": 1589
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 1589,
+     "end_frame": 1591
+    },
+    {
+     "viseme": "OPEN_A_AA",
+     "start_frame": 1591,
+     "end_frame": 1593
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 1593,
+     "end_frame": 1594
+    },
+    {
+     "viseme": "OPEN_A_AA",
+     "start_frame": 1594,
+     "end_frame": 1595
+    },
+    {
+     "viseme": "OPEN_A_AA",
+     "start_frame": 1596,
+     "end_frame": 1597
+    },
+    {
+     "viseme": "REST",
+     "start_frame": 1597,
+     "end_frame": 1616
+    },
+    {
+     "viseme": "CLOSED_MBP",
+     "start_frame": 1616,
+     "end_frame": 1617
+    },
+    {
+     "viseme": "OPEN_A_AA",
+     "start_frame": 1617,
+     "end_frame": 1618
+    },
+    {
+     "viseme": "OPEN_A_AA",
+     "start_frame": 1619,
+     "end_frame": 1620
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 1619,
+     "end_frame": 1620
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 1621,
+     "end_frame": 1622
+    },
+    {
+     "viseme": "OPEN_A_AA",
+     "start_frame": 1621,
+     "end_frame": 1622
+    },
+    {
+     "viseme": "OPEN_A_AA",
+     "start_frame": 1623,
+     "end_frame": 1624
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 1624,
+     "end_frame": 1626
+    },
+    {
+     "viseme": "OPEN_A_AA",
+     "start_frame": 1627,
+     "end_frame": 1629
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 1629,
+     "end_frame": 1630
+    },
+    {
+     "viseme": "WIDE_I_EE",
+     "start_frame": 1630,
+     "end_frame": 1631
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 1632,
+     "end_frame": 1633
+    },
+    {
+     "viseme": "MID_E",
+     "start_frame": 1634,
+     "end_frame": 1635
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 1637,
+     "end_frame": 1638
+    },
+    {
+     "viseme": "ROUND_O_U",
+     "start_frame": 1639,
+     "end_frame": 1640
+    },
+    {
+     "viseme": "WIDE_I_EE",
+     "start_frame": 1640,
+     "end_frame": 1641
+    },
+    {
+     "viseme": "OPEN_A_AA",
+     "start_frame": 1641,
+     "end_frame": 1644
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 1645,
+     "end_frame": 1646
+    },
+    {
+     "viseme": "OPEN_A_AA",
+     "start_frame": 1645,
+     "end_frame": 1646
+    },
+    {
+     "viseme": "OPEN_A_AA",
+     "start_frame": 1647,
+     "end_frame": 1648
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 1648,
+     "end_frame": 1651
+    },
+    {
+     "viseme": "OPEN_A_AA",
+     "start_frame": 1651,
+     "end_frame": 1653
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 1652,
+     "end_frame": 1654
+    },
+    {
+     "viseme": "OPEN_A_AA",
+     "start_frame": 1654,
+     "end_frame": 1656
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 1656,
+     "end_frame": 1657
+    },
+    {
+     "viseme": "WIDE_I_EE",
+     "start_frame": 1657,
+     "end_frame": 1658
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 1659,
+     "end_frame": 1660
+    },
+    {
+     "viseme": "MID_E",
+     "start_frame": 1660,
+     "end_frame": 1661
+    },
+    {
+     "viseme": "FV",
+     "start_frame": 1663,
+     "end_frame": 1664
+    },
+    {
+     "viseme": "OPEN_A_AA",
+     "start_frame": 1664,
+     "end_frame": 1665
+    },
+    {
+     "viseme": "MID_E",
+     "start_frame": 1665,
+     "end_frame": 1666
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 1667,
+     "end_frame": 1668
+    },
+    {
+     "viseme": "OPEN_A_AA",
+     "start_frame": 1669,
+     "end_frame": 1670
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 1670,
+     "end_frame": 1671
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 1672,
+     "end_frame": 1673
+    },
+    {
+     "viseme": "OPEN_A_AA",
+     "start_frame": 1673,
+     "end_frame": 1674
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 1675,
+     "end_frame": 1676
+    },
+    {
+     "viseme": "CLOSED_MBP",
+     "start_frame": 1678,
+     "end_frame": 1679
+    },
+    {
+     "viseme": "OPEN_A_AA",
+     "start_frame": 1679,
+     "end_frame": 1681
+    },
+    {
+     "viseme": "WIDE_I_EE",
+     "start_frame": 1681,
+     "end_frame": 1682
+    },
+    {
+     "viseme": "CLOSED_MBP",
+     "start_frame": 1682,
+     "end_frame": 1683
+    },
+    {
+     "viseme": "OPEN_A_AA",
+     "start_frame": 1684,
+     "end_frame": 1686
+    }
+   ]
+  },
+  {
+   "span_id": "D03",
+   "speaker": "mithu",
+   "start_frame": 1779,
+   "end_frame": 1805,
+   "cues": [
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 1779,
+     "end_frame": 1780
+    },
+    {
+     "viseme": "OPEN_A_AA",
+     "start_frame": 1781,
+     "end_frame": 1783
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 1784,
+     "end_frame": 1785
+    },
+    {
+     "viseme": "OPEN_A_AA",
+     "start_frame": 1784,
+     "end_frame": 1785
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 1786,
+     "end_frame": 1787
+    },
+    {
+     "viseme": "OPEN_A_AA",
+     "start_frame": 1787,
+     "end_frame": 1788
+    },
+    {
+     "viseme": "CLOSED_MBP",
+     "start_frame": 1789,
+     "end_frame": 1790
+    },
+    {
+     "viseme": "OPEN_A_AA",
+     "start_frame": 1790,
+     "end_frame": 1791
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 1792,
+     "end_frame": 1793
+    },
+    {
+     "viseme": "WIDE_I_EE",
+     "start_frame": 1793,
+     "end_frame": 1794
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 1793,
+     "end_frame": 1794
+    },
+    {
+     "viseme": "OPEN_A_AA",
+     "start_frame": 1794,
+     "end_frame": 1797
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 1796,
+     "end_frame": 1797
+    },
+    {
+     "viseme": "OPEN_A_AA",
+     "start_frame": 1798,
+     "end_frame": 1799
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 1798,
+     "end_frame": 1800
+    },
+    {
+     "viseme": "OPEN_A_AA",
+     "start_frame": 1801,
+     "end_frame": 1803
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 1802,
+     "end_frame": 1803
+    },
+    {
+     "viseme": "OPEN_A_AA",
+     "start_frame": 1804,
+     "end_frame": 1806
+    }
+   ]
+  },
+  {
+   "span_id": "D05",
+   "speaker": "mithu",
+   "start_frame": 2005,
+   "end_frame": 2036,
+   "cues": [
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 2005,
+     "end_frame": 2006
+    },
+    {
+     "viseme": "ROUND_O_U",
+     "start_frame": 2007,
+     "end_frame": 2008
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 2009,
+     "end_frame": 2010
+    },
+    {
+     "viseme": "OPEN_A_AA",
+     "start_frame": 2011,
+     "end_frame": 2013
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 2013,
+     "end_frame": 2014
+    },
+    {
+     "viseme": "MID_E",
+     "start_frame": 2014,
+     "end_frame": 2015
+    },
+    {
+     "viseme": "OPEN_A_AA",
+     "start_frame": 2016,
+     "end_frame": 2017
+    },
+    {
+     "viseme": "WIDE_I_EE",
+     "start_frame": 2017,
+     "end_frame": 2018
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 2019,
+     "end_frame": 2020
+    },
+    {
+     "viseme": "OPEN_A_AA",
+     "start_frame": 2021,
+     "end_frame": 2023
+    },
+    {
+     "viseme": "CLOSED_MBP",
+     "start_frame": 2023,
+     "end_frame": 2024
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 2025,
+     "end_frame": 2026
+    },
+    {
+     "viseme": "OPEN_A_AA",
+     "start_frame": 2026,
+     "end_frame": 2027
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 2027,
+     "end_frame": 2028
+    },
+    {
+     "viseme": "WIDE_I_EE",
+     "start_frame": 2029,
+     "end_frame": 2030
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 2031,
+     "end_frame": 2032
+    },
+    {
+     "viseme": "WIDE_I_EE",
+     "start_frame": 2032,
+     "end_frame": 2033
+    },
+    {
+     "viseme": "OPEN_A_AA",
+     "start_frame": 2033,
+     "end_frame": 2035
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 2036,
+     "end_frame": 2037
+    }
+   ]
+  },
+  {
+   "span_id": "D08",
+   "speaker": "rehana",
+   "start_frame": 3341,
+   "end_frame": 3368,
+   "cues": [
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 3341,
+     "end_frame": 3342
+    },
+    {
+     "viseme": "OPEN_A_AA",
+     "start_frame": 3342,
+     "end_frame": 3343
+    },
+    {
+     "viseme": "MID_E",
+     "start_frame": 3343,
+     "end_frame": 3344
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 3343,
+     "end_frame": 3345
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 3346,
+     "end_frame": 3348
+    },
+    {
+     "viseme": "OPEN_A_AA",
+     "start_frame": 3348,
+     "end_frame": 3350
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 3350,
+     "end_frame": 3351
+    },
+    {
+     "viseme": "ROUND_O_U",
+     "start_frame": 3352,
+     "end_frame": 3353
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 3353,
+     "end_frame": 3354
+    },
+    {
+     "viseme": "OPEN_A_AA",
+     "start_frame": 3355,
+     "end_frame": 3356
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 3356,
+     "end_frame": 3358
+    },
+    {
+     "viseme": "WIDE_I_EE",
+     "start_frame": 3358,
+     "end_frame": 3359
+    },
+    {
+     "viseme": "OPEN_A_AA",
+     "start_frame": 3361,
+     "end_frame": 3363
+    },
+    {
+     "viseme": "CLOSED_MBP",
+     "start_frame": 3363,
+     "end_frame": 3364
+    },
+    {
+     "viseme": "OPEN_A_AA",
+     "start_frame": 3364,
+     "end_frame": 3365
+    },
+    {
+     "viseme": "OPEN_A_AA",
+     "start_frame": 3366,
+     "end_frame": 3368
+    }
+   ]
+  },
+  {
+   "span_id": "D09",
+   "speaker": "customer_a",
+   "start_frame": 4105,
+   "end_frame": 4151,
+   "cues": [
+    {
+     "viseme": "MID_E",
+     "start_frame": 4105,
+     "end_frame": 4106
+    },
+    {
+     "viseme": "WIDE_I_EE",
+     "start_frame": 4108,
+     "end_frame": 4109
+    },
+    {
+     "viseme": "CLOSED_MBP",
+     "start_frame": 4110,
+     "end_frame": 4111
+    },
+    {
+     "viseme": "WIDE_I_EE",
+     "start_frame": 4111,
+     "end_frame": 4112
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 4113,
+     "end_frame": 4115
+    },
+    {
+     "viseme": "OPEN_A_AA",
+     "start_frame": 4115,
+     "end_frame": 4116
+    },
+    {
+     "viseme": "ROUND_O_U",
+     "start_frame": 4116,
+     "end_frame": 4117
+    },
+    {
+     "viseme": "REST",
+     "start_frame": 4117,
+     "end_frame": 4132
+    },
+    {
+     "viseme": "MID_E",
+     "start_frame": 4132,
+     "end_frame": 4133
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 4133,
+     "end_frame": 4134
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 4135,
+     "end_frame": 4136
+    },
+    {
+     "viseme": "OPEN_A_AA",
+     "start_frame": 4136,
+     "end_frame": 4138
+    },
+    {
+     "viseme": "CLOSED_MBP",
+     "start_frame": 4138,
+     "end_frame": 4139
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 4139,
+     "end_frame": 4141
+    },
+    {
+     "viseme": "OPEN_A_AA",
+     "start_frame": 4141,
+     "end_frame": 4143
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 4143,
+     "end_frame": 4144
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 4145,
+     "end_frame": 4146
+    },
+    {
+     "viseme": "OPEN_A_AA",
+     "start_frame": 4145,
+     "end_frame": 4149
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 4149,
+     "end_frame": 4150
+    },
+    {
+     "viseme": "MID_E",
+     "start_frame": 4151,
+     "end_frame": 4152
+    }
+   ]
+  },
+  {
+   "span_id": "D16",
+   "speaker": "mithu",
+   "start_frame": 6014,
+   "end_frame": 6026,
+   "cues": [
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 6014,
+     "end_frame": 6015
+    },
+    {
+     "viseme": "WIDE_I_EE",
+     "start_frame": 6015,
+     "end_frame": 6016
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 6017,
+     "end_frame": 6018
+    },
+    {
+     "viseme": "OPEN_A_AA",
+     "start_frame": 6017,
+     "end_frame": 6019
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 6019,
+     "end_frame": 6020
+    },
+    {
+     "viseme": "MID_E",
+     "start_frame": 6020,
+     "end_frame": 6021
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 6022,
+     "end_frame": 6023
+    },
+    {
+     "viseme": "OPEN_A_AA",
+     "start_frame": 6023,
+     "end_frame": 6024
+    },
+    {
+     "viseme": "OPEN_A_AA",
+     "start_frame": 6025,
+     "end_frame": 6026
+    },
+    {
+     "viseme": "WIDE_I_EE",
+     "start_frame": 6025,
+     "end_frame": 6026
+    }
+   ]
+  },
+  {
+   "span_id": "D17",
+   "speaker": "class_sir",
+   "start_frame": 7237,
+   "end_frame": 7360,
+   "cues": [
+    {
+     "viseme": "CLOSED_MBP",
+     "start_frame": 7237,
+     "end_frame": 7238
+    },
+    {
+     "viseme": "OPEN_A_AA",
+     "start_frame": 7239,
+     "end_frame": 7241
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 7243,
+     "end_frame": 7244
+    },
+    {
+     "viseme": "OPEN_A_AA",
+     "start_frame": 7244,
+     "end_frame": 7248
+    },
+    {
+     "viseme": "OPEN_A_AA",
+     "start_frame": 7249,
+     "end_frame": 7251
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 7250,
+     "end_frame": 7251
+    },
+    {
+     "viseme": "OPEN_A_AA",
+     "start_frame": 7251,
+     "end_frame": 7252
+    },
+    {
+     "viseme": "OPEN_A_AA",
+     "start_frame": 7254,
+     "end_frame": 7255
+    },
+    {
+     "viseme": "MID_E",
+     "start_frame": 7255,
+     "end_frame": 7256
+    },
+    {
+     "viseme": "REST",
+     "start_frame": 7256,
+     "end_frame": 7275
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 7275,
+     "end_frame": 7276
+    },
+    {
+     "viseme": "WIDE_I_EE",
+     "start_frame": 7277,
+     "end_frame": 7278
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 7278,
+     "end_frame": 7280
+    },
+    {
+     "viseme": "ROUND_O_U",
+     "start_frame": 7281,
+     "end_frame": 7282
+    },
+    {
+     "viseme": "CLOSED_MBP",
+     "start_frame": 7284,
+     "end_frame": 7285
+    },
+    {
+     "viseme": "OPEN_A_AA",
+     "start_frame": 7285,
+     "end_frame": 7286
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 7288,
+     "end_frame": 7289
+    },
+    {
+     "viseme": "ROUND_O_U",
+     "start_frame": 7291,
+     "end_frame": 7292
+    },
+    {
+     "viseme": "WIDE_I_EE",
+     "start_frame": 7292,
+     "end_frame": 7293
+    },
+    {
+     "viseme": "ROUND_O_U",
+     "start_frame": 7294,
+     "end_frame": 7295
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 7296,
+     "end_frame": 7297
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 7299,
+     "end_frame": 7300
+    },
+    {
+     "viseme": "OPEN_A_AA",
+     "start_frame": 7300,
+     "end_frame": 7302
+    },
+    {
+     "viseme": "WIDE_I_EE",
+     "start_frame": 7303,
+     "end_frame": 7304
+    },
+    {
+     "viseme": "REST",
+     "start_frame": 7304,
+     "end_frame": 7323
+    },
+    {
+     "viseme": "MID_E",
+     "start_frame": 7323,
+     "end_frame": 7324
+    },
+    {
+     "viseme": "CLOSED_MBP",
+     "start_frame": 7325,
+     "end_frame": 7326
+    },
+    {
+     "viseme": "OPEN_A_AA",
+     "start_frame": 7326,
+     "end_frame": 7329
+    },
+    {
+     "viseme": "CLOSED_MBP",
+     "start_frame": 7329,
+     "end_frame": 7330
+    },
+    {
+     "viseme": "MID_E",
+     "start_frame": 7330,
+     "end_frame": 7331
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 7332,
+     "end_frame": 7333
+    },
+    {
+     "viseme": "OPEN_A_AA",
+     "start_frame": 7333,
+     "end_frame": 7335
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 7336,
+     "end_frame": 7337
+    },
+    {
+     "viseme": "OPEN_A_AA",
+     "start_frame": 7336,
+     "end_frame": 7337
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 7337,
+     "end_frame": 7338
+    },
+    {
+     "viseme": "MID_E",
+     "start_frame": 7339,
+     "end_frame": 7340
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 7340,
+     "end_frame": 7341
+    },
+    {
+     "viseme": "WIDE_I_EE",
+     "start_frame": 7341,
+     "end_frame": 7342
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 7342,
+     "end_frame": 7343
+    },
+    {
+     "viseme": "OPEN_A_AA",
+     "start_frame": 7343,
+     "end_frame": 7345
+    },
+    {
+     "viseme": "ROUND_O_U",
+     "start_frame": 7345,
+     "end_frame": 7346
+    },
+    {
+     "viseme": "OPEN_A_AA",
+     "start_frame": 7347,
+     "end_frame": 7349
+    },
+    {
+     "viseme": "WIDE_I_EE",
+     "start_frame": 7350,
+     "end_frame": 7351
+    },
+    {
+     "viseme": "CLOSED_MBP",
+     "start_frame": 7352,
+     "end_frame": 7353
+    },
+    {
+     "viseme": "ROUND_O_U",
+     "start_frame": 7354,
+     "end_frame": 7355
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 7356,
+     "end_frame": 7357
+    },
+    {
+     "viseme": "OPEN_A_AA",
+     "start_frame": 7357,
+     "end_frame": 7360
+    }
+   ]
+  },
+  {
+   "span_id": "D19",
+   "speaker": "mithu",
+   "start_frame": 7635,
+   "end_frame": 7718,
+   "cues": [
+    {
+     "viseme": "CLOSED_MBP",
+     "start_frame": 7635,
+     "end_frame": 7636
+    },
+    {
+     "viseme": "OPEN_A_AA",
+     "start_frame": 7637,
+     "end_frame": 7639
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 7639,
+     "end_frame": 7640
+    },
+    {
+     "viseme": "ROUND_O_U",
+     "start_frame": 7642,
+     "end_frame": 7643
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 7644,
+     "end_frame": 7645
+    },
+    {
+     "viseme": "OPEN_A_AA",
+     "start_frame": 7647,
+     "end_frame": 7648
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 7649,
+     "end_frame": 7650
+    },
+    {
+     "viseme": "OPEN_A_AA",
+     "start_frame": 7651,
+     "end_frame": 7653
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 7652,
+     "end_frame": 7654
+    },
+    {
+     "viseme": "MID_E",
+     "start_frame": 7654,
+     "end_frame": 7655
+    },
+    {
+     "viseme": "OPEN_A_AA",
+     "start_frame": 7656,
+     "end_frame": 7658
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 7660,
+     "end_frame": 7661
+    },
+    {
+     "viseme": "OPEN_A_AA",
+     "start_frame": 7661,
+     "end_frame": 7663
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 7663,
+     "end_frame": 7664
+    },
+    {
+     "viseme": "MID_E",
+     "start_frame": 7664,
+     "end_frame": 7665
+    },
+    {
+     "viseme": "CLOSED_MBP",
+     "start_frame": 7666,
+     "end_frame": 7667
+    },
+    {
+     "viseme": "OPEN_A_AA",
+     "start_frame": 7667,
+     "end_frame": 7669
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 7669,
+     "end_frame": 7670
+    },
+    {
+     "viseme": "OPEN_A_AA",
+     "start_frame": 7670,
+     "end_frame": 7671
+    },
+    {
+     "viseme": "CLOSED_MBP",
+     "start_frame": 7670,
+     "end_frame": 7671
+    },
+    {
+     "viseme": "ROUND_O_U",
+     "start_frame": 7672,
+     "end_frame": 7673
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 7673,
+     "end_frame": 7675
+    },
+    {
+     "viseme": "OPEN_A_AA",
+     "start_frame": 7675,
+     "end_frame": 7678
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 7678,
+     "end_frame": 7679
+    },
+    {
+     "viseme": "WIDE_I_EE",
+     "start_frame": 7679,
+     "end_frame": 7680
+    },
+    {
+     "viseme": "OPEN_A_AA",
+     "start_frame": 7680,
+     "end_frame": 7682
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 7683,
+     "end_frame": 7684
+    },
+    {
+     "viseme": "REST",
+     "start_frame": 7684,
+     "end_frame": 7703
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 7703,
+     "end_frame": 7704
+    },
+    {
+     "viseme": "ROUND_O_U",
+     "start_frame": 7705,
+     "end_frame": 7706
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 7706,
+     "end_frame": 7707
+    },
+    {
+     "viseme": "OPEN_A_AA",
+     "start_frame": 7708,
+     "end_frame": 7710
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 7710,
+     "end_frame": 7711
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 7712,
+     "end_frame": 7713
+    },
+    {
+     "viseme": "OPEN_A_AA",
+     "start_frame": 7712,
+     "end_frame": 7716
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 7716,
+     "end_frame": 7717
+    },
+    {
+     "viseme": "MID_E",
+     "start_frame": 7718,
+     "end_frame": 7719
+    }
+   ]
+  },
+  {
+   "span_id": "D25",
+   "speaker": "mithu",
+   "start_frame": 10855,
+   "end_frame": 10907,
+   "cues": [
+    {
+     "viseme": "ROUND_O_U",
+     "start_frame": 10855,
+     "end_frame": 10856
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 10856,
+     "end_frame": 10858
+    },
+    {
+     "viseme": "ROUND_O_U",
+     "start_frame": 10859,
+     "end_frame": 10860
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 10861,
+     "end_frame": 10862
+    },
+    {
+     "viseme": "OPEN_A_AA",
+     "start_frame": 10861,
+     "end_frame": 10862
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 10862,
+     "end_frame": 10863
+    },
+    {
+     "viseme": "WIDE_I_EE",
+     "start_frame": 10863,
+     "end_frame": 10864
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 10865,
+     "end_frame": 10866
+    },
+    {
+     "viseme": "OPEN_A_AA",
+     "start_frame": 10866,
+     "end_frame": 10867
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 10867,
+     "end_frame": 10868
+    },
+    {
+     "viseme": "OPEN_A_AA",
+     "start_frame": 10867,
+     "end_frame": 10868
+    },
+    {
+     "viseme": "OPEN_A_AA",
+     "start_frame": 10869,
+     "end_frame": 10870
+    },
+    {
+     "viseme": "WIDE_I_EE",
+     "start_frame": 10870,
+     "end_frame": 10871
+    },
+    {
+     "viseme": "REST",
+     "start_frame": 10871,
+     "end_frame": 10891
+    },
+    {
+     "viseme": "MID_E",
+     "start_frame": 10891,
+     "end_frame": 10892
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 10893,
+     "end_frame": 10894
+    },
+    {
+     "viseme": "OPEN_A_AA",
+     "start_frame": 10894,
+     "end_frame": 10895
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 10895,
+     "end_frame": 10896
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 10897,
+     "end_frame": 10899
+    },
+    {
+     "viseme": "OPEN_A_AA",
+     "start_frame": 10898,
+     "end_frame": 10899
+    },
+    {
+     "viseme": "WIDE_I_EE",
+     "start_frame": 10899,
+     "end_frame": 10900
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 10900,
+     "end_frame": 10901
+    },
+    {
+     "viseme": "OPEN_A_AA",
+     "start_frame": 10901,
+     "end_frame": 10902
+    },
+    {
+     "viseme": "OPEN_A_AA",
+     "start_frame": 10903,
+     "end_frame": 10904
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 10903,
+     "end_frame": 10904
+    },
+    {
+     "viseme": "OPEN_A_AA",
+     "start_frame": 10904,
+     "end_frame": 10905
+    },
+    {
+     "viseme": "OPEN_A_AA",
+     "start_frame": 10906,
+     "end_frame": 10907
+    },
+    {
+     "viseme": "MID_E",
+     "start_frame": 10906,
+     "end_frame": 10907
+    }
+   ]
+  },
+  {
+   "span_id": "D31",
+   "speaker": "class_sir",
+   "start_frame": 13894,
+   "end_frame": 13940,
+   "cues": [
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 13894,
+     "end_frame": 13895
+    },
+    {
+     "viseme": "OPEN_A_AA",
+     "start_frame": 13895,
+     "end_frame": 13896
+    },
+    {
+     "viseme": "OPEN_A_AA",
+     "start_frame": 13897,
+     "end_frame": 13898
+    },
+    {
+     "viseme": "WIDE_I_EE",
+     "start_frame": 13898,
+     "end_frame": 13899
+    },
+    {
+     "viseme": "CLOSED_MBP",
+     "start_frame": 13900,
+     "end_frame": 13901
+    },
+    {
+     "viseme": "OPEN_A_AA",
+     "start_frame": 13901,
+     "end_frame": 13902
+    },
+    {
+     "viseme": "WIDE_I_EE",
+     "start_frame": 13903,
+     "end_frame": 13904
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 13904,
+     "end_frame": 13905
+    },
+    {
+     "viseme": "OPEN_A_AA",
+     "start_frame": 13905,
+     "end_frame": 13907
+    },
+    {
+     "viseme": "CLOSED_MBP",
+     "start_frame": 13907,
+     "end_frame": 13908
+    },
+    {
+     "viseme": "ROUND_O_U",
+     "start_frame": 13908,
+     "end_frame": 13909
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 13910,
+     "end_frame": 13911
+    },
+    {
+     "viseme": "OPEN_A_AA",
+     "start_frame": 13910,
+     "end_frame": 13911
+    },
+    {
+     "viseme": "OPEN_A_AA",
+     "start_frame": 13912,
+     "end_frame": 13913
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 13913,
+     "end_frame": 13914
+    },
+    {
+     "viseme": "CLOSED_MBP",
+     "start_frame": 13913,
+     "end_frame": 13915
+    },
+    {
+     "viseme": "OPEN_A_AA",
+     "start_frame": 13915,
+     "end_frame": 13916
+    },
+    {
+     "viseme": "CLOSED_MBP",
+     "start_frame": 13916,
+     "end_frame": 13917
+    },
+    {
+     "viseme": "WIDE_I_EE",
+     "start_frame": 13917,
+     "end_frame": 13918
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 13918,
+     "end_frame": 13920
+    },
+    {
+     "viseme": "WIDE_I_EE",
+     "start_frame": 13921,
+     "end_frame": 13922
+    },
+    {
+     "viseme": "OPEN_A_AA",
+     "start_frame": 13922,
+     "end_frame": 13923
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 13924,
+     "end_frame": 13926
+    },
+    {
+     "viseme": "OPEN_A_AA",
+     "start_frame": 13925,
+     "end_frame": 13926
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 13926,
+     "end_frame": 13927
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 13928,
+     "end_frame": 13931
+    },
+    {
+     "viseme": "OPEN_A_AA",
+     "start_frame": 13931,
+     "end_frame": 13932
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 13933,
+     "end_frame": 13934
+    },
+    {
+     "viseme": "OPEN_A_AA",
+     "start_frame": 13933,
+     "end_frame": 13934
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 13934,
+     "end_frame": 13936
+    },
+    {
+     "viseme": "OPEN_A_AA",
+     "start_frame": 13936,
+     "end_frame": 13937
+    },
+    {
+     "viseme": "CLOSED_MBP",
+     "start_frame": 13937,
+     "end_frame": 13938
+    },
+    {
+     "viseme": "MID_E",
+     "start_frame": 13938,
+     "end_frame": 13939
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 13940,
+     "end_frame": 13941
+    }
+   ]
+  },
+  {
+   "span_id": "D33",
+   "speaker": "mithu",
+   "start_frame": 14964,
+   "end_frame": 15000,
+   "cues": [
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 14964,
+     "end_frame": 14965
+    },
+    {
+     "viseme": "WIDE_I_EE",
+     "start_frame": 14965,
+     "end_frame": 14966
+    },
+    {
+     "viseme": "OPEN_A_AA",
+     "start_frame": 14966,
+     "end_frame": 14967
+    },
+    {
+     "viseme": "OPEN_A_AA",
+     "start_frame": 14968,
+     "end_frame": 14969
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 14970,
+     "end_frame": 14971
+    },
+    {
+     "viseme": "REST",
+     "start_frame": 14971,
+     "end_frame": 14986
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 14986,
+     "end_frame": 14987
+    },
+    {
+     "viseme": "OPEN_A_AA",
+     "start_frame": 14987,
+     "end_frame": 14988
+    },
+    {
+     "viseme": "WIDE_I_EE",
+     "start_frame": 14988,
+     "end_frame": 14989
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 14990,
+     "end_frame": 14991
+    },
+    {
+     "viseme": "WIDE_I_EE",
+     "start_frame": 14992,
+     "end_frame": 14993
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 14994,
+     "end_frame": 14995
+    },
+    {
+     "viseme": "OPEN_A_AA",
+     "start_frame": 14996,
+     "end_frame": 14997
+    },
+    {
+     "viseme": "CLOSED_MBP",
+     "start_frame": 14999,
+     "end_frame": 15000
+    }
+   ]
+  },
+  {
+   "span_id": "D34",
+   "speaker": "class_sir",
+   "start_frame": 15086,
+   "end_frame": 15122,
+   "cues": [
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 15086,
+     "end_frame": 15087
+    },
+    {
+     "viseme": "ROUND_O_U",
+     "start_frame": 15087,
+     "end_frame": 15088
+    },
+    {
+     "viseme": "CLOSED_MBP",
+     "start_frame": 15089,
+     "end_frame": 15090
+    },
+    {
+     "viseme": "WIDE_I_EE",
+     "start_frame": 15090,
+     "end_frame": 15091
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 15092,
+     "end_frame": 15093
+    },
+    {
+     "viseme": "OPEN_A_AA",
+     "start_frame": 15093,
+     "end_frame": 15095
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 15095,
+     "end_frame": 15096
+    },
+    {
+     "viseme": "ROUND_O_U",
+     "start_frame": 15097,
+     "end_frame": 15098
+    },
+    {
+     "viseme": "OPEN_A_AA",
+     "start_frame": 15099,
+     "end_frame": 15101
+    },
+    {
+     "viseme": "CLOSED_MBP",
+     "start_frame": 15101,
+     "end_frame": 15102
+    },
+    {
+     "viseme": "WIDE_I_EE",
+     "start_frame": 15102,
+     "end_frame": 15103
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 15104,
+     "end_frame": 15105
+    },
+    {
+     "viseme": "OPEN_A_AA",
+     "start_frame": 15106,
+     "end_frame": 15107
+    },
+    {
+     "viseme": "CLOSED_MBP",
+     "start_frame": 15107,
+     "end_frame": 15108
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 15109,
+     "end_frame": 15110
+    },
+    {
+     "viseme": "OPEN_A_AA",
+     "start_frame": 15110,
+     "end_frame": 15111
+    },
+    {
+     "viseme": "WIDE_I_EE",
+     "start_frame": 15111,
+     "end_frame": 15112
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 15113,
+     "end_frame": 15114
+    },
+    {
+     "viseme": "WIDE_I_EE",
+     "start_frame": 15115,
+     "end_frame": 15116
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 15116,
+     "end_frame": 15117
+    },
+    {
+     "viseme": "OPEN_A_AA",
+     "start_frame": 15117,
+     "end_frame": 15119
+    },
+    {
+     "viseme": "OPEN_A_AA",
+     "start_frame": 15120,
+     "end_frame": 15121
+    },
+    {
+     "viseme": "WIDE_I_EE",
+     "start_frame": 15121,
+     "end_frame": 15122
+    }
+   ]
+  },
+  {
+   "span_id": "D35",
+   "speaker": "mithu",
+   "start_frame": 15206,
+   "end_frame": 15344,
+   "cues": [
+    {
+     "viseme": "OPEN_A_AA",
+     "start_frame": 15206,
+     "end_frame": 15208
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 15208,
+     "end_frame": 15209
+    },
+    {
+     "viseme": "MID_E",
+     "start_frame": 15210,
+     "end_frame": 15211
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 15211,
+     "end_frame": 15212
+    },
+    {
+     "viseme": "OPEN_A_AA",
+     "start_frame": 15212,
+     "end_frame": 15213
+    },
+    {
+     "viseme": "CLOSED_MBP",
+     "start_frame": 15213,
+     "end_frame": 15214
+    },
+    {
+     "viseme": "OPEN_A_AA",
+     "start_frame": 15214,
+     "end_frame": 15216
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 15216,
+     "end_frame": 15217
+    },
+    {
+     "viseme": "OPEN_A_AA",
+     "start_frame": 15217,
+     "end_frame": 15218
+    },
+    {
+     "viseme": "OPEN_A_AA",
+     "start_frame": 15219,
+     "end_frame": 15220
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 15221,
+     "end_frame": 15222
+    },
+    {
+     "viseme": "OPEN_A_AA",
+     "start_frame": 15221,
+     "end_frame": 15223
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 15223,
+     "end_frame": 15224
+    },
+    {
+     "viseme": "OPEN_A_AA",
+     "start_frame": 15223,
+     "end_frame": 15226
+    },
+    {
+     "viseme": "WIDE_I_EE",
+     "start_frame": 15226,
+     "end_frame": 15227
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 15226,
+     "end_frame": 15227
+    },
+    {
+     "viseme": "MID_E",
+     "start_frame": 15227,
+     "end_frame": 15228
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 15230,
+     "end_frame": 15231
+    },
+    {
+     "viseme": "REST",
+     "start_frame": 15231,
+     "end_frame": 15250
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 15250,
+     "end_frame": 15251
+    },
+    {
+     "viseme": "OPEN_A_AA",
+     "start_frame": 15251,
+     "end_frame": 15252
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 15253,
+     "end_frame": 15254
+    },
+    {
+     "viseme": "OPEN_A_AA",
+     "start_frame": 15253,
+     "end_frame": 15255
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 15255,
+     "end_frame": 15256
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 15257,
+     "end_frame": 15258
+    },
+    {
+     "viseme": "ROUND_O_U",
+     "start_frame": 15258,
+     "end_frame": 15259
+    },
+    {
+     "viseme": "WIDE_I_EE",
+     "start_frame": 15259,
+     "end_frame": 15260
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 15260,
+     "end_frame": 15261
+    },
+    {
+     "viseme": "OPEN_A_AA",
+     "start_frame": 15261,
+     "end_frame": 15264
+    },
+    {
+     "viseme": "CLOSED_MBP",
+     "start_frame": 15264,
+     "end_frame": 15265
+    },
+    {
+     "viseme": "OPEN_A_AA",
+     "start_frame": 15265,
+     "end_frame": 15266
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 15266,
+     "end_frame": 15267
+    },
+    {
+     "viseme": "OPEN_A_AA",
+     "start_frame": 15267,
+     "end_frame": 15268
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 15268,
+     "end_frame": 15269
+    },
+    {
+     "viseme": "OPEN_A_AA",
+     "start_frame": 15269,
+     "end_frame": 15270
+    },
+    {
+     "viseme": "WIDE_I_EE",
+     "start_frame": 15269,
+     "end_frame": 15270
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 15271,
+     "end_frame": 15272
+    },
+    {
+     "viseme": "WIDE_I_EE",
+     "start_frame": 15272,
+     "end_frame": 15273
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 15274,
+     "end_frame": 15275
+    },
+    {
+     "viseme": "WIDE_I_EE",
+     "start_frame": 15275,
+     "end_frame": 15276
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 15277,
+     "end_frame": 15278
+    },
+    {
+     "viseme": "OPEN_A_AA",
+     "start_frame": 15278,
+     "end_frame": 15279
+    },
+    {
+     "viseme": "OPEN_A_AA",
+     "start_frame": 15280,
+     "end_frame": 15281
+    },
+    {
+     "viseme": "WIDE_I_EE",
+     "start_frame": 15280,
+     "end_frame": 15281
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 15281,
+     "end_frame": 15282
+    },
+    {
+     "viseme": "OPEN_A_AA",
+     "start_frame": 15282,
+     "end_frame": 15284
+    },
+    {
+     "viseme": "CLOSED_MBP",
+     "start_frame": 15284,
+     "end_frame": 15285
+    },
+    {
+     "viseme": "REST",
+     "start_frame": 15285,
+     "end_frame": 15307
+    },
+    {
+     "viseme": "CLOSED_MBP",
+     "start_frame": 15307,
+     "end_frame": 15308
+    },
+    {
+     "viseme": "OPEN_A_AA",
+     "start_frame": 15308,
+     "end_frame": 15309
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 15310,
+     "end_frame": 15311
+    },
+    {
+     "viseme": "MID_E",
+     "start_frame": 15311,
+     "end_frame": 15312
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 15313,
+     "end_frame": 15314
+    },
+    {
+     "viseme": "OPEN_A_AA",
+     "start_frame": 15314,
+     "end_frame": 15315
+    },
+    {
+     "viseme": "WIDE_I_EE",
+     "start_frame": 15316,
+     "end_frame": 15317
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 15317,
+     "end_frame": 15318
+    },
+    {
+     "viseme": "OPEN_A_AA",
+     "start_frame": 15318,
+     "end_frame": 15319
+    },
+    {
+     "viseme": "OPEN_A_AA",
+     "start_frame": 15320,
+     "end_frame": 15321
+    },
+    {
+     "viseme": "WIDE_I_EE",
+     "start_frame": 15320,
+     "end_frame": 15321
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 15321,
+     "end_frame": 15322
+    },
+    {
+     "viseme": "MID_E",
+     "start_frame": 15322,
+     "end_frame": 15323
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 15323,
+     "end_frame": 15325
+    },
+    {
+     "viseme": "MID_E",
+     "start_frame": 15326,
+     "end_frame": 15327
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 15328,
+     "end_frame": 15330
+    },
+    {
+     "viseme": "OPEN_A_AA",
+     "start_frame": 15330,
+     "end_frame": 15333
+    },
+    {
+     "viseme": "CLOSED_MBP",
+     "start_frame": 15332,
+     "end_frame": 15333
+    },
+    {
+     "viseme": "OPEN_A_AA",
+     "start_frame": 15334,
+     "end_frame": 15335
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 15336,
+     "end_frame": 15337
+    },
+    {
+     "viseme": "OPEN_A_AA",
+     "start_frame": 15337,
+     "end_frame": 15338
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 15338,
+     "end_frame": 15339
+    },
+    {
+     "viseme": "WIDE_I_EE",
+     "start_frame": 15340,
+     "end_frame": 15341
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 15341,
+     "end_frame": 15342
+    },
+    {
+     "viseme": "MID_E",
+     "start_frame": 15343,
+     "end_frame": 15344
+    }
+   ]
+  },
+  {
+   "span_id": "D37",
+   "speaker": "mithu",
+   "start_frame": 15635,
+   "end_frame": 15650,
+   "cues": [
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 15635,
+     "end_frame": 15636
+    },
+    {
+     "viseme": "OPEN_A_AA",
+     "start_frame": 15636,
+     "end_frame": 15637
+    },
+    {
+     "viseme": "OPEN_A_AA",
+     "start_frame": 15638,
+     "end_frame": 15639
+    },
+    {
+     "viseme": "OPEN_A_AA",
+     "start_frame": 15640,
+     "end_frame": 15641
+    },
+    {
+     "viseme": "WIDE_I_EE",
+     "start_frame": 15641,
+     "end_frame": 15642
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 15644,
+     "end_frame": 15645
+    },
+    {
+     "viseme": "WIDE_I_EE",
+     "start_frame": 15646,
+     "end_frame": 15647
+    },
+    {
+     "viseme": "OPEN_A_AA",
+     "start_frame": 15646,
+     "end_frame": 15649
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 15649,
+     "end_frame": 15650
+    }
+   ]
+  },
+  {
+   "span_id": "D38",
+   "speaker": "class_sir",
+   "start_frame": 15681,
+   "end_frame": 15712,
+   "cues": [
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 15681,
+     "end_frame": 15682
+    },
+    {
+     "viseme": "OPEN_A_AA",
+     "start_frame": 15682,
+     "end_frame": 15684
+    },
+    {
+     "viseme": "OPEN_A_AA",
+     "start_frame": 15685,
+     "end_frame": 15686
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 15687,
+     "end_frame": 15688
+    },
+    {
+     "viseme": "MID_E",
+     "start_frame": 15688,
+     "end_frame": 15689
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 15690,
+     "end_frame": 15691
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 15692,
+     "end_frame": 15693
+    },
+    {
+     "viseme": "ROUND_O_U",
+     "start_frame": 15694,
+     "end_frame": 15695
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 15695,
+     "end_frame": 15696
+    },
+    {
+     "viseme": "MID_E",
+     "start_frame": 15697,
+     "end_frame": 15698
+    },
+    {
+     "viseme": "OPEN_A_AA",
+     "start_frame": 15699,
+     "end_frame": 15701
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 15701,
+     "end_frame": 15702
+    },
+    {
+     "viseme": "ROUND_O_U",
+     "start_frame": 15703,
+     "end_frame": 15704
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 15705,
+     "end_frame": 15706
+    },
+    {
+     "viseme": "OPEN_A_AA",
+     "start_frame": 15706,
+     "end_frame": 15708
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 15708,
+     "end_frame": 15709
+    },
+    {
+     "viseme": "MID_E",
+     "start_frame": 15709,
+     "end_frame": 15710
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 15712,
+     "end_frame": 15713
+    }
+   ]
+  },
+  {
+   "span_id": "D40",
+   "speaker": "class_sir",
+   "start_frame": 16166,
+   "end_frame": 16307,
+   "cues": [
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 16166,
+     "end_frame": 16167
+    },
+    {
+     "viseme": "ROUND_O_U",
+     "start_frame": 16168,
+     "end_frame": 16169
+    },
+    {
+     "viseme": "CLOSED_MBP",
+     "start_frame": 16169,
+     "end_frame": 16170
+    },
+    {
+     "viseme": "OPEN_A_AA",
+     "start_frame": 16171,
+     "end_frame": 16173
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 16174,
+     "end_frame": 16175
+    },
+    {
+     "viseme": "OPEN_A_AA",
+     "start_frame": 16174,
+     "end_frame": 16175
+    },
+    {
+     "viseme": "OPEN_A_AA",
+     "start_frame": 16177,
+     "end_frame": 16178
+    },
+    {
+     "viseme": "CLOSED_MBP",
+     "start_frame": 16178,
+     "end_frame": 16180
+    },
+    {
+     "viseme": "OPEN_A_AA",
+     "start_frame": 16180,
+     "end_frame": 16182
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 16183,
+     "end_frame": 16184
+    },
+    {
+     "viseme": "MID_E",
+     "start_frame": 16184,
+     "end_frame": 16185
+    },
+    {
+     "viseme": "OPEN_A_AA",
+     "start_frame": 16186,
+     "end_frame": 16188
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 16188,
+     "end_frame": 16189
+    },
+    {
+     "viseme": "MID_E",
+     "start_frame": 16190,
+     "end_frame": 16191
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 16192,
+     "end_frame": 16193
+    },
+    {
+     "viseme": "OPEN_A_AA",
+     "start_frame": 16193,
+     "end_frame": 16194
+    },
+    {
+     "viseme": "OPEN_A_AA",
+     "start_frame": 16195,
+     "end_frame": 16196
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 16196,
+     "end_frame": 16197
+    },
+    {
+     "viseme": "ROUND_O_U",
+     "start_frame": 16198,
+     "end_frame": 16199
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 16199,
+     "end_frame": 16200
+    },
+    {
+     "viseme": "OPEN_A_AA",
+     "start_frame": 16201,
+     "end_frame": 16203
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 16203,
+     "end_frame": 16205
+    },
+    {
+     "viseme": "OPEN_A_AA",
+     "start_frame": 16205,
+     "end_frame": 16208
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 16208,
+     "end_frame": 16210
+    },
+    {
+     "viseme": "OPEN_A_AA",
+     "start_frame": 16210,
+     "end_frame": 16212
+    },
+    {
+     "viseme": "WIDE_I_EE",
+     "start_frame": 16211,
+     "end_frame": 16213
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 16213,
+     "end_frame": 16214
+    },
+    {
+     "viseme": "MID_E",
+     "start_frame": 16214,
+     "end_frame": 16215
+    },
+    {
+     "viseme": "OPEN_A_AA",
+     "start_frame": 16216,
+     "end_frame": 16218
+    },
+    {
+     "viseme": "WIDE_I_EE",
+     "start_frame": 16219,
+     "end_frame": 16220
+    },
+    {
+     "viseme": "CLOSED_MBP",
+     "start_frame": 16220,
+     "end_frame": 16221
+    },
+    {
+     "viseme": "ROUND_O_U",
+     "start_frame": 16221,
+     "end_frame": 16222
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 16223,
+     "end_frame": 16224
+    },
+    {
+     "viseme": "OPEN_A_AA",
+     "start_frame": 16225,
+     "end_frame": 16227
+    },
+    {
+     "viseme": "REST",
+     "start_frame": 16227,
+     "end_frame": 16253
+    },
+    {
+     "viseme": "MID_E",
+     "start_frame": 16253,
+     "end_frame": 16254
+    },
+    {
+     "viseme": "WIDE_I_EE",
+     "start_frame": 16255,
+     "end_frame": 16256
+    },
+    {
+     "viseme": "CLOSED_MBP",
+     "start_frame": 16257,
+     "end_frame": 16258
+    },
+    {
+     "viseme": "WIDE_I_EE",
+     "start_frame": 16258,
+     "end_frame": 16259
+    },
+    {
+     "viseme": "OPEN_A_AA",
+     "start_frame": 16258,
+     "end_frame": 16259
+    },
+    {
+     "viseme": "CLOSED_MBP",
+     "start_frame": 16260,
+     "end_frame": 16261
+    },
+    {
+     "viseme": "OPEN_A_AA",
+     "start_frame": 16261,
+     "end_frame": 16262
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 16263,
+     "end_frame": 16265
+    },
+    {
+     "viseme": "OPEN_A_AA",
+     "start_frame": 16265,
+     "end_frame": 16269
+    },
+    {
+     "viseme": "OPEN_A_AA",
+     "start_frame": 16270,
+     "end_frame": 16271
+    },
+    {
+     "viseme": "CLOSED_MBP",
+     "start_frame": 16270,
+     "end_frame": 16271
+    },
+    {
+     "viseme": "OPEN_A_AA",
+     "start_frame": 16271,
+     "end_frame": 16272
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 16272,
+     "end_frame": 16273
+    },
+    {
+     "viseme": "OPEN_A_AA",
+     "start_frame": 16273,
+     "end_frame": 16275
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 16276,
+     "end_frame": 16277
+    },
+    {
+     "viseme": "OPEN_A_AA",
+     "start_frame": 16277,
+     "end_frame": 16278
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 16279,
+     "end_frame": 16280
+    },
+    {
+     "viseme": "OPEN_A_AA",
+     "start_frame": 16280,
+     "end_frame": 16281
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 16283,
+     "end_frame": 16284
+    },
+    {
+     "viseme": "MID_E",
+     "start_frame": 16285,
+     "end_frame": 16286
+    },
+    {
+     "viseme": "CLOSED_MBP",
+     "start_frame": 16286,
+     "end_frame": 16287
+    },
+    {
+     "viseme": "OPEN_A_AA",
+     "start_frame": 16286,
+     "end_frame": 16287
+    },
+    {
+     "viseme": "OPEN_A_AA",
+     "start_frame": 16288,
+     "end_frame": 16289
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 16289,
+     "end_frame": 16290
+    },
+    {
+     "viseme": "WIDE_I_EE",
+     "start_frame": 16290,
+     "end_frame": 16291
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 16292,
+     "end_frame": 16293
+    },
+    {
+     "viseme": "WIDE_I_EE",
+     "start_frame": 16293,
+     "end_frame": 16294
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 16295,
+     "end_frame": 16296
+    },
+    {
+     "viseme": "OPEN_A_AA",
+     "start_frame": 16297,
+     "end_frame": 16299
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 16300,
+     "end_frame": 16301
+    },
+    {
+     "viseme": "MID_E",
+     "start_frame": 16301,
+     "end_frame": 16302
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 16303,
+     "end_frame": 16304
+    },
+    {
+     "viseme": "OPEN_A_AA",
+     "start_frame": 16304,
+     "end_frame": 16306
+    },
+    {
+     "viseme": "WIDE_I_EE",
+     "start_frame": 16307,
+     "end_frame": 16308
+    }
+   ]
+  },
+  {
+   "span_id": "D42",
+   "speaker": "hashem",
+   "start_frame": 18074,
+   "end_frame": 18248,
+   "cues": [
+    {
+     "viseme": "OPEN_A_AA",
+     "start_frame": 18074,
+     "end_frame": 18075
+    },
+    {
+     "viseme": "OPEN_A_AA",
+     "start_frame": 18076,
+     "end_frame": 18077
+    },
+    {
+     "viseme": "CLOSED_MBP",
+     "start_frame": 18077,
+     "end_frame": 18078
+    },
+    {
+     "viseme": "OPEN_A_AA",
+     "start_frame": 18079,
+     "end_frame": 18082
+    },
+    {
+     "viseme": "MID_E",
+     "start_frame": 18082,
+     "end_frame": 18083
+    },
+    {
+     "viseme": "WIDE_I_EE",
+     "start_frame": 18083,
+     "end_frame": 18084
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 18083,
+     "end_frame": 18084
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 18085,
+     "end_frame": 18086
+    },
+    {
+     "viseme": "OPEN_A_AA",
+     "start_frame": 18085,
+     "end_frame": 18087
+    },
+    {
+     "viseme": "OPEN_A_AA",
+     "start_frame": 18088,
+     "end_frame": 18090
+    },
+    {
+     "viseme": "CLOSED_MBP",
+     "start_frame": 18090,
+     "end_frame": 18091
+    },
+    {
+     "viseme": "OPEN_A_AA",
+     "start_frame": 18091,
+     "end_frame": 18092
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 18091,
+     "end_frame": 18092
+    },
+    {
+     "viseme": "OPEN_A_AA",
+     "start_frame": 18092,
+     "end_frame": 18094
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 18094,
+     "end_frame": 18095
+    },
+    {
+     "viseme": "MID_E",
+     "start_frame": 18095,
+     "end_frame": 18096
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 18097,
+     "end_frame": 18098
+    },
+    {
+     "viseme": "OPEN_A_AA",
+     "start_frame": 18098,
+     "end_frame": 18099
+    },
+    {
+     "viseme": "OPEN_A_AA",
+     "start_frame": 18100,
+     "end_frame": 18103
+    },
+    {
+     "viseme": "OPEN_A_AA",
+     "start_frame": 18104,
+     "end_frame": 18105
+    },
+    {
+     "viseme": "WIDE_I_EE",
+     "start_frame": 18105,
+     "end_frame": 18106
+    },
+    {
+     "viseme": "WIDE_I_EE",
+     "start_frame": 18107,
+     "end_frame": 18108
+    },
+    {
+     "viseme": "OPEN_A_AA",
+     "start_frame": 18108,
+     "end_frame": 18109
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 18110,
+     "end_frame": 18111
+    },
+    {
+     "viseme": "OPEN_A_AA",
+     "start_frame": 18111,
+     "end_frame": 18112
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 18113,
+     "end_frame": 18114
+    },
+    {
+     "viseme": "OPEN_A_AA",
+     "start_frame": 18114,
+     "end_frame": 18116
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 18116,
+     "end_frame": 18117
+    },
+    {
+     "viseme": "OPEN_A_AA",
+     "start_frame": 18118,
+     "end_frame": 18120
+    },
+    {
+     "viseme": "REST",
+     "start_frame": 18120,
+     "end_frame": 18134
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 18134,
+     "end_frame": 18135
+    },
+    {
+     "viseme": "ROUND_O_U",
+     "start_frame": 18136,
+     "end_frame": 18137
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 18137,
+     "end_frame": 18138
+    },
+    {
+     "viseme": "OPEN_A_AA",
+     "start_frame": 18139,
+     "end_frame": 18141
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 18142,
+     "end_frame": 18143
+    },
+    {
+     "viseme": "MID_E",
+     "start_frame": 18143,
+     "end_frame": 18144
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 18145,
+     "end_frame": 18147
+    },
+    {
+     "viseme": "OPEN_A_AA",
+     "start_frame": 18148,
+     "end_frame": 18151
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 18151,
+     "end_frame": 18152
+    },
+    {
+     "viseme": "MID_E",
+     "start_frame": 18154,
+     "end_frame": 18155
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 18155,
+     "end_frame": 18156
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 18157,
+     "end_frame": 18158
+    },
+    {
+     "viseme": "OPEN_A_AA",
+     "start_frame": 18158,
+     "end_frame": 18159
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 18160,
+     "end_frame": 18161
+    },
+    {
+     "viseme": "WIDE_I_EE",
+     "start_frame": 18161,
+     "end_frame": 18162
+    },
+    {
+     "viseme": "OPEN_A_AA",
+     "start_frame": 18161,
+     "end_frame": 18162
+    },
+    {
+     "viseme": "MID_E",
+     "start_frame": 18163,
+     "end_frame": 18164
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 18164,
+     "end_frame": 18165
+    },
+    {
+     "viseme": "OPEN_A_AA",
+     "start_frame": 18166,
+     "end_frame": 18167
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 18166,
+     "end_frame": 18167
+    },
+    {
+     "viseme": "OPEN_A_AA",
+     "start_frame": 18167,
+     "end_frame": 18168
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 18169,
+     "end_frame": 18170
+    },
+    {
+     "viseme": "CLOSED_MBP",
+     "start_frame": 18172,
+     "end_frame": 18173
+    },
+    {
+     "viseme": "OPEN_A_AA",
+     "start_frame": 18173,
+     "end_frame": 18174
+    },
+    {
+     "viseme": "OPEN_A_AA",
+     "start_frame": 18175,
+     "end_frame": 18176
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 18176,
+     "end_frame": 18177
+    },
+    {
+     "viseme": "ROUND_O_U",
+     "start_frame": 18178,
+     "end_frame": 18179
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 18178,
+     "end_frame": 18179
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 18181,
+     "end_frame": 18182
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 18183,
+     "end_frame": 18184
+    },
+    {
+     "viseme": "OPEN_A_AA",
+     "start_frame": 18184,
+     "end_frame": 18186
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 18186,
+     "end_frame": 18187
+    },
+    {
+     "viseme": "OPEN_A_AA",
+     "start_frame": 18187,
+     "end_frame": 18188
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 18188,
+     "end_frame": 18189
+    },
+    {
+     "viseme": "MID_E",
+     "start_frame": 18190,
+     "end_frame": 18191
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 18191,
+     "end_frame": 18192
+    },
+    {
+     "viseme": "OPEN_A_AA",
+     "start_frame": 18191,
+     "end_frame": 18192
+    },
+    {
+     "viseme": "OPEN_A_AA",
+     "start_frame": 18193,
+     "end_frame": 18194
+    },
+    {
+     "viseme": "MID_E",
+     "start_frame": 18193,
+     "end_frame": 18194
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 18195,
+     "end_frame": 18196
+    },
+    {
+     "viseme": "OPEN_A_AA",
+     "start_frame": 18196,
+     "end_frame": 18197
+    },
+    {
+     "viseme": "REST",
+     "start_frame": 18197,
+     "end_frame": 18209
+    },
+    {
+     "viseme": "OPEN_A_AA",
+     "start_frame": 18209,
+     "end_frame": 18210
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 18211,
+     "end_frame": 18212
+    },
+    {
+     "viseme": "OPEN_A_AA",
+     "start_frame": 18213,
+     "end_frame": 18215
+    },
+    {
+     "viseme": "CLOSED_MBP",
+     "start_frame": 18215,
+     "end_frame": 18216
+    },
+    {
+     "viseme": "OPEN_A_AA",
+     "start_frame": 18215,
+     "end_frame": 18216
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 18216,
+     "end_frame": 18217
+    },
+    {
+     "viseme": "OPEN_A_AA",
+     "start_frame": 18217,
+     "end_frame": 18219
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 18219,
+     "end_frame": 18221
+    },
+    {
+     "viseme": "OPEN_A_AA",
+     "start_frame": 18220,
+     "end_frame": 18221
+    },
+    {
+     "viseme": "OPEN_A_AA",
+     "start_frame": 18222,
+     "end_frame": 18223
+    },
+    {
+     "viseme": "MID_E",
+     "start_frame": 18223,
+     "end_frame": 18224
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 18224,
+     "end_frame": 18225
+    },
+    {
+     "viseme": "MID_E",
+     "start_frame": 18224,
+     "end_frame": 18225
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 18226,
+     "end_frame": 18228
+    },
+    {
+     "viseme": "OPEN_A_AA",
+     "start_frame": 18227,
+     "end_frame": 18228
+    },
+    {
+     "viseme": "OPEN_A_AA",
+     "start_frame": 18229,
+     "end_frame": 18230
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 18230,
+     "end_frame": 18231
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 18232,
+     "end_frame": 18233
+    },
+    {
+     "viseme": "ROUND_O_U",
+     "start_frame": 18234,
+     "end_frame": 18235
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 18236,
+     "end_frame": 18237
+    },
+    {
+     "viseme": "MID_E",
+     "start_frame": 18238,
+     "end_frame": 18239
+    },
+    {
+     "viseme": "WIDE_I_EE",
+     "start_frame": 18240,
+     "end_frame": 18241
+    },
+    {
+     "viseme": "OPEN_A_AA",
+     "start_frame": 18242,
+     "end_frame": 18244
+    },
+    {
+     "viseme": "WIDE_I_EE",
+     "start_frame": 18244,
+     "end_frame": 18245
+    },
+    {
+     "viseme": "CLOSED_MBP",
+     "start_frame": 18245,
+     "end_frame": 18246
+    },
+    {
+     "viseme": "ROUND_O_U",
+     "start_frame": 18247,
+     "end_frame": 18248
+    }
+   ]
+  },
+  {
+   "span_id": "D43",
+   "speaker": "rehana",
+   "start_frame": 18406,
+   "end_frame": 18448,
+   "cues": [
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 18406,
+     "end_frame": 18407
+    },
+    {
+     "viseme": "ROUND_O_U",
+     "start_frame": 18408,
+     "end_frame": 18409
+    },
+    {
+     "viseme": "WIDE_I_EE",
+     "start_frame": 18410,
+     "end_frame": 18411
+    },
+    {
+     "viseme": "MID_E",
+     "start_frame": 18413,
+     "end_frame": 18414
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 18415,
+     "end_frame": 18416
+    },
+    {
+     "viseme": "OPEN_A_AA",
+     "start_frame": 18416,
+     "end_frame": 18417
+    },
+    {
+     "viseme": "OPEN_A_AA",
+     "start_frame": 18418,
+     "end_frame": 18419
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 18421,
+     "end_frame": 18422
+    },
+    {
+     "viseme": "REST",
+     "start_frame": 18422,
+     "end_frame": 18432
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 18432,
+     "end_frame": 18433
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 18434,
+     "end_frame": 18435
+    },
+    {
+     "viseme": "ROUND_O_U",
+     "start_frame": 18435,
+     "end_frame": 18436
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 18437,
+     "end_frame": 18438
+    },
+    {
+     "viseme": "MID_E",
+     "start_frame": 18439,
+     "end_frame": 18440
+    },
+    {
+     "viseme": "WIDE_I_EE",
+     "start_frame": 18440,
+     "end_frame": 18441
+    },
+    {
+     "viseme": "OPEN_A_AA",
+     "start_frame": 18442,
+     "end_frame": 18444
+    },
+    {
+     "viseme": "WIDE_I_EE",
+     "start_frame": 18444,
+     "end_frame": 18445
+    },
+    {
+     "viseme": "CLOSED_MBP",
+     "start_frame": 18445,
+     "end_frame": 18446
+    },
+    {
+     "viseme": "WIDE_I_EE",
+     "start_frame": 18447,
+     "end_frame": 18448
+    }
+   ]
+  },
+  {
+   "span_id": "D45",
+   "speaker": "mithu",
+   "start_frame": 18668,
+   "end_frame": 18733,
+   "cues": [
+    {
+     "viseme": "OPEN_A_AA",
+     "start_frame": 18668,
+     "end_frame": 18669
+    },
+    {
+     "viseme": "OPEN_A_AA",
+     "start_frame": 18670,
+     "end_frame": 18671
+    },
+    {
+     "viseme": "CLOSED_MBP",
+     "start_frame": 18671,
+     "end_frame": 18672
+    },
+    {
+     "viseme": "CLOSED_MBP",
+     "start_frame": 18673,
+     "end_frame": 18674
+    },
+    {
+     "viseme": "OPEN_A_AA",
+     "start_frame": 18673,
+     "end_frame": 18674
+    },
+    {
+     "viseme": "OPEN_A_AA",
+     "start_frame": 18675,
+     "end_frame": 18676
+    },
+    {
+     "viseme": "REST",
+     "start_frame": 18676,
+     "end_frame": 18689
+    },
+    {
+     "viseme": "MID_E",
+     "start_frame": 18689,
+     "end_frame": 18690
+    },
+    {
+     "viseme": "CLOSED_MBP",
+     "start_frame": 18691,
+     "end_frame": 18692
+    },
+    {
+     "viseme": "OPEN_A_AA",
+     "start_frame": 18692,
+     "end_frame": 18694
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 18694,
+     "end_frame": 18695
+    },
+    {
+     "viseme": "OPEN_A_AA",
+     "start_frame": 18695,
+     "end_frame": 18696
+    },
+    {
+     "viseme": "OPEN_A_AA",
+     "start_frame": 18697,
+     "end_frame": 18698
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 18698,
+     "end_frame": 18699
+    },
+    {
+     "viseme": "OPEN_A_AA",
+     "start_frame": 18701,
+     "end_frame": 18702
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 18703,
+     "end_frame": 18705
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 18706,
+     "end_frame": 18707
+    },
+    {
+     "viseme": "MID_E",
+     "start_frame": 18707,
+     "end_frame": 18708
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 18708,
+     "end_frame": 18710
+    },
+    {
+     "viseme": "OPEN_A_AA",
+     "start_frame": 18710,
+     "end_frame": 18713
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 18713,
+     "end_frame": 18714
+    },
+    {
+     "viseme": "OPEN_A_AA",
+     "start_frame": 18714,
+     "end_frame": 18716
+    },
+    {
+     "viseme": "CLOSED_MBP",
+     "start_frame": 18716,
+     "end_frame": 18717
+    },
+    {
+     "viseme": "OPEN_A_AA",
+     "start_frame": 18717,
+     "end_frame": 18719
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 18719,
+     "end_frame": 18720
+    },
+    {
+     "viseme": "WIDE_I_EE",
+     "start_frame": 18721,
+     "end_frame": 18722
+    },
+    {
+     "viseme": "OPEN_A_AA",
+     "start_frame": 18722,
+     "end_frame": 18723
+    },
+    {
+     "viseme": "OPEN_A_AA",
+     "start_frame": 18724,
+     "end_frame": 18725
+    },
+    {
+     "viseme": "WIDE_I_EE",
+     "start_frame": 18724,
+     "end_frame": 18725
+    },
+    {
+     "viseme": "CLOSED_MBP",
+     "start_frame": 18725,
+     "end_frame": 18726
+    },
+    {
+     "viseme": "ROUND_O_U",
+     "start_frame": 18727,
+     "end_frame": 18728
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 18729,
+     "end_frame": 18730
+    },
+    {
+     "viseme": "OPEN_A_AA",
+     "start_frame": 18730,
+     "end_frame": 18733
+    }
+   ]
+  },
+  {
+   "span_id": "D47",
+   "speaker": "mithu",
+   "start_frame": 19729,
+   "end_frame": 19774,
+   "cues": [
+    {
+     "viseme": "OPEN_A_AA",
+     "start_frame": 19729,
+     "end_frame": 19731
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 19732,
+     "end_frame": 19733
+    },
+    {
+     "viseme": "OPEN_A_AA",
+     "start_frame": 19733,
+     "end_frame": 19734
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 19735,
+     "end_frame": 19736
+    },
+    {
+     "viseme": "MID_E",
+     "start_frame": 19736,
+     "end_frame": 19737
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 19738,
+     "end_frame": 19739
+    },
+    {
+     "viseme": "OPEN_A_AA",
+     "start_frame": 19739,
+     "end_frame": 19742
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 19742,
+     "end_frame": 19743
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 19744,
+     "end_frame": 19746
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 19747,
+     "end_frame": 19748
+    },
+    {
+     "viseme": "OPEN_A_AA",
+     "start_frame": 19748,
+     "end_frame": 19750
+    },
+    {
+     "viseme": "CLOSED_MBP",
+     "start_frame": 19750,
+     "end_frame": 19751
+    },
+    {
+     "viseme": "OPEN_A_AA",
+     "start_frame": 19750,
+     "end_frame": 19753
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 19753,
+     "end_frame": 19754
+    },
+    {
+     "viseme": "OPEN_A_AA",
+     "start_frame": 19754,
+     "end_frame": 19756
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 19756,
+     "end_frame": 19757
+    },
+    {
+     "viseme": "OPEN_A_AA",
+     "start_frame": 19758,
+     "end_frame": 19760
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 19760,
+     "end_frame": 19761
+    },
+    {
+     "viseme": "MID_E",
+     "start_frame": 19762,
+     "end_frame": 19763
+    },
+    {
+     "viseme": "WIDE_I_EE",
+     "start_frame": 19763,
+     "end_frame": 19764
+    },
+    {
+     "viseme": "OPEN_A_AA",
+     "start_frame": 19766,
+     "end_frame": 19768
+    },
+    {
+     "viseme": "WIDE_I_EE",
+     "start_frame": 19768,
+     "end_frame": 19769
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 19769,
+     "end_frame": 19770
+    },
+    {
+     "viseme": "OPEN_A_AA",
+     "start_frame": 19770,
+     "end_frame": 19771
+    },
+    {
+     "viseme": "OPEN_A_AA",
+     "start_frame": 19772,
+     "end_frame": 19773
+    },
+    {
+     "viseme": "WIDE_I_EE",
+     "start_frame": 19773,
+     "end_frame": 19774
+    }
+   ]
+  },
+  {
+   "span_id": "D48",
+   "speaker": "class_sir",
+   "start_frame": 19970,
+   "end_frame": 19978,
+   "cues": [
+    {
+     "viseme": "CLOSED_MBP",
+     "start_frame": 19970,
+     "end_frame": 19971
+    },
+    {
+     "viseme": "WIDE_I_EE",
+     "start_frame": 19972,
+     "end_frame": 19973
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 19974,
+     "end_frame": 19976
+    },
+    {
+     "viseme": "OPEN_A_AA",
+     "start_frame": 19976,
+     "end_frame": 19977
+    },
+    {
+     "viseme": "ROUND_O_U",
+     "start_frame": 19978,
+     "end_frame": 19979
+    }
+   ]
+  },
+  {
+   "span_id": "D49",
+   "speaker": "mithu",
+   "start_frame": 20018,
+   "end_frame": 20037,
+   "cues": [
+    {
+     "viseme": "ROUND_O_U",
+     "start_frame": 20018,
+     "end_frame": 20019
+    },
+    {
+     "viseme": "CLOSED_MBP",
+     "start_frame": 20020,
+     "end_frame": 20021
+    },
+    {
+     "viseme": "OPEN_A_AA",
+     "start_frame": 20021,
+     "end_frame": 20022
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 20024,
+     "end_frame": 20025
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 20026,
+     "end_frame": 20027
+    },
+    {
+     "viseme": "OPEN_A_AA",
+     "start_frame": 20027,
+     "end_frame": 20028
+    },
+    {
+     "viseme": "WIDE_I_EE",
+     "start_frame": 20027,
+     "end_frame": 20028
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 20030,
+     "end_frame": 20031
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 20032,
+     "end_frame": 20033
+    },
+    {
+     "viseme": "WIDE_I_EE",
+     "start_frame": 20033,
+     "end_frame": 20034
+    },
+    {
+     "viseme": "OPEN_A_AA",
+     "start_frame": 20033,
+     "end_frame": 20034
+    },
+    {
+     "viseme": "OPEN_A_AA",
+     "start_frame": 20035,
+     "end_frame": 20036
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 20036,
+     "end_frame": 20037
+    }
+   ]
+  },
+  {
+   "span_id": "D50",
+   "speaker": "class_sir",
+   "start_frame": 20443,
+   "end_frame": 20462,
+   "cues": [
+    {
+     "viseme": "MID_E",
+     "start_frame": 20443,
+     "end_frame": 20444
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 20445,
+     "end_frame": 20446
+    },
+    {
+     "viseme": "OPEN_A_AA",
+     "start_frame": 20446,
+     "end_frame": 20448
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 20449,
+     "end_frame": 20450
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 20452,
+     "end_frame": 20453
+    },
+    {
+     "viseme": "MID_E",
+     "start_frame": 20455,
+     "end_frame": 20456
+    },
+    {
+     "viseme": "CLOSED_MBP",
+     "start_frame": 20456,
+     "end_frame": 20457
+    },
+    {
+     "viseme": "OPEN_A_AA",
+     "start_frame": 20458,
+     "end_frame": 20459
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 20461,
+     "end_frame": 20462
+    }
+   ]
+  },
+  {
+   "span_id": "D51",
+   "speaker": "mithu",
+   "start_frame": 20545,
+   "end_frame": 20560,
+   "cues": [
+    {
+     "viseme": "CLOSED_MBP",
+     "start_frame": 20545,
+     "end_frame": 20546
+    },
+    {
+     "viseme": "OPEN_A_AA",
+     "start_frame": 20546,
+     "end_frame": 20547
+    },
+    {
+     "viseme": "OPEN_A_AA",
+     "start_frame": 20548,
+     "end_frame": 20550
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 20551,
+     "end_frame": 20552
+    },
+    {
+     "viseme": "ROUND_O_U",
+     "start_frame": 20552,
+     "end_frame": 20553
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 20554,
+     "end_frame": 20555
+    },
+    {
+     "viseme": "WIDE_I_EE",
+     "start_frame": 20556,
+     "end_frame": 20557
+    },
+    {
+     "viseme": "OPEN_A_AA",
+     "start_frame": 20557,
+     "end_frame": 20559
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 20560,
+     "end_frame": 20561
+    }
+   ]
+  },
+  {
+   "span_id": "D52",
+   "speaker": "rehana",
+   "start_frame": 21320,
+   "end_frame": 21386,
+   "cues": [
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 21320,
+     "end_frame": 21321
+    },
+    {
+     "viseme": "ROUND_O_U",
+     "start_frame": 21323,
+     "end_frame": 21324
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 21325,
+     "end_frame": 21326
+    },
+    {
+     "viseme": "OPEN_A_AA",
+     "start_frame": 21328,
+     "end_frame": 21330
+    },
+    {
+     "viseme": "CLOSED_MBP",
+     "start_frame": 21329,
+     "end_frame": 21331
+    },
+    {
+     "viseme": "CLOSED_MBP",
+     "start_frame": 21332,
+     "end_frame": 21333
+    },
+    {
+     "viseme": "OPEN_A_AA",
+     "start_frame": 21333,
+     "end_frame": 21335
+    },
+    {
+     "viseme": "CLOSED_MBP",
+     "start_frame": 21336,
+     "end_frame": 21337
+    },
+    {
+     "viseme": "MID_E",
+     "start_frame": 21338,
+     "end_frame": 21339
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 21338,
+     "end_frame": 21340
+    },
+    {
+     "viseme": "OPEN_A_AA",
+     "start_frame": 21340,
+     "end_frame": 21341
+    },
+    {
+     "viseme": "MID_E",
+     "start_frame": 21341,
+     "end_frame": 21342
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 21343,
+     "end_frame": 21344
+    },
+    {
+     "viseme": "OPEN_A_AA",
+     "start_frame": 21344,
+     "end_frame": 21347
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 21347,
+     "end_frame": 21348
+    },
+    {
+     "viseme": "OPEN_A_AA",
+     "start_frame": 21349,
+     "end_frame": 21350
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 21350,
+     "end_frame": 21351
+    },
+    {
+     "viseme": "MID_E",
+     "start_frame": 21352,
+     "end_frame": 21353
+    },
+    {
+     "viseme": "OPEN_A_AA",
+     "start_frame": 21356,
+     "end_frame": 21357
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 21358,
+     "end_frame": 21359
+    },
+    {
+     "viseme": "MID_E",
+     "start_frame": 21360,
+     "end_frame": 21361
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 21364,
+     "end_frame": 21365
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 21366,
+     "end_frame": 21367
+    },
+    {
+     "viseme": "OPEN_A_AA",
+     "start_frame": 21368,
+     "end_frame": 21369
+    },
+    {
+     "viseme": "ROUND_O_U",
+     "start_frame": 21369,
+     "end_frame": 21370
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 21371,
+     "end_frame": 21372
+    },
+    {
+     "viseme": "OPEN_A_AA",
+     "start_frame": 21373,
+     "end_frame": 21374
+    },
+    {
+     "viseme": "WIDE_I_EE",
+     "start_frame": 21373,
+     "end_frame": 21374
+    },
+    {
+     "viseme": "OPEN_A_AA",
+     "start_frame": 21376,
+     "end_frame": 21377
+    },
+    {
+     "viseme": "WIDE_I_EE",
+     "start_frame": 21378,
+     "end_frame": 21379
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 21379,
+     "end_frame": 21380
+    },
+    {
+     "viseme": "ROUND_O_U",
+     "start_frame": 21381,
+     "end_frame": 21382
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 21383,
+     "end_frame": 21384
+    },
+    {
+     "viseme": "MID_E",
+     "start_frame": 21385,
+     "end_frame": 21386
+    }
+   ]
+  },
+  {
+   "span_id": "D56",
+   "speaker": "mithu",
+   "start_frame": 22973,
+   "end_frame": 23040,
+   "cues": [
+    {
+     "viseme": "OPEN_A_AA",
+     "start_frame": 22973,
+     "end_frame": 22974
+    },
+    {
+     "viseme": "OPEN_A_AA",
+     "start_frame": 22975,
+     "end_frame": 22976
+    },
+    {
+     "viseme": "REST",
+     "start_frame": 22976,
+     "end_frame": 23012
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 23012,
+     "end_frame": 23013
+    },
+    {
+     "viseme": "OPEN_A_AA",
+     "start_frame": 23014,
+     "end_frame": 23015
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 23017,
+     "end_frame": 23018
+    },
+    {
+     "viseme": "OPEN_A_AA",
+     "start_frame": 23020,
+     "end_frame": 23023
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 23023,
+     "end_frame": 23025
+    },
+    {
+     "viseme": "OPEN_A_AA",
+     "start_frame": 23025,
+     "end_frame": 23026
+    },
+    {
+     "viseme": "CLOSED_MBP",
+     "start_frame": 23026,
+     "end_frame": 23027
+    },
+    {
+     "viseme": "OPEN_A_AA",
+     "start_frame": 23026,
+     "end_frame": 23028
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 23029,
+     "end_frame": 23030
+    },
+    {
+     "viseme": "MID_E",
+     "start_frame": 23030,
+     "end_frame": 23031
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 23032,
+     "end_frame": 23033
+    },
+    {
+     "viseme": "WIDE_I_EE",
+     "start_frame": 23033,
+     "end_frame": 23034
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 23035,
+     "end_frame": 23036
+    },
+    {
+     "viseme": "OPEN_A_AA",
+     "start_frame": 23036,
+     "end_frame": 23037
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 23036,
+     "end_frame": 23037
+    },
+    {
+     "viseme": "OPEN_A_AA",
+     "start_frame": 23037,
+     "end_frame": 23038
+    },
+    {
+     "viseme": "OPEN_A_AA",
+     "start_frame": 23039,
+     "end_frame": 23040
+    },
+    {
+     "viseme": "WIDE_I_EE",
+     "start_frame": 23039,
+     "end_frame": 23040
+    }
+   ]
+  },
+  {
+   "span_id": "D57",
+   "speaker": "class_sir",
+   "start_frame": 23653,
+   "end_frame": 23694,
+   "cues": [
+    {
+     "viseme": "OPEN_A_AA",
+     "start_frame": 23653,
+     "end_frame": 23654
+    },
+    {
+     "viseme": "REST",
+     "start_frame": 23654,
+     "end_frame": 23679
+    },
+    {
+     "viseme": "OPEN_A_AA",
+     "start_frame": 23679,
+     "end_frame": 23680
+    },
+    {
+     "viseme": "CLOSED_MBP",
+     "start_frame": 23680,
+     "end_frame": 23681
+    },
+    {
+     "viseme": "OPEN_A_AA",
+     "start_frame": 23681,
+     "end_frame": 23683
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 23683,
+     "end_frame": 23685
+    },
+    {
+     "viseme": "MID_E",
+     "start_frame": 23685,
+     "end_frame": 23686
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 23687,
+     "end_frame": 23688
+    },
+    {
+     "viseme": "WIDE_I_EE",
+     "start_frame": 23688,
+     "end_frame": 23689
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 23690,
+     "end_frame": 23691
+    },
+    {
+     "viseme": "MID_E",
+     "start_frame": 23692,
+     "end_frame": 23693
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 23693,
+     "end_frame": 23694
+    }
+   ]
+  },
+  {
+   "span_id": "D58",
+   "speaker": "mithu",
+   "start_frame": 24026,
+   "end_frame": 24116,
+   "cues": [
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 24026,
+     "end_frame": 24027
+    },
+    {
+     "viseme": "WIDE_I_EE",
+     "start_frame": 24028,
+     "end_frame": 24029
+    },
+    {
+     "viseme": "OPEN_A_AA",
+     "start_frame": 24028,
+     "end_frame": 24029
+    },
+    {
+     "viseme": "OPEN_A_AA",
+     "start_frame": 24030,
+     "end_frame": 24031
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 24032,
+     "end_frame": 24033
+    },
+    {
+     "viseme": "REST",
+     "start_frame": 24033,
+     "end_frame": 24046
+    },
+    {
+     "viseme": "OPEN_A_AA",
+     "start_frame": 24046,
+     "end_frame": 24048
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 24048,
+     "end_frame": 24049
+    },
+    {
+     "viseme": "MID_E",
+     "start_frame": 24050,
+     "end_frame": 24051
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 24052,
+     "end_frame": 24053
+    },
+    {
+     "viseme": "WIDE_I_EE",
+     "start_frame": 24053,
+     "end_frame": 24054
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 24055,
+     "end_frame": 24057
+    },
+    {
+     "viseme": "WIDE_I_EE",
+     "start_frame": 24057,
+     "end_frame": 24058
+    },
+    {
+     "viseme": "OPEN_A_AA",
+     "start_frame": 24058,
+     "end_frame": 24060
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 24060,
+     "end_frame": 24061
+    },
+    {
+     "viseme": "OPEN_A_AA",
+     "start_frame": 24062,
+     "end_frame": 24064
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 24064,
+     "end_frame": 24065
+    },
+    {
+     "viseme": "OPEN_A_AA",
+     "start_frame": 24065,
+     "end_frame": 24066
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 24067,
+     "end_frame": 24068
+    },
+    {
+     "viseme": "MID_E",
+     "start_frame": 24069,
+     "end_frame": 24070
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 24071,
+     "end_frame": 24072
+    },
+    {
+     "viseme": "REST",
+     "start_frame": 24072,
+     "end_frame": 24079
+    },
+    {
+     "viseme": "ROUND_O_U",
+     "start_frame": 24079,
+     "end_frame": 24080
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 24080,
+     "end_frame": 24081
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 24082,
+     "end_frame": 24083
+    },
+    {
+     "viseme": "OPEN_A_AA",
+     "start_frame": 24085,
+     "end_frame": 24086
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 24088,
+     "end_frame": 24089
+    },
+    {
+     "viseme": "OPEN_A_AA",
+     "start_frame": 24089,
+     "end_frame": 24091
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 24091,
+     "end_frame": 24092
+    },
+    {
+     "viseme": "OPEN_A_AA",
+     "start_frame": 24092,
+     "end_frame": 24093
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 24092,
+     "end_frame": 24093
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 24094,
+     "end_frame": 24095
+    },
+    {
+     "viseme": "OPEN_A_AA",
+     "start_frame": 24095,
+     "end_frame": 24097
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 24097,
+     "end_frame": 24098
+    },
+    {
+     "viseme": "MID_E",
+     "start_frame": 24100,
+     "end_frame": 24101
+    },
+    {
+     "viseme": "CLOSED_MBP",
+     "start_frame": 24102,
+     "end_frame": 24103
+    },
+    {
+     "viseme": "OPEN_A_AA",
+     "start_frame": 24104,
+     "end_frame": 24105
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 24106,
+     "end_frame": 24107
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 24109,
+     "end_frame": 24110
+    },
+    {
+     "viseme": "OPEN_A_AA",
+     "start_frame": 24109,
+     "end_frame": 24110
+    },
+    {
+     "viseme": "OPEN_A_AA",
+     "start_frame": 24111,
+     "end_frame": 24112
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 24112,
+     "end_frame": 24113
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 24114,
+     "end_frame": 24115
+    },
+    {
+     "viseme": "MID_E",
+     "start_frame": 24116,
+     "end_frame": 24117
+    }
+   ]
+  },
+  {
+   "span_id": "D59",
+   "speaker": "class_sir",
+   "start_frame": 24339,
+   "end_frame": 24358,
+   "cues": [
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 24339,
+     "end_frame": 24340
+    },
+    {
+     "viseme": "WIDE_I_EE",
+     "start_frame": 24341,
+     "end_frame": 24342
+    },
+    {
+     "viseme": "OPEN_A_AA",
+     "start_frame": 24344,
+     "end_frame": 24345
+    },
+    {
+     "viseme": "WIDE_I_EE",
+     "start_frame": 24346,
+     "end_frame": 24347
+    },
+    {
+     "viseme": "TONGUE_ALVEOLAR",
+     "start_frame": 24347,
+     "end_frame": 24348
+    },
+    {
+     "viseme": "OPEN_A_AA",
+     "start_frame": 24347,
+     "end_frame": 24348
+    },
+    {
+     "viseme": "OPEN_A_AA",
+     "start_frame": 24349,
+     "end_frame": 24350
+    },
+    {
+     "viseme": "MID_E",
+     "start_frame": 24350,
+     "end_frame": 24351
+    },
+    {
+     "viseme": "CLOSED_MBP",
+     "start_frame": 24351,
+     "end_frame": 24352
+    },
+    {
+     "viseme": "OPEN_A_AA",
+     "start_frame": 24352,
+     "end_frame": 24354
+    },
+    {
+     "viseme": "CLOSED_MBP",
+     "start_frame": 24355,
+     "end_frame": 24356
+    },
+    {
+     "viseme": "OPEN_A_AA",
+     "start_frame": 24356,
+     "end_frame": 24358
+    }
+   ]
+  }
+ ]
+}
