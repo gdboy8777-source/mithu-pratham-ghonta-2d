@@ -91,8 +91,8 @@ export const Turnaround: React.FC<{id: string; outfit?: string; code: string}> =
         <rect x={1342} y={170} width={536} height={318} rx={14} />
       </clipPath>
       <g clipPath="url(#facepanel)">
-        <Character def={d} outfit={outfit} x={1490} y={headY(d, 300, 2.3 * (560 / H))} scale={2.3 * (560 / H)} turn={0} pose={POSES.stand} expr="neutral" shadow={false} />
-        <Character def={d} outfit={outfit} x={1740} y={headY(d, 300, 2.3 * (560 / H))} scale={2.3 * (560 / H)} turn={60} pose={POSES.stand} expr="gentle" shadow={false} />
+        <Character def={d} outfit={outfit} x={1490} y={headY(d, 300, (175 / (H / d.heads)))} scale={(175 / (H / d.heads))} turn={0} pose={POSES.stand} expr="neutral" shadow={false} />
+        <Character def={d} outfit={outfit} x={1740} y={headY(d, 300, (175 / (H / d.heads)))} scale={(175 / (H / d.heads))} turn={60} pose={POSES.stand} expr="gentle" shadow={false} />
       </g>
       <rect x={1340} y={490} width={540} height={10} fill="#f6efe2" />
       {/* palette */}
@@ -133,7 +133,7 @@ export const ExpressionSheet: React.FC<{id: string; code: string; list?: string[
   const cols = 6;
   const cellW = 300;
   const cellH = 450;
-  const faceScale = 3.1 * (560 / H);
+  const faceScale = 250 / (H / d.heads);
   return (
     <Sheet title={`${d.nameBn} — অভিব্যক্তি`} subtitle={`${d.nameEn} · expression sheet`} code={code}>
       {items.map((e, i) => {
@@ -175,7 +175,7 @@ export const MouthChart: React.FC = () => {
     <Sheet title="ঠোঁট মেলানো — মুখের আকার" subtitle="Viseme / mouth chart (driven by measured audio, on-screen speakers only)" code="CD-M">
       {rows.map((d, r) => {
         const H = charHeight(d);
-        const sc = 3.6 * (560 / H);
+        const sc = 205 / (H / d.heads);
         return (
           <g key={d.id}>
             <Label x={70} y={210 + r * 300} text={d.nameBn} size={28} weight={700} anchor="start" />

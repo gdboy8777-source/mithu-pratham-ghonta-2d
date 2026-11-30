@@ -39,8 +39,8 @@ export const headOutline = (cx: number, cy: number, rx: number, ry: number, turn
   const as = Math.abs(s);
   const sign = s >= 0 ? 1 : -1;
   return FRONT.map((f, i) => {
-    const p = PROFILE[i];
-    const x = (f[0] * (1 - as) + p[0] * sign * as * 1.1) * rx;
+    const p = sign > 0 ? PROFILE[i] : ([-PROFILE[(12 - i) % 12][0], PROFILE[(12 - i) % 12][1]] as Pt);
+    const x = (f[0] * (1 - as) + p[0] * as * 1.1) * rx;
     const y = (f[1] * (1 - as) + p[1] * as) * ry;
     const gx = x * (1 + grow);
     const gy = y < 0 ? y * (1 + grow + lift) : y * (1 + grow * 0.5);
@@ -161,8 +161,8 @@ export const Head: React.FC<HeadProps> = ({def, cx, cy, rx, ry, turn, expr, mout
   // ---------- eyes ----------
   const eyePhi = jawChild ? 34 : 31;
   const eyeY = jawChild ? 0.1 : 0.04;
-  const eyeH = ry * (jawChild ? 0.27 : 0.2);
-  const eyeW = rx * (jawChild ? 0.34 : 0.3);
+  const eyeH = ry * (jawChild ? 0.27 : 0.23);
+  const eyeW = rx * (jawChild ? 0.34 : 0.33);
   const lidAmt = clamp(Math.max(expr.lid, blink), 0, 1);
 
   const eye = (side: 1 | -1) => {
@@ -421,20 +421,22 @@ export const Head: React.FC<HeadProps> = ({def, cx, cy, rx, ry, turn, expr, mout
   const partLine = (() => {
     if (!hair.part) return null;
     const phi = hair.part === 'middle' ? 0 : 32;
-    const top = sph(phi, -1.05, 0.55);
+    const top = sph(phi, -0.98, 0.7);
     const hlY = interpKeys(hair.hairline as [number, number][], phi);
     const bot = sph(phi, hlY, 0.98);
     if (bot.d < 0.15) return null;
     return <path d={`M${top.x},${top.y} Q${(top.x + bot.x) / 2 + (bot.x - cx) * 0.25},${(top.y + bot.y) / 2} ${bot.x},${bot.y}`} fill="none" stroke={shade(hairC, hairC === '#b9b5ae' ? -0.3 : 0.28)} strokeWidth={ow * 0.8} strokeLinecap="round" />;
   })();
   const highlight = (() => {
+    if (hair.part === 'middle' || hair.top) return null;
     const pts: Pt[] = [];
-    for (let phi = -55; phi <= 15; phi += 7) {
-      const p = sph(phi, -0.78 - hair.lift * 0.5, 0.82 + hair.volume);
-      if (p.d > 0.1) pts.push([p.x, p.y]);
+    for (let phi = -62; phi <= -18; phi += 4) {
+      const u = (phi + 62) / 44;
+      const p = sph(phi, -0.58 - 0.26 * Math.sin(u * Math.PI * 0.85) - hair.lift * 0.4, 0.86 + hair.volume * 0.6);
+      if (p.d > 0.15) pts.push([p.x, p.y]);
     }
-    if (pts.length < 3) return null;
-    return <path d={smoothOpen(pts)} fill="none" stroke={shade(hairC, 0.32)} strokeWidth={ow * 1.4} strokeLinecap="round" opacity={0.75} />;
+    if (pts.length < 4) return null;
+    return <path d={smoothOpen(pts)} fill="none" stroke={shade(hairC, 0.22)} strokeWidth={ow * 1.1} strokeLinecap="round" opacity={0.55} />;
   })();
   const waves = hair.waves
     ? [-30, 0, 30].map((phi) => {

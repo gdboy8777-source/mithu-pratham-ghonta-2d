@@ -47,21 +47,21 @@ export const Character: React.FC<CharacterProps> = (props) => {
 
   const H = charHeight(def);
   const hh = H / def.heads;
-  const child = def.heads < 6.5;
+  const child = def.heads < 6;
   const female = def.sex === 'f';
   const build = def.build;
   const ow = hh * 0.034;
   const rx = hh * (child ? 0.47 : 0.41);
   const ry = hh * 0.5;
-  const legFrac = def.heads >= 6.8 ? 0.49 : def.heads >= 5.5 ? 0.46 : 0.42;
+  const legFrac = def.heads >= 6 ? 0.47 : def.heads >= 5 ? 0.43 : 0.38;
   const crotchY = -H * legFrac;
   const headCy = -H + ry;
   const chinY = headCy + ry;
   const slump = pose.shoulderSlump ?? 0;
-  const shoulderY = chinY + hh * (child ? 0.2 : 0.28) + slump * hh * 0.05;
+  const shoulderY = chinY + hh * (child ? 0.17 : 0.2) + slump * hh * 0.05;
   const waistY = shoulderY + (crotchY - shoulderY) * (outfit.top === 'frock' ? 0.42 : 0.7);
-  const sw = hh * (child ? 0.74 : female ? 0.8 : 0.95) * build;
-  const hw = hh * (child ? 0.58 : female ? 0.84 : 0.68) * build;
+  const sw = hh * (child ? 0.7 : female ? 0.74 : 0.86) * build;
+  const hw = hh * (child ? 0.58 : female ? 0.8 : 0.66) * build;
   const depthT = sw * 0.56;
 
   const th = turn;
@@ -79,10 +79,10 @@ export const Character: React.FC<CharacterProps> = (props) => {
   const leanDeg = (pose.lean ?? 0) * faceSign * as;
 
   // ---------------- limbs (3D FK) ----------------
-  const upperLen = hh * (child ? 1.02 : 1.28);
-  const foreLen = hh * (child ? 0.92 : 1.12);
-  const armW = hh * (child ? 0.17 : 0.18) * build * (female ? 0.9 : 1);
-  const hs = hh * (child ? 0.15 : 0.16);
+  const upperLen = hh * (child ? 0.95 : 1.12);
+  const foreLen = hh * (child ? 0.85 : 1.0);
+  const armW = hh * (child ? 0.23 : 0.22) * build * (female ? 0.9 : 1);
+  const hs = hh * (child ? 0.2 : 0.2);
 
   const arm = (side: 1 | -1, ap: ArmPose = {}) => {
     const out = rad(ap.out ?? 6);
@@ -107,7 +107,7 @@ export const Character: React.FC<CharacterProps> = (props) => {
 
   const thighLen = (-crotchY - hh * 0.12) * 0.5;
   const shinLen = thighLen;
-  const legW = hh * (child ? 0.29 : 0.33) * build * (female ? 0.95 : 1);
+  const legW = hh * (child ? 0.36 : 0.38) * build * (female ? 0.95 : 1);
   const leg = (side: 1 | -1, lp: LegPose = {}) => {
     const p = rad(lp.hip ?? 0);
     const k = rad(lp.knee ?? 0);
@@ -144,9 +144,9 @@ export const Character: React.FC<CharacterProps> = (props) => {
   };
 
   // ---------------- feet ----------------
-  const footLen = hh * (child ? 0.36 : 0.42);
-  const footH = hh * 0.12;
-  const footWid = hh * (child ? 0.2 : 0.22);
+  const footLen = hh * (child ? 0.5 : 0.56);
+  const footH = hh * 0.15;
+  const footWid = hh * (child ? 0.3 : 0.32);
   const drawFoot = (ankle: V3, key: string) => {
     const a = P(ankle);
     const f = faceSign;
@@ -244,12 +244,20 @@ export const Character: React.FC<CharacterProps> = (props) => {
     const kneeMin = Math.min(kneeR[0], kneeL[0]);
     const kneeMax = Math.max(kneeR[0], kneeL[0]);
     const kneeY = (kneeR[1] + kneeL[1]) / 2;
-    const flare = bottomKind === 'frock' ? legW * 1.5 : legW * 0.95;
-    const topY = bottomKind === 'frock' ? waistY : waistY - hh * 0.02;
-    const topW = bottomKind === 'frock' ? ww * 0.95 : Math.max(ww, hwW) * 1.02;
-    const lx = Math.min(left[0], kneeMin) - flare;
-    const rxx = Math.max(right[0], kneeMax) + flare;
-    const d = `M${cxT - topW},${topY} Q${Math.min(-hwW * 1.08, kneeMin - legW * 0.7)},${(topY + kneeY) / 2 + hh * 0.2} ${Math.min(kneeMin - legW * 0.75, lx + flare * 0.2)},${kneeY} L${lx},${left[1]} Q${(lx + rxx) / 2},${Math.max(left[1], right[1]) + hh * 0.08} ${rxx},${right[1]} L${Math.max(kneeMax + legW * 0.75, rxx - flare * 0.2)},${kneeY} Q${Math.max(hwW * 1.08, kneeMax + legW * 0.7)},${(topY + kneeY) / 2 + hh * 0.2} ${cxT + topW},${topY}Z`;
+    const frock = bottomKind === 'frock';
+    const topY = frock ? waistY : waistY - hh * 0.02;
+    const topW = frock ? ww * 0.95 : ww;
+    const hipW = Math.max(hwW, ww) * 1.04;
+    const flare = frock ? legW * 1.3 : bottomKind === 'sari' ? legW * 0.55 : legW * 0.6;
+    const lx = Math.min(left[0] - flare, cxT - hipW * (frock ? 1.25 : 0.98));
+    const rxx = Math.max(right[0] + flare, cxT + hipW * (frock ? 1.25 : 0.98));
+    const klx = Math.min(kneeMin - legW * 0.7, cxT - hipW);
+    const krx = Math.max(kneeMax + legW * 0.7, cxT + hipW);
+    const hipY = crotchY - hh * 0.05;
+    const hemY = Math.max(left[1], right[1]);
+    const d = frock
+      ? `M${cxT - topW},${topY} Q${cxT - hipW * 1.05},${(topY + hemY) / 2} ${lx},${hemY} Q${(lx + rxx) / 2},${hemY + hh * 0.1} ${rxx},${hemY} Q${cxT + hipW * 1.05},${(topY + hemY) / 2} ${cxT + topW},${topY}Z`
+      : `M${cxT - topW},${topY} Q${cxT - hipW},${(topY + hipY) / 2} ${cxT - hipW},${hipY} L${klx},${kneeY} L${lx},${hemY} Q${(lx + rxx) / 2},${hemY + hh * 0.05} ${rxx},${hemY} L${krx},${kneeY} L${cxT + hipW},${hipY} Q${cxT + hipW},${(topY + hipY) / 2} ${cxT + topW},${topY}Z`;
     const id = `${uid}sk`;
     const by = topY - 10;
     const bh = Math.max(left[1], right[1]) - by + hh * 0.3;
@@ -278,7 +286,7 @@ export const Character: React.FC<CharacterProps> = (props) => {
   }
 
   // ---------------- torso / top ----------------
-  const neckW = rx * (child ? 0.42 : 0.46) * (female ? 0.85 : 1);
+  const neckW = rx * (child ? 0.46 : 0.55) * (female ? 0.85 : 1);
   const topY = shoulderY - hh * 0.04;
   const armpitY = shoulderY + hh * 0.38;
   const topKind = outfit.top;

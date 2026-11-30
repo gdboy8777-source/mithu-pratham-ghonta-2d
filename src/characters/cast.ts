@@ -8,7 +8,7 @@ export const MITHU: CharacterDef = {
   nameBn: 'মিঠু',
   nameEn: 'Mithu',
   heightCm: 142,
-  heads: 5.9,
+  heads: 5.4,
   build: 0.86,
   sex: 'm',
   skin: '#b07a52',
@@ -45,7 +45,7 @@ export const MITHU: CharacterDef = {
 };
 
 export const REHANA: CharacterDef = {
-  id: 'rehana', nameBn: 'রেহানা খালা', nameEn: 'Rehana Khala (mother)', heightCm: 152, heads: 7.0, build: 0.95, sex: 'f',
+  id: 'rehana', nameBn: 'রেহানা খালা', nameEn: 'Rehana Khala (mother)', heightCm: 152, heads: 6.3, build: 0.95, sex: 'f',
   skin: '#a8714a', hair: 'womanBunLow', hairColor: '#1a1311', eyeColor: '#2e1d12', browWeight: 0.8, tiredEyes: 0.6, ageLines: 0.35,
   defaultOutfit: 'work',
   outfits: {
@@ -69,7 +69,7 @@ export const REHANA: CharacterDef = {
 };
 
 export const MOU: CharacterDef = {
-  id: 'mou', nameBn: 'মৌ', nameEn: 'Mou (sister)', heightCm: 112, heads: 5.0, build: 0.9, sex: 'f', skin: '#b9845c',
+  id: 'mou', nameBn: 'মৌ', nameEn: 'Mou (sister)', heightCm: 112, heads: 4.4, build: 0.9, sex: 'f', skin: '#b9845c',
   hair: 'girlPigtails', hairColor: '#1d1512', eyeColor: '#3a2416', browWeight: 0.7, defaultOutfit: 'home',
   outfits: {
     home: {
@@ -81,7 +81,7 @@ export const MOU: CharacterDef = {
 };
 
 export const CLASS_SIR: CharacterDef = {
-  id: 'class_sir', nameBn: 'স্যার', nameEn: 'Class teacher (Sir)', heightCm: 168, heads: 7.2, build: 1.0, sex: 'm', skin: '#9c6844',
+  id: 'class_sir', nameBn: 'স্যার', nameEn: 'Class teacher (Sir)', heightCm: 168, heads: 6.5, build: 1.0, sex: 'm', skin: '#9c6844',
   hair: 'manSidePart', hairColor: '#191311', eyeColor: '#2a1a10', browWeight: 1.25, moustache: true, ageLines: 0.3, defaultOutfit: 'formal',
   outfits: {
     formal: {
@@ -93,7 +93,7 @@ export const CLASS_SIR: CharacterDef = {
 };
 
 export const HEAD_SIR: CharacterDef = {
-  id: 'head_sir', nameBn: 'হেডস্যার', nameEn: 'Head teacher', heightCm: 166, heads: 7.1, build: 1.08, sex: 'm', skin: '#a77653',
+  id: 'head_sir', nameBn: 'হেডস্যার', nameEn: 'Head teacher', heightCm: 166, heads: 6.4, build: 1.08, sex: 'm', skin: '#a77653',
   hair: 'manBalding', hairColor: '#8d8a86', eyeColor: '#2a1a10', browWeight: 1.0, glasses: true, moustache: true, ageLines: 0.7,
   defaultOutfit: 'formal',
   outfits: {
@@ -106,7 +106,7 @@ export const HEAD_SIR: CharacterDef = {
 };
 
 export const TEACHER2: CharacterDef = {
-  id: 'teacher2', nameBn: 'দ্বিতীয় শিক্ষক', nameEn: 'Second teacher', heightCm: 170, heads: 7.3, build: 0.95, sex: 'm', skin: '#8f5f3f',
+  id: 'teacher2', nameBn: 'দ্বিতীয় শিক্ষক', nameEn: 'Second teacher', heightCm: 170, heads: 6.6, build: 0.95, sex: 'm', skin: '#8f5f3f',
   hair: 'manWavy', hairColor: '#17110f', eyeColor: '#2a1a10', browWeight: 1.1, defaultOutfit: 'formal',
   outfits: {
     formal: {
@@ -118,7 +118,7 @@ export const TEACHER2: CharacterDef = {
 };
 
 export const NAIM: CharacterDef = {
-  id: 'naim', nameBn: 'নাঈম', nameEn: 'Naim', heightCm: 165, heads: 7.2, build: 0.92, sex: 'm', skin: '#a06a45', hair: 'youngMan',
+  id: 'naim', nameBn: 'নাঈম', nameEn: 'Naim', heightCm: 165, heads: 6.5, build: 0.92, sex: 'm', skin: '#a06a45', hair: 'youngMan',
   hairColor: '#15100e', eyeColor: '#2a1a10', browWeight: 1.0, beard: 'stubble', defaultOutfit: 'work',
   outfits: {
     work: {
@@ -130,7 +130,7 @@ export const NAIM: CharacterDef = {
 };
 
 export const HASHEM: CharacterDef = {
-  id: 'hashem', nameBn: 'হাসেম চাচা', nameEn: 'Hashem Chacha (grocer)', heightCm: 163, heads: 7.0, build: 1.12, sex: 'm', skin: '#93613f',
+  id: 'hashem', nameBn: 'হাসেম চাচা', nameEn: 'Hashem Chacha (grocer)', heightCm: 163, heads: 6.3, build: 1.12, sex: 'm', skin: '#93613f',
   hair: 'oldShort', hairColor: '#b9b5ae', eyeColor: '#2a1a10', browWeight: 1.0, beard: 'shortGrey', ageLines: 0.8, defaultOutfit: 'shop',
   outfits: {
     shop: {
@@ -142,7 +142,7 @@ export const HASHEM: CharacterDef = {
 };
 
 export const SUMON: CharacterDef = {
-  id: 'sumon', nameBn: 'সুমন', nameEn: 'Sumon', heightCm: 140, heads: 5.9, build: 0.82, sex: 'm', skin: '#b58058', hair: 'boyNeat',
+  id: 'sumon', nameBn: 'সুমন', nameEn: 'Sumon', heightCm: 140, heads: 5.4, build: 0.82, sex: 'm', skin: '#b58058', hair: 'boyNeat',
   hairColor: '#1a1311', eyeColor: '#3a2416', browWeight: 0.9, defaultOutfit: 'school',
   outfits: {
     school: {
@@ -154,7 +154,7 @@ export const SUMON: CharacterDef = {
 };
 
 export const NARRATOR_MOTHER: CharacterDef = {
-  id: 'narrator_mother', nameBn: 'আম্মা (বর্ণনাকারীর মা)', nameEn: "Narrator's mother", heightCm: 155, heads: 7.0, build: 1.0, sex: 'f',
+  id: 'narrator_mother', nameBn: 'আম্মা (বর্ণনাকারীর মা)', nameEn: "Narrator's mother", heightCm: 155, heads: 6.3, build: 1.0, sex: 'f',
   skin: '#b07c56', hair: 'womanBun', hairColor: '#1b1412', eyeColor: '#2e1d12', browWeight: 0.8, ageLines: 0.25, defaultOutfit: 'home',
   outfits: {
     home: {
@@ -167,7 +167,7 @@ export const NARRATOR_MOTHER: CharacterDef = {
 };
 
 export const CUSTOMER_A: CharacterDef = {
-  id: 'customer_a', nameBn: 'ড্রাইভার (খদ্দের)', nameEn: 'Customer A — bus driver', heightCm: 167, heads: 7.1, build: 1.1, sex: 'm',
+  id: 'customer_a', nameBn: 'ড্রাইভার (খদ্দের)', nameEn: 'Customer A — bus driver', heightCm: 167, heads: 6.4, build: 1.1, sex: 'm',
   skin: '#8a5a3a', hair: 'manSidePart', hairColor: '#16110f', eyeColor: '#2a1a10', browWeight: 1.2, moustache: true, defaultOutfit: 'work',
   outfits: {
     work: {
@@ -180,7 +180,7 @@ export const CUSTOMER_A: CharacterDef = {
 };
 
 export const CUSTOMER_B: CharacterDef = {
-  id: 'customer_b', nameBn: 'হেলপার (খদ্দের)', nameEn: 'Customer B — bus helper', heightCm: 160, heads: 7.0, build: 0.88, sex: 'm',
+  id: 'customer_b', nameBn: 'হেলপার (খদ্দের)', nameEn: 'Customer B — bus helper', heightCm: 160, heads: 6.4, build: 0.88, sex: 'm',
   skin: '#a36d47', hair: 'youngMan', hairColor: '#15100e', eyeColor: '#2a1a10', browWeight: 1.0, defaultOutfit: 'work',
   outfits: {
     work: {
