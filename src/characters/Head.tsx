@@ -320,7 +320,7 @@ export const Head: React.FC<HeadProps> = ({def, cx, cy, rx, ry, turn, expr, mout
       </g>
     );
   } else {
-    const oh = rx * 0.4 * open;
+    const oh = rx * 0.55 * open;
     const smileFlat = Math.max(0, curve);
     const upY = myBase - oh * 0.28 * (1 - smileFlat * 0.6) - mouth.round * oh * 0.15;
     const loY = myBase + oh * 0.72 + smileFlat * oh * 0.25 + mouth.round * oh * 0.1;
@@ -335,7 +335,7 @@ export const Head: React.FC<HeadProps> = ({def, cx, cy, rx, ry, turn, expr, mout
         <path d={d} fill="#4a181d" />
         <g clipPath={`url(#${id})`}>
           {mouth.teeth > 0.05 || smileFlat > 0.4 ? (
-            <rect x={L[0] - 5} y={upY - oh} width={w + 10} height={oh + (loY - upY) * 0.22 * Math.max(mouth.teeth, smileFlat * 0.8)} fill="#fbf8f0" />
+            <rect x={L[0] - 5} y={upY - oh} width={w + 10} height={oh + (loY - upY) * 0.42 * Math.max(mouth.teeth, smileFlat * 0.8)} fill="#fbf8f0" />
           ) : null}
           {mouth.tongue > 0.05 ? (
             <ellipse cx={mx} cy={loY - (loY - upY) * (0.12 + 0.35 * Math.max(0, mouth.tongue - 0.6))} rx={w * 0.32} ry={(loY - upY) * 0.35} fill="#c95c63" />
@@ -349,8 +349,8 @@ export const Head: React.FC<HeadProps> = ({def, cx, cy, rx, ry, turn, expr, mout
   // moustache
   let moustache: React.ReactNode = null;
   if (def.moustache) {
-    const my = myBase - rx * 0.12;
-    const mwid = mw0 * 1.08 * compress;
+    const my = myBase - rx * 0.19;
+    const mwid = mw0 * 1.0 * compress;
     const mc = mx;
     moustache = (
       <path d={`M${mc - mwid / 2},${my + rx * 0.06} Q${mc - mwid * 0.3},${my - rx * 0.07} ${mc},${my - rx * 0.03} Q${mc + mwid * 0.3},${my - rx * 0.07} ${mc + mwid / 2},${my + rx * 0.06} Q${mc + mwid * 0.2},${my + rx * 0.03} ${mc},${my + rx * 0.05} Q${mc - mwid * 0.2},${my + rx * 0.03} ${mc - mwid / 2},${my + rx * 0.06}Z`} fill={hairC === '#b9b5ae' || hairC === '#8d8a86' ? '#5e5853' : hairC} stroke={INK} strokeWidth={ow * 0.6} strokeLinejoin="round" />
@@ -395,7 +395,7 @@ export const Head: React.FC<HeadProps> = ({def, cx, cy, rx, ry, turn, expr, mout
   const age = def.ageLines ?? 0;
   const ageLines =
     age > 0.05 ? (
-      <g stroke={shade(skin, -0.3)} strokeWidth={ow * 0.6} fill="none" strokeLinecap="round" opacity={0.4 + 0.5 * age}>
+      <g stroke={shade(skin, -0.3)} strokeWidth={ow * 0.6} fill="none" strokeLinecap="round" opacity={0.2 + 0.6 * age}>
         {([-1, 1] as const).map((side) => {
           const a = sph(side * 17, jawChild ? 0.38 : 0.36, 0.95);
           const b = sph(side * 27, 0.6, 0.95);
@@ -425,7 +425,7 @@ export const Head: React.FC<HeadProps> = ({def, cx, cy, rx, ry, turn, expr, mout
     const hlY = interpKeys(hair.hairline as [number, number][], phi);
     const bot = sph(phi, hlY, 0.98);
     if (bot.d < 0.15) return null;
-    return <path d={`M${top.x},${top.y} Q${(top.x + bot.x) / 2 + (bot.x - cx) * 0.25},${(top.y + bot.y) / 2} ${bot.x},${bot.y}`} fill="none" stroke={shade(hairC, hairC === '#b9b5ae' ? -0.3 : 0.28)} strokeWidth={ow * 0.8} strokeLinecap="round" />;
+    return <path d={`M${top.x},${top.y} Q${(top.x + bot.x) / 2 + (bot.x - cx) * 0.25},${(top.y + bot.y) / 2} ${bot.x},${bot.y}`} fill="none" stroke={shade(hairC, hairC === '#b9b5ae' ? -0.3 : 0.16)} strokeWidth={ow * 0.6} strokeLinecap="round" />;
   })();
   const highlight = (() => {
     if (hair.part === 'middle' || hair.top) return null;

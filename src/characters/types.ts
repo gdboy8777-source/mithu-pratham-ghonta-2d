@@ -44,6 +44,7 @@ export type CharacterDef = {
   id: string;
   nameBn: string;
   nameEn: string;
+  shortBn?: string;
   heightCm: number;
   heads: number; // head-heights tall
   build: number; // 0.8 thin .. 1.2 sturdy

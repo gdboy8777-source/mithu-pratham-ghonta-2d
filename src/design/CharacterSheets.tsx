@@ -14,8 +14,8 @@ const headY = (d: CharacterDef, centreY: number, sc: number) => centreY + (charH
 /* ---------- CD01: line-up & height comparison ---------- */
 export const CastLineup: React.FC = () => {
   const order: CharacterDef[] = [MOU, SUMON, MITHU, REHANA, NARRATOR_MOTHER, HASHEM, NAIM, CUSTOMER_B, CUSTOMER_A, HEAD_SIR, CLASS_SIR, TEACHER2];
-  const sc = 1.05;
-  const xs = order.map((_, i) => 150 + i * 132);
+  const sc = 0.9;
+  const xs = order.map((_, i) => 120 + i * 134);
   return (
     <Sheet title="চরিত্র পরিচিতি ও উচ্চতা তুলনা" subtitle="Cast line-up · height comparison with key props" code="CD01">
       {[100, 120, 140, 160, 180].map((cm) => {
@@ -30,8 +30,8 @@ export const CastLineup: React.FC = () => {
       <line x1={40} y1={GROUND} x2={1880} y2={GROUND} stroke={INK} strokeWidth={3} />
       {order.map((d, i) => (
         <g key={d.id}>
-          <Character def={d} x={xs[i]} y={GROUND} scale={sc} turn={i % 2 === 0 ? 8 : -8} pose={POSES.stand} expr="neutral" />
-          <Label x={xs[i]} y={GROUND + 40} text={d.nameBn} size={22} weight={700} />
+          <Character def={d} x={xs[i]} y={GROUND} scale={sc} turn={i % 2 === 0 ? 12 : -12} pose={POSES.stand} expr="neutral" />
+          <Label x={xs[i]} y={GROUND + 40} text={d.shortBn ?? d.nameBn} size={20} weight={700} />
           <Label x={xs[i]} y={GROUND + 64} text={`${d.heightCm} cm`} size={15} color="#7a6a5e" />
         </g>
       ))}
@@ -210,46 +210,46 @@ export const MouthChart: React.FC = () => {
 
 /* ---------- Pose sheet ---------- */
 export const PoseSheet: React.FC = () => {
-  const g = 640;
+  const g = 590;
   return (
     <Sheet title="ভঙ্গি ও শরীরী ভাষা" subtitle="Pose sheet · personality & body language" code="CD-P">
       <line x1={40} y1={g} x2={1880} y2={g} stroke="#c9b9a0" strokeWidth={2} />
-      <Character def={MITHU} x={150} y={g} scale={0.92} turn={70} pose={{...POSES.runA}} expr="worried" />
-      <Label x={150} y={g + 34} text="দেরিতে দৌড়" size={20} weight={700} />
-      <Character def={MITHU} outfit="shop" x={380} y={g} scale={0.92} turn={40} pose={POSES.carryKettle} expr="determined" holdR={<Kettle s={0.55} y={-6} />} />
+      <Character def={MITHU} x={200} y={g} scale={0.88} turn={70} pose={{...POSES.runA}} expr="worried" />
+      <Label x={200} y={g + 34} text="দেরিতে দৌড়" size={20} weight={700} />
+      <Character def={MITHU} outfit="shop" x={380} y={g} scale={0.88} turn={40} pose={POSES.carryKettle} expr="determined" holdR={<Kettle s={0.55} y={-6} />} />
       <Label x={380} y={g + 34} text="কেটলি হাতে" size={20} weight={700} />
-      <Character def={MITHU} x={600} y={g} scale={0.92} turn={-15} pose={POSES.headDown} expr="ashamed" />
+      <Character def={MITHU} x={600} y={g} scale={0.88} turn={-15} pose={POSES.headDown} expr="ashamed" />
       <Label x={600} y={g + 34} text="মাথা নিচু" size={20} weight={700} />
-      <Character def={MITHU} outfit="clean" x={810} y={g} scale={0.92} turn={10} pose={POSES.strap} expr="happy" lacesTied />
+      <Character def={MITHU} outfit="clean" x={810} y={g} scale={0.88} turn={10} pose={POSES.strap} expr="happy" lacesTied />
       <Label x={810} y={g + 34} text="ফিরে আসা" size={20} weight={700} />
-      <Character def={MITHU} outfit="shop" x={1030} y={g} scale={0.92} turn={25} pose={POSES.wipeEyes} expr="tired" blisters />
-      <Label x={1030} y={g + 34} text="ক্লান্তি (ফোসকা)" size={20} weight={700} />
+      <Character def={MITHU} outfit="shop" x={1030} y={g} scale={0.88} turn={25} pose={POSES.wipeEyes} expr="tired" blisters />
+      <Label x={1030} y={g + 34} text="ক্লান্ত চোখ মোছা" size={20} weight={700} />
 
-      <Character def={REHANA} x={1260} y={g} scale={0.8} turn={-30} pose={POSES.palmsOpen} expr="worried" />
+      <Character def={REHANA} x={1260} y={g} scale={0.8} turn={-30} pose={POSES.explain} expr="worried" />
       <Label x={1260} y={g + 34} text="রেহানা — অনুরোধ" size={20} weight={700} />
       <Character def={REHANA} outfit="meeting" x={1480} y={g} scale={0.8} turn={20} pose={POSES.wipeEyes} expr="proud" />
       <Label x={1480} y={g + 34} text="রেহানা — গর্বের কান্না" size={20} weight={700} />
-      <Character def={CLASS_SIR} x={1720} y={g} scale={0.8} turn={-25} pose={POSES.point} expr="stern" />
+      <Character def={CLASS_SIR} x={1730} y={g} scale={0.8} turn={-25} pose={POSES.handsHip} expr="stern" />
       <Label x={1720} y={g + 34} text="স্যার — কড়া" size={20} weight={700} />
 
       <line x1={40} y1={1010} x2={1880} y2={1010} stroke="#c9b9a0" strokeWidth={2} />
-      <Character def={CLASS_SIR} x={170} y={1010} scale={0.52} turn={20} pose={POSES.armsCrossed} expr="worried" />
+      <Character def={CLASS_SIR} x={170} y={1010} scale={0.5} turn={20} pose={POSES.armsCrossed} expr="worried" />
       <Label x={170} y={1036} text="স্যার — চিন্তা" size={16} weight={700} />
-      <Character def={HEAD_SIR} x={380} y={1010} scale={0.52} turn={-15} pose={POSES.explain} expr="gentle" />
+      <Character def={HEAD_SIR} x={380} y={1010} scale={0.5} turn={-15} pose={POSES.explain} expr="gentle" />
       <Label x={380} y={1036} text="হেডস্যার" size={16} weight={700} />
-      <Character def={HASHEM} x={600} y={1010} scale={0.52} turn={30} pose={POSES.palmsOpen} expr="gentle" />
+      <Character def={HASHEM} x={600} y={1010} scale={0.5} turn={30} pose={POSES.palmsOpen} expr="gentle" />
       <Label x={600} y={1036} text="হাসেম চাচা — বোঝানো" size={16} weight={700} />
-      <Character def={NAIM} x={830} y={1010} scale={0.52} turn={45} pose={POSES.carryKettle} expr="neutral" holdR={<Kettle s={0.42} y={-4} />} />
+      <Character def={NAIM} x={830} y={1010} scale={0.5} turn={45} pose={POSES.carryKettle} expr="neutral" holdR={<Kettle s={0.42} y={-4} />} />
       <Label x={830} y={1036} text="নাঈম — কাজে" size={16} weight={700} />
-      <Character def={SUMON} x={1040} y={1010} scale={0.6} turn={-10} pose={POSES.strap} expr="embarrassed" />
+      <Character def={SUMON} x={1040} y={1010} scale={0.56} turn={-10} pose={POSES.strap} expr="embarrassed" />
       <Label x={1040} y={1036} text="সুমন — সংকোচ" size={16} weight={700} />
-      <Character def={MOU} x={1230} y={1010} scale={0.6} turn={15} pose={POSES.stand} expr="tired" />
+      <Character def={MOU} x={1230} y={1010} scale={0.56} turn={15} pose={POSES.stand} expr="tired" />
       <Label x={1230} y={1036} text="মৌ — অসুস্থ" size={16} weight={700} />
-      <Character def={TEACHER2} x={1430} y={1010} scale={0.52} turn={-20} pose={POSES.holdFront} expr="neutral" holdR={<Book kind="register" s={0.4} y={10} />} />
+      <Character def={TEACHER2} x={1430} y={1010} scale={0.5} turn={-20} pose={POSES.holdFront} expr="neutral" holdR={<Book kind="register" s={0.4} y={10} />} />
       <Label x={1430} y={1036} text="দ্বিতীয় শিক্ষক" size={16} weight={700} />
-      <Character def={CUSTOMER_A} x={1630} y={1010} scale={0.52} turn={35} pose={POSES.standRelaxed} expr="neutral" />
+      <Character def={CUSTOMER_A} x={1630} y={1010} scale={0.5} turn={35} pose={POSES.standRelaxed} expr="neutral" />
       <Label x={1630} y={1036} text="ড্রাইভার" size={16} weight={700} />
-      <Character def={CUSTOMER_B} x={1800} y={1010} scale={0.52} turn={-35} pose={POSES.handsHip} expr="happy" />
+      <Character def={CUSTOMER_B} x={1800} y={1010} scale={0.5} turn={-35} pose={POSES.handsHip} expr="happy" />
       <Label x={1800} y={1036} text="হেলপার" size={16} weight={700} />
     </Sheet>
   );
