@@ -1,6 +1,6 @@
 {
- "run_id": "46500895645",
- "commit": "50bf49d9327f1378f9aad5584a0bf696b920b059",
+ "run_id": "46501276204",
+ "commit": "3e079254fe2c091d946eb395d96c3627c426f7fb",
  "stills": [
   {
    "file": "CD01-cast-lineup.png",
@@ -79,13 +79,13 @@
   },
   {
    "file": "CD16-pose-sheet.png",
-   "bytes": 989452,
-   "sha256": "0f81d993bada06dbf130547f3013c9fd738cfbfbd774b55c55682c8487758b84"
+   "bytes": 988886,
+   "sha256": "5b2855037ee20e5670281b6ec3901152f025fddcafc8cd6d49c997ea2d96f143"
   },
   {
    "file": "CD17-props-continuity.png",
-   "bytes": 646808,
-   "sha256": "1ae46c0a74c88f4cec5885348c69e729df2722139003cf73bb7c31c5d5e0eae2"
+   "bytes": 641951,
+   "sha256": "9b19c9c0add41c2e88b33da5201446fab8cbdf71e08890c21c9c55b92a126155"
   }
  ]
 }
