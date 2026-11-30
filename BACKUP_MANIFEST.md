@@ -1,0 +1,17 @@
+# Backup manifest
+
+| Item | Path / location | Storage | SHA-256 | Remote verified |
+|---|---|---|---|---|
+| Narration audio (original) | `inputs/audio/Generated Audio November 30, 2026 - 12_04PM.wav` (42 575 564 B) | Git history (< 100 MB limit) | `e59eba178ac928c8ef67c944ea34c8cd94d6baeb60ca8c12848347c90102c42a` | see commit log |
+| Script (original) | `inputs/script/স্কুলে দেরি করে আসা ছেলেটা অলস ছিল না _ প্রথম ঘণ্টা.md` | Git | `88f51b0f75e5bb595c1f68507b26dd3f41557ec0f81194c713359646b89a38a7` | see commit log |
+| Storyboard (original) | `inputs/storyboard/মিঠু_ফুল_ডিটেইলড_রেমোশন_স্টোরিবোর্ড.md` | Git | `65fd85e2f68af98b6dd778d9ae908c945044bbd2e97d492d4de17cccc71d35eb` | see commit log |
+| Project brief / plan | `production/project_brief.md`, `production/production_plan.md` | Git | — | see commit log |
+| Dialogue span source map | `production/dialogue_spans.source.json` | Git | — | see commit log |
+| Audio timing map | `production/words.json`, `sentence_times.json`, `dialogue_map.json`, `visemes.json`, `pauses.json`, `transcript.md`, `audio_analysis.md` | Git (committed by the Actions run) | — | pending |
+| Visual research | `research/visual_research.md`, `research/reference_sources.md` | Git (URLs only) | — | pending |
+| Character designs | `approvals/character_designs/` | Git | — | pending |
+| Environment designs | `approvals/environment_designs/` | Git | — | pending |
+| Key-scene board | `approvals/key_scenes/` | Git | — | pending |
+| Final MP4 | GitHub Release asset | Release | — | pending |
+
+Not stored: secrets/tokens (never committed), `node_modules`, caches, temporary frames, render chunks.

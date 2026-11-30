@@ -1,0 +1,72 @@
+name: Audio analysis (forced alignment)
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - scripts/align_audio.py
+      - production/dialogue_spans.source.json
+      - .github/workflows/audio-analysis.yml
+
+permissions:
+  contents: write
+
+concurrency:
+  group: audio-analysis
+  cancel-in-progress: true
+
+jobs:
+  align:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: scripts/requirements-audio.txt
+
+      - name: Cache MMS_FA model
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/torch/hub
+          key: torch-hub-mms-fa-v1
+
+      - name: Runner capacity
+        run: |
+          nproc; free -h; df -h .
+
+      - name: Install
+        run: |
+          pip install --index-url https://download.pytorch.org/whl/cpu torch==2.5.1 torchaudio==2.5.1
+          pip install -r scripts/requirements-audio.txt
+
+      - name: Forced alignment
+        run: |
+          python scripts/align_audio.py \
+            --script "inputs/script/স্কুলে দেরি করে আসা ছেলেটা অলস ছিল না _ প্রথম ঘণ্টা.md" \
+            --audio "inputs/audio/Generated Audio November 30, 2026 - 12_04PM.wav" \
+            --spans production/dialogue_spans.source.json \
+            --out production
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: audio-analysis
+          path: |
+            production/*.json
+            production/*.md
+          retention-days: 30
+
+      - name: Commit timing data back to the repository (backup)
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add production/words.json production/sentence_times.json production/dialogue_map.json \
+                  production/visemes.json production/pauses.json production/alignment_report.json \
+                  production/transcript.md production/audio_analysis.md
+          git commit -m "Stage 2: measured audio timing map (MMS forced alignment, run ${{ github.run_id }})" || echo "nothing to commit"
+          git pull --rebase origin main
+          git push origin HEAD:main
