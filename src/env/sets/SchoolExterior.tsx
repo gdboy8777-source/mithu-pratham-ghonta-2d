@@ -119,6 +119,8 @@ export const SchoolExteriorSet: React.FC<SetProps> = ({uid = '', cam = SCHOOL.ba
   const show = (l: 'bg' | 'mg' | 'fg') => !only || only === l;
   return (
     <g>
+      <desc>env:schoolext</desc>
+      {tod === 'rain' ? <desc>wx:rain</desc> : null}
       {show('bg') ? (
         <>
           <Layer cam={cam} base={base} depth={0.25}>

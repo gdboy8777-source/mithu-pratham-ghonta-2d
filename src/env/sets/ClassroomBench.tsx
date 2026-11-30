@@ -54,6 +54,8 @@ export const ClassroomBenchSet: React.FC<
   const base = BENCH.base;
   return (
     <g>
+      <desc>env:classroom</desc>
+      {tod === 'rain' ? <desc>wx:rain</desc> : null}
       <Layer cam={cam} base={base} depth={0.55}>
         {/* back wall of the classroom (behind the last row). Visible window ≈ x 430–1640, y 900–1560 */}
         <rect x={-800} y={300} width={3600} height={1200} fill={wall} />

@@ -30,6 +30,7 @@ export const MeetingRoomSet: React.FC<SetProps & {layout?: 'meeting' | 'common'}
   const fanAng = (frame * 8) % 360;
   return (
     <Layer cam={cam} base={base} depth={1}>
+      <desc>env:meeting</desc>
       <PlasterWall x={-300} y={160} w={3200} h={1320} color="#ece3cb" band="#9bb4b8" bandH={360} seed={8} damp={0.35} chips={3} />
       <rect x={-300} y={160} width={3200} height={40} fill="#ddd2b8" />
       {/* windows */}

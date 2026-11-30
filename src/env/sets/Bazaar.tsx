@@ -32,6 +32,7 @@ export const BazaarSet: React.FC<SetProps> = ({uid = '', cam = BAZAAR.base, tod 
   const base = BAZAAR.base;
   return (
     <g>
+      <desc>env:bazaar</desc>
       <Layer cam={cam} base={base} depth={0.25}>
         <Sky x={-3000} y={-1400} w={10000} h={3000} tod={tod} id={`bazSky${uid}`} />
       </Layer>

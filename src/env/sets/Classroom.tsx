@@ -120,6 +120,8 @@ export const ClassroomSet: React.FC<SetProps & {seated?: Seated[]; boardText?: R
   const fanAng = (frame * 9) % 360;
   return (
     <Layer cam={cam} base={CLASSROOM.base} depth={1}>
+      <desc>env:classroom</desc>
+      {rainy ? <desc>wx:rain</desc> : null}
       <path d={poly(ceil)} fill="#e8e0cc" />
       <path d={poly(back)} fill={wallC} />
       <path d={poly(bandB)} fill={band} />

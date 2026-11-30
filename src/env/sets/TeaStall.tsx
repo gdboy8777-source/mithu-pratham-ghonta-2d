@@ -190,6 +190,9 @@ export const TeaStallSet: React.FC<SetProps & {shutter?: number; bus?: {x: numbe
   const show = (l: 'bg' | 'mg' | 'fg') => !only || only === l;
   return (
     <g>
+      <desc>env:stall</desc>
+      {rain || tod === 'rain' ? <desc>wx:rain</desc> : null}
+      {bus ? <desc>{`bus:${Math.round(bus.x)}:${bus.speed ?? 30}`}</desc> : null}
       {show('bg') ? (
         <>
           <Layer cam={cam} base={base} depth={0.25}>

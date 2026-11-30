@@ -45,6 +45,8 @@ export const HomeSet: React.FC<SetProps & {lamp?: boolean; window?: 'dark' | 'da
   const skyTod = window === 'dark' ? 'dawn4' : window === 'dawn' ? 'dawn' : window === 'rain' ? 'rain' : 'day';
   return (
     <Layer cam={cam} base={base} depth={1}>
+      <desc>env:home</desc>
+      {window === 'rain' || tod === 'rain' ? <desc>wx:rain</desc> : null}
       {/* back tin wall */}
       <CorrugatedTin x={-200} y={300} w={2700} h={1180} color="#8f979a" ridge={22} seed={14} rust={0.9} />
       {/* timber frame */}
