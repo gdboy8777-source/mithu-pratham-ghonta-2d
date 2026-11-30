@@ -1,0 +1,76 @@
+{
+ "run_id": "46506547823",
+ "commit": "b0e7c35625af5af394cb30c7962670fb62a7c39b",
+ "stills": [
+  {
+   "file": "ED01-teastall-wide.png",
+   "bytes": 699529,
+   "sha256": "e9f80818f3ed7d67f3456a580ddcb77a68f1674b8dffc89f3053d57d0e273e63"
+  },
+  {
+   "file": "ED02-teastall-dawn.png",
+   "bytes": 1069545,
+   "sha256": "ac89183995e7fed7de9e961892f683dce0fceb4cefdfb3807865a4ae57e47893"
+  },
+  {
+   "file": "ED03-teastall-layers-plan.png",
+   "bytes": 472216,
+   "sha256": "a839e0c3782bdc1b11642b5cb866b9cb6cf7960065d5f86c035d108944d06844"
+  },
+  {
+   "file": "ED04-teastall-variants.png",
+   "bytes": 679527,
+   "sha256": "a5a78b6ec7b54e07a6c2856277322c11172e170f5762e751a45dae9d86fbd684"
+  },
+  {
+   "file": "ED05-school-exterior.png",
+   "bytes": 627459,
+   "sha256": "f47ca10855ec85191b121f1cd6bbcd03aa05d0a489c3c12c2c018b787b91e541"
+  },
+  {
+   "file": "ED06-school-layers-plan.png",
+   "bytes": 411488,
+   "sha256": "f6411a2bc915160564b3e34237676af97a9bc5fb5fcb04bc72af683e4f31e4a0"
+  },
+  {
+   "file": "ED07-classroom.png",
+   "bytes": 582748,
+   "sha256": "9c44644a943c859b34891032960980bd2638f22fb3bd13ef663cfdd367376dd5"
+  },
+  {
+   "file": "ED08-classroom-cameras.png",
+   "bytes": 485006,
+   "sha256": "a3833300ff026f1fd97951f8eb7305cdce15adc0ca7032e079f3d134fd495c48"
+  },
+  {
+   "file": "ED09-home.png",
+   "bytes": 1037137,
+   "sha256": "7d402c94a1592dda0ce837787d14ad543aa0311f787fb28c985a19e2b5244d80"
+  },
+  {
+   "file": "ED10-meeting-room.png",
+   "bytes": 525319,
+   "sha256": "0a24e583851eb40245d8b109dc34c02f62259b4644c7947a1d220fc17ae118e6"
+  },
+  {
+   "file": "ED11-bazaar.png",
+   "bytes": 538886,
+   "sha256": "8b55f095d4e8e5c5bbb22162825434337afac463fe8311e650121892523c0bf3"
+  },
+  {
+   "file": "ED12-colour-script.png",
+   "bytes": 738014,
+   "sha256": "f5517916d35aaacdf5dea42dc1b33a26e496e65125e3c4d89a5a47bdf2d202d7"
+  },
+  {
+   "file": "ED13-camera-paths.png",
+   "bytes": 567968,
+   "sha256": "b8c8bbf8b25c3a271187cea6a9f27d3690dce63eec05d7114cae2647417c812e"
+  },
+  {
+   "file": "ED14-materials-signs.png",
+   "bytes": 696834,
+   "sha256": "52fd36f6b6ad912ae9e055655e527616ee1819c181e78cfb7ad1353d8116e751"
+  }
+ ]
+}
