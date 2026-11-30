@@ -3,7 +3,7 @@ import {AbsoluteFill} from 'remotion';
 import {FONT_BN, INK, PAPER} from './tokens';
 import {ensureFonts} from './fonts';
 
-export const Sheet: React.FC<{title: string; subtitle?: string; code: string; children: React.ReactNode; footer?: string}> = ({title, subtitle, code, children, footer}) => {
+export const Sheet: React.FC<{title: string; subtitle?: string; code: string; children: React.ReactNode; footer?: string; pack?: string}> = ({title, subtitle, code, children, footer, pack = 'Character design pack'}) => {
   ensureFonts();
   return (
     <AbsoluteFill style={{background: PAPER, fontFamily: FONT_BN}}>
@@ -26,7 +26,7 @@ export const Sheet: React.FC<{title: string; subtitle?: string; code: string; ch
           </text>
         ) : null}
         <text x={40} y={1062} fontFamily={FONT_BN} fontSize={18} fill="#7a6a5e">
-          {`প্রথম ঘণ্টা — Character design pack · ${code} · code-built SVG, no generative or photo assets`}
+          {`প্রথম ঘণ্টা — ${pack} · ${code} · code-built SVG, no generative or photo assets`}
         </text>
         {footer ? (
           <text x={1880} y={1062} fontFamily={FONT_BN} fontSize={18} fill="#7a6a5e" textAnchor="end">

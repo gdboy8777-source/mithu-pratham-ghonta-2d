@@ -1,6 +1,6 @@
 # Character design pack — approval gate (Stage 4)
 
-Status: **PENDING USER APPROVAL**
+Status: **APPROVED 2026-11-30** (see APPROVAL.md)
 
 Rendered remotely by GitHub Actions ("Design stills" workflow, run 46501276204) from the code in `src/characters/` and `src/design/`. No generative-AI images or photos are used. Every figure is code-built SVG from one pseudo-3D rig, so front, 3/4, side and back views stay consistent.
 

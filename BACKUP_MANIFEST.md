@@ -7,10 +7,10 @@
 | Storyboard (original) | `inputs/storyboard/মিঠু_ফুল_ডিটেইলড_রেমোশন_স্টোরিবোর্ড.md` | Git | `65fd85e2f68af98b6dd778d9ae908c945044bbd2e97d492d4de17cccc71d35eb` | see commit log |
 | Project brief / plan | `production/project_brief.md`, `production/production_plan.md` | Git | — | see commit log |
 | Dialogue span source map | `production/dialogue_spans.source.json` | Git | — | see commit log |
-| Audio timing map | `production/words.json`, `sentence_times.json`, `dialogue_map.json`, `visemes.json`, `pauses.json`, `transcript.md`, `audio_analysis.md` | Git (committed by the Actions run) | — | pending |
-| Visual research | `research/visual_research.md`, `research/reference_sources.md` | Git (URLs only) | — | pending |
-| Character designs | `approvals/character_designs/` | Git | — | pending |
-| Environment designs | `approvals/environment_designs/` | Git | — | pending |
+| Audio timing map | `production/words.json`, `sentence_times.json`, `dialogue_map.json`, `visemes.json`, `pauses.json`, `transcript.md`, `audio_analysis.md` | Git (committed by alignment run 2, 46496415813, commit 3657330) | — | ✅ |
+| Visual research | `research/visual_research.md`, `research/reference_sources.md` | Git (URLs only) | — | ✅ |
+| Character designs (APPROVED 2026-11-30) | `approvals/character_designs/` (CD01–CD17, PDF, APPROVAL.md) | Git (stills run 46501276204) | — | ✅ commit 347cb58 |
+| Environment designs | `approvals/environment_designs/` (code: `src/env/`, `src/design/EnvironmentSheets.tsx`) | Git | — | in progress |
 | Key-scene board | `approvals/key_scenes/` | Git | — | pending |
 | Final MP4 | GitHub Release asset | Release | — | pending |
 
