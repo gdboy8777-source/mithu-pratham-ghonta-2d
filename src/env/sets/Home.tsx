@@ -26,6 +26,20 @@ const Kantha: React.FC<{x: number; y: number; w: number; h: number}> = ({x, y, w
   </g>
 );
 
+/** Cane stool (মোড়া), seat height ~40 cm. Origin = floor centre. */
+export const Mora: React.FC<{x: number; y: number; s?: number}> = ({x, y, s = 1}) => (
+  <g transform={`translate(${x} ${y}) scale(${s})`}>
+    <path d="M-46,0 Q0,-14 46,0 L30,-50 L46,-99 Q0,-110 -46,-99 L-30,-50Z" fill="#c9a463" stroke={INK} strokeWidth={2.5} strokeLinejoin="round" />
+    <path d="M-30,-50 L30,-50 M-40,-25 L40,-25 M-40,-75 L40,-75" stroke="#9a7a40" strokeWidth={2} />
+    {[-30, -10, 10, 30].map((k) => (
+      <path key={k} d={`M${k * 1.4},-2 L${k * 0.6},-50 L${k * 1.4},-98`} stroke="#9a7a40" strokeWidth={1.6} fill="none" />
+    ))}
+    <ellipse cx={0} cy={-101} rx={48} ry={11} fill="#b38c4c" stroke={INK} strokeWidth={2.5} />
+  </g>
+);
+
+export const MORA_H = 101;
+
 export const HomeSet: React.FC<SetProps & {lamp?: boolean; window?: 'dark' | 'dawn' | 'day' | 'rain'}> = ({uid = '', cam = HOME.base, tod = 'night', frame = 0, actors, actorsBack, fg, lamp = true, window = 'dark'}) => {
   const base = HOME.base;
   const skyTod = window === 'dark' ? 'dawn4' : window === 'dawn' ? 'dawn' : window === 'rain' ? 'rain' : 'day';

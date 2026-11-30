@@ -8,7 +8,7 @@ import {rand, shade} from '../../utils/geom';
 export const SCHOOL = {
   ground: 1620, // field level where characters walk
   gateX: 700,
-  base: {x: 2200, y: 1000, zoom: 0.44} as Cam,
+  base: {x: 2250, y: 1180, zoom: 0.5} as Cam,
   gateClose: {x: 760, y: 1250, zoom: 1.0} as Cam,
   verandah: {x: 2400, y: 1080, zoom: 0.8} as Cam,
 };

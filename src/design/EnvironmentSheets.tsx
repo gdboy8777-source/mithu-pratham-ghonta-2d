@@ -7,7 +7,7 @@ import {Cam, CHAR_SCALE} from '../env/Stage';
 import {LocalBus, Rickshaw} from '../env/vehicles';
 import {TeaStallSet, STALL} from '../env/sets/TeaStall';
 import {ClassroomSet, CLASSROOM, cproj, charScaleAt, Seated} from '../env/sets/Classroom';
-import {HomeSet, HOME} from '../env/sets/Home';
+import {HomeSet, HOME, Mora, MORA_H} from '../env/sets/Home';
 import {MeetingRoomSet, MEETING} from '../env/sets/MeetingRoom';
 import {SchoolExteriorSet, SCHOOL} from '../env/sets/SchoolExterior';
 import {BazaarSet, BAZAAR} from '../env/sets/Bazaar';
@@ -22,7 +22,7 @@ const PH = (w: number) => (w * 9) / 16;
 type Glow = {x: number; y: number; r: number; color?: string; strength?: number};
 
 /** A 16:9 frame of a set rendered at full 1920×1080 then scaled into a panel. */
-const Panel: React.FC<{x: number; y: number; w: number; label?: string; sub?: string; tod?: string; glows?: Glow[]; children: React.ReactNode; overlay?: React.ReactNode; grade?: boolean}> = ({x, y, w, label, sub, tod = 'day', glows, children, overlay, grade = true}) => {
+const Panel: React.FC<{x: number; y: number; w: number; label?: string; sub?: string; tod?: string; glows?: Glow[]; children: React.ReactNode; overlay?: React.ReactNode; grade?: boolean; labelInside?: boolean}> = ({x, y, w, label, sub, tod = 'day', glows, children, overlay, grade = true, labelInside = false}) => {
   const h = PH(w);
   return (
     <g>
@@ -34,7 +34,15 @@ const Panel: React.FC<{x: number; y: number; w: number; label?: string; sub?: st
         {overlay}
       </svg>
       <rect x={x} y={y} width={w} height={h} fill="none" stroke={INK} strokeWidth={3} />
-      {label ? (
+      {label && labelInside ? (
+        <g>
+          <rect x={x + 3} y={y + 3} width={label.length * 11.5 + 24} height={36} fill="#2f2326" opacity={0.88} />
+          <text x={x + 15} y={y + 29} fontFamily={FONT_BN} fontSize={20} fontWeight={700} fill="#f6efe2">
+            {label}
+          </text>
+        </g>
+      ) : null}
+      {label && !labelInside ? (
         <text x={x} y={y + h + 28} fontFamily={FONT_BN} fontSize={22} fontWeight={700} fill={INK}>
           {label}
         </text>
@@ -106,8 +114,8 @@ const SafeGuides: React.FC = () => (
 const stallActors = (cam: Cam, tod: string) => ({
   back: (
     <>
-      {fig(REHANA, 930, STALL.platform, {turn: 15, pose: POSES.holdFront, expr: tod === 'dawn4' ? 'tired' : 'gentle'})}
-      {fig(MITHU, 1240, STALL.platform, {outfit: 'shop', turn: -30, pose: POSES.carryKettle, expr: 'determined'})}
+      {fig(REHANA, 870, STALL.platform, {turn: 15, pose: POSES.holdFront, expr: tod === 'dawn4' ? 'tired' : 'gentle'})}
+      {fig(MITHU, 1110, STALL.platform, {outfit: 'shop', turn: -30, pose: POSES.carryKettle, expr: 'determined'})}
     </>
   ),
   front: (
@@ -123,7 +131,7 @@ const stallGlows = (cam: Cam, tod: string): Glow[] => {
   const b = toScreen(cam, 1050, 992);
   return [
     {x: s.x, y: s.y, r: 520 * s.s, strength: tod === 'dawn' ? 0.6 : 1},
-    {x: b.x, y: b.y, r: 700 * b.s, color: 'bulb', strength: tod === 'dawn' ? 0.35 : 0.85},
+    {x: b.x, y: b.y, r: 420 * b.s, color: 'bulb', strength: tod === 'dawn' ? 0.3 : 0.7},
   ];
 };
 const Stall: React.FC<{cam?: Cam; tod?: string; frame?: number; shutter?: number; bus?: boolean; people?: boolean; uid: string; only?: 'bg' | 'mg' | 'fg'}> = ({cam = STALL.base, tod = 'day', frame = 0, shutter = 0, bus, people = true, uid, only}) => {
@@ -131,9 +139,11 @@ const Stall: React.FC<{cam?: Cam; tod?: string; frame?: number; shutter?: number
   return <TeaStallSet uid={uid} cam={cam} tod={tod} frame={frame} shutter={shutter} only={only} actorsBack={people ? a.back : null} actors={people ? a.front : null} bus={bus ? {x: 3300, scheme: 0, speed: 30} : undefined} rain={tod === 'rain'} />;
 };
 
-const classSeated = (empty?: boolean): Seated[] => {
+const SEAT_POSE = {...POSES.sit, armR: {out: 8, fwd: 45, elbow: 70, back: true}, armL: {out: 8, fwd: 45, elbow: 70, back: true}, lean: 10, headNod: 0.1};
+const noBag = (d: CharacterDef): CharacterDef => ({...d, outfits: {...d.outfits, school: {...d.outfits.school, bag: undefined}}});
+const KIDS = [noBag(SUMON), noBag(MITHU)];
+const classSeated = (empty?: boolean, uid = ''): Seated[] => {
   const kids: Seated[] = [];
-  const defs = [SUMON, MITHU, SUMON, MITHU];
   CLASSROOM.rows.forEach((Z, r) =>
     [...CLASSROOM.leftCols, ...CLASSROOM.rightCols].forEach((X, c) => {
       [0.3, 0.85].forEach((dx, k) => {
@@ -143,8 +153,22 @@ const classSeated = (empty?: boolean): Seated[] => {
         if (empty && isMithu) return;
         if ((r * 4 + c + k) % 3 === 2 && !isMithu) return; // gaps
         const p = cproj(X + dx, 0.45, Z - 0.42);
-        const def = isMithu ? MITHU : defs[(r + c + k) % 4];
-        kids.push({X: X + dx, Z: Z - 0.42, node: <Character def={def} outfit="school" x={p.x} y={p.y} scale={charScaleAt(Z - 0.42)} anchor="hip" pose={POSES.sitWrite} turn={180} shadow={false} />});
+        const def = isMithu ? KIDS[1] : KIDS[(r + c + k) % 2];
+        const cid = `kid${uid}_${r}_${c}_${k}`;
+        kids.push({
+          X: X + dx,
+          Z: Z - 0.42,
+          node: (
+            <g>
+              <clipPath id={cid}>
+                <rect x={-2000} y={-2000} width={6000} height={p.y + p.s * 0.02 + 2000} />
+              </clipPath>
+              <g clipPath={`url(#${cid})`}>
+                <Character def={def} outfit="school" x={p.x} y={p.y} scale={charScaleAt(Z - 0.42)} anchor="hip" pose={SEAT_POSE} turn={180} shadow={false} />
+              </g>
+            </g>
+          ),
+        });
       });
     }),
   );
@@ -191,11 +215,22 @@ const Plan: React.FC<{x: number; y: number; w: number; h: number; mW: number; mH
       {paths.map((p, i) => (
         <g key={`p${i}`}>
           <Arrow pts={p.pts.map(([a, b]) => [X(a), Y(b)] as [number, number])} color={p.color ?? '#2c7be5'} w={3} dash />
-          {p.label ? (
-            <text x={X(p.pts[0][0])} y={Y(p.pts[0][1]) - 8} fontFamily={FONT_BN} fontSize={14} fill={p.color ?? '#2c7be5'}>
-              {p.label}
-            </text>
-          ) : null}
+          {p.label
+            ? (() => {
+                const q = p.pts[Math.floor((p.pts.length - 1) / 2)];
+                const q2 = p.pts[Math.floor((p.pts.length - 1) / 2) + 1];
+                const lx = X((q[0] + q2[0]) / 2);
+                const ly = Y((q[1] + q2[1]) / 2) - 10;
+                return (
+                  <g>
+                    <rect x={lx - p.label.length * 4.2 - 4} y={ly - 15} width={p.label.length * 8.4 + 8} height={20} rx={4} fill="#fbf7ee" opacity={0.92} />
+                    <text x={lx} y={ly} fontFamily={FONT_BN} fontSize={14} fontWeight={700} textAnchor="middle" fill={p.color ?? '#2c7be5'}>
+                      {p.label}
+                    </text>
+                  </g>
+                );
+              })()
+            : null}
         </g>
       ))}
       {cams.map((c, i) => {
@@ -426,13 +461,13 @@ export const ED06: React.FC = () => (
 export const ED07: React.FC = () => (
   <Sheet code="ED07" title="ED07 · ক্লাসরুম — ষষ্ঠ শ্রেণি" subtitle="SH02–10, 28–37, 40–42, 79–81, 90–98" pack={PACK}>
     <Panel x={40} y={120} w={1240} label="Wide · পেছন থেকে বোর্ডের দিকে (one-point perspective)" sub="গ্রিলের জানালা বামে, দরজা ডানে" tod="morning">
-      <ClassroomSet uid="a" tod="morning" frame={20} seated={classSeated()} boardText={<BoardSum />} />
+      <ClassroomSet uid="a" tod="morning" frame={20} seated={classSeated(false, "a")} boardText={<BoardSum />} />
     </Panel>
     <Panel x={1310} y={120} w={570} label="বৃষ্টি · খালি বেঞ্চ, ১০টা–১১টা (SH40–42)" tod="rain">
-      <ClassroomSet uid="b" tod="rain" frame={30} seated={classSeated(true)} />
+      <ClassroomSet uid="b" tod="rain" frame={30} seated={classSeated(true, "b")} />
     </Panel>
     <Panel x={1310} y={480} w={570} label="Close · মিঠুর বেঞ্চ (৩য় সারি, বাম জানালার পাশে)" tod="morning">
-      <ClassroomSet uid="c" cam={{x: 560, y: 600, zoom: 2.0}} tod="morning" frame={20} seated={classSeated()} />
+      <ClassroomSet uid="c" cam={{x: 470, y: 580, zoom: 2.0}} tod="morning" frame={20} seated={classSeated(false, "c")} />
     </Panel>
     <Notes
       x={60}
@@ -463,7 +498,7 @@ export const ED08: React.FC = () => {
         overlay={
           <g>
             <SafeGuides />
-            <CamFrame base={base} c={{x: m.x + 20, y: m.y - 40, zoom: 2.0}} label="মিঠু close" />
+            <CamFrame base={base} c={{x: Math.max(m.x + 20, 500), y: m.y - 20, zoom: 2.0}} label="মিঠু close" />
             <CamFrame base={base} c={{x: t.x, y: t.y + 40, zoom: 2.4}} label="স্যার MCU" color="#2c7be5" />
             <CamFrame base={base} c={{x: 960, y: 560, zoom: 1.35}} label="সারি medium" color="#2c9e5b" dash />
             <Arrow pts={[[t.x + 160, t.y + 60], [t.x + 380, t.y + 120], [1560, 980]]} color="#2c7be5" dash />
@@ -473,7 +508,7 @@ export const ED08: React.FC = () => {
           </g>
         }
       >
-        <ClassroomSet uid="a" tod="morning" frame={20} seated={classSeated()} />
+        <ClassroomSet uid="a" tod="morning" frame={20} seated={classSeated(false, "e8")} />
       </Panel>
       <Plan
         x={1190}
@@ -531,7 +566,7 @@ export const ED09: React.FC = () => {
           tod="dawn4"
           frame={10}
           window="dark"
-          actorsBack={fig(MITHU, 560, HOME.floor + 10, {outfit: 'shop', anchor: 'hip', pose: POSES.sit, turn: 60, shadow: false, expr: 'tired', y: HOME.floor - 20})}
+          actorsBack={fig(MITHU, 640, HOME.floor + 6, {outfit: 'shop', turn: 30, pose: POSES.slump, expr: 'tired'})}
           actors={fig(REHANA, 1650, HOME.floor, {turn: -40, expr: 'gentle', pose: POSES.standRelaxed})}
         />
       </Panel>
@@ -539,7 +574,7 @@ export const ED09: React.FC = () => {
         <HomeSet uid="b" cam={HOME.medium} tod="day" window="day" lamp={false} actors={<>{fig(REHANA, 1480, HOME.floor, {turn: 20, expr: 'proud', pose: POSES.holdFront})}{fig(MOU, 1820, HOME.floor, {turn: -30, expr: 'happy'})}</>} />
       </Panel>
       <Panel x={1310} y={480} w={570} label="রাত · পড়া, ঘুম পায় (SH26–27)" tod="night" glows={lampGlow(HOME.matClose, 0.9)}>
-        <HomeSet uid="c" cam={HOME.matClose} tod="night" window="dark" actorsBack={fig(MITHU, 620, HOME.floor - 20, {outfit: 'shop', anchor: 'hip', pose: POSES.sitWrite, turn: 70, shadow: false, expr: 'tired'})} />
+        <HomeSet uid="c" cam={HOME.matClose} tod="night" window="dark" actorsBack={<><Mora x={700} y={HOME.floor + 4} s={0.62} />{fig(MITHU, 700, HOME.floor + 4 - MORA_H * 0.62, {outfit: 'shop', anchor: 'hip', pose: POSES.sitWrite, turn: 70, shadow: false, expr: 'tired', holdL: undefined})}</>} />
       </Panel>
       <Notes
         x={60}
@@ -558,26 +593,26 @@ export const ED09: React.FC = () => {
 
 export const ED10: React.FC = () => (
   <Sheet code="ED10" title="ED10 · অভিভাবক সভা কক্ষ ও শুক্রবারের বৈঠক" subtitle="SH52–59 (static camera) · SH66–74" pack={PACK}>
-    <Panel x={40} y={120} w={1000} label="অভিভাবক সভা · টেবিল একপাশে, শিক্ষকরা পেছনে, অভিভাবকরা সামনে" sub="neutral daylight" tod="neutral">
+    <Panel x={40} y={120} w={920} label="অভিভাবক সভা · টেবিল একপাশে, শিক্ষকরা পেছনে, অভিভাবকরা সামনে" tod="neutral">
       <MeetingRoomSet
         uid="a"
         tod="neutral"
         frame={10}
         actorsBack={<>{fig(HEAD_SIR, 1180, MEETING.floor, {turn: 10, expr: 'stern', pose: POSES.palmsOpen})}{fig(CLASS_SIR, 1500, MEETING.floor, {turn: -10, expr: 'stern'})}{fig(TEACHER2, 1800, MEETING.floor, {turn: -20})}</>}
-        actors={<>{fig(REHANA, 2350, MEETING.floor + 120, {turn: -30, expr: 'ashamed', pose: POSES.headDown})}{fig(NARRATOR_MOTHER, 2750, MEETING.floor + 120, {turn: -40})}</>}
+        actors={<>{fig(REHANA, 2250, MEETING.floor + 120, {turn: -30, expr: 'ashamed', pose: POSES.headDown})}{fig(NARRATOR_MOTHER, 2560, MEETING.floor + 120, {turn: -40})}</>}
       />
     </Panel>
-    <Panel x={1070} y={120} w={810} label="শুক্রবার · অসমান বেঞ্চ ও চেয়ার (SH66)" tod="neutral">
+    <Panel x={1000} y={120} w={880} label="শুক্রবার · অসমান বেঞ্চ ও চেয়ার (SH66)" tod="neutral">
       <MeetingRoomSet uid="b" layout="common" tod="neutral" frame={10} actors={<>{fig(HASHEM, 900, MEETING.floor, {turn: 40, pose: POSES.palmsOpen, expr: 'gentle'})}{fig(NAIM, 1300, MEETING.floor, {turn: 20, pose: POSES.holdFront})}{fig(REHANA, 2200, MEETING.floor, {turn: -40, expr: 'worried'})}{fig(CLASS_SIR, 1760, MEETING.floor, {turn: -10})}</>} />
     </Panel>
-    <Panel x={40} y={720} w={420} label="রেহানা close (SH53)" tod="neutral">
-      <MeetingRoomSet uid="c" cam={{x: 2350, y: 1080, zoom: 2.0}} tod="neutral" actors={fig(REHANA, 2350, MEETING.floor + 120, {turn: -30, expr: 'ashamed', pose: POSES.headDown})} />
+    <Panel x={40} y={700} w={420} label="রেহানা close (SH53)" tod="neutral">
+      <MeetingRoomSet uid="c" cam={MEETING.rehanaClose} tod="neutral" actors={fig(REHANA, 2250, MEETING.floor + 120, {turn: -30, expr: 'ashamed', pose: POSES.headDown})} />
     </Panel>
     <Plan
       x={520}
       y={740}
       w={560}
-      h={240}
+      h={230}
       mW={12}
       mH={6}
       title="Top plan · সভা কক্ষ"
@@ -643,7 +678,7 @@ const SCRIPT: {seq: string; t: string; name: string; tod: string; set: string; n
 const Thumb: React.FC<{set: string; tod: string; uid: string}> = ({set, tod, uid}) => {
   switch (set) {
     case 'class':
-      return <ClassroomSet uid={uid} tod={tod} seated={classSeated()} />;
+      return <ClassroomSet uid={uid} tod={tod} seated={classSeated(false, uid)} />;
     case 'stall':
       return <Stall uid={uid} tod={tod} cam={STALL.medium} />;
     case 'stall4':
@@ -681,7 +716,7 @@ export const ED12: React.FC = () => (
       const col = i % 7;
       const row = Math.floor(i / 7);
       const x = 40 + col * 263;
-      const y = 140 + row * 400;
+      const y = 150 + row * 360;
       return (
         <g key={i}>
           <text x={x} y={y - 12} fontFamily={FONT_BN} fontSize={20} fontWeight={700} fill={INK}>
@@ -738,9 +773,10 @@ export const ED13: React.FC = () => {
   return (
     <Sheet code="ED13" title="ED13 · ক্যামেরা-নিরাপদ স্টেজিং ও চলার পথ" subtitle="লাল = ক্যামেরা ফ্রেম · নীল/সবুজ = চরিত্রের পথ" pack={PACK}>
       <Panel
-        x={40}
-        y={120}
-        w={900}
+        x={120}
+        y={112}
+        w={800}
+        labelInside
         label="চায়ের দোকান · A wide → B medium → C close (push-in)"
         tod="day"
         overlay={
@@ -756,9 +792,10 @@ export const ED13: React.FC = () => {
         <Stall uid="a" />
       </Panel>
       <Panel
-        x={980}
-        y={120}
-        w={900}
+        x={1000}
+        y={112}
+        w={800}
+        labelInside
         label="স্কুল · গেট close → বারান্দা pan (SH75–78)"
         tod="morning"
         overlay={
@@ -773,9 +810,10 @@ export const ED13: React.FC = () => {
         <SchoolExteriorSet uid="b" />
       </Panel>
       <Panel
-        x={40}
-        y={600}
-        w={900}
+        x={120}
+        y={588}
+        w={800}
+        labelInside
         label="বাজার · truck right, শেষে হাসেম-নাঈম (SH67)"
         tod="day"
         overlay={
@@ -790,9 +828,10 @@ export const ED13: React.FC = () => {
         <BazaarSet uid="c" />
       </Panel>
       <Panel
-        x={980}
-        y={600}
-        w={900}
+        x={1000}
+        y={588}
+        w={800}
+        labelInside
         label="ঘর · ধীর push-in মাদুরে (SH16)"
         tod="day"
         overlay={
@@ -846,21 +885,21 @@ export const ED14: React.FC = () => {
       <SignBoard x={1700} y={410} w={180} h={80} text="ষষ্ঠ শ্রেণি" bg="#2f4a3c" size={30} />
       <Label x={40} y={560} text="গাছপালা" size={24} weight={700} anchor="start" />
       <svg x={40} y={570} width={560} height={300} viewBox="0 0 1120 600">
-        <Tree x={180} y={590} s={1.1} seed={3} />
-        <Tree x={540} y={590} s={1.1} seed={5} kind="mango" />
-        <Tree x={900} y={590} s={1.1} seed={7} kind="palm" />
+        <Tree x={180} y={590} s={0.85} seed={3} />
+        <Tree x={560} y={590} s={0.85} seed={5} kind="mango" />
+        <Tree x={930} y={590} s={1.0} seed={7} kind="palm" />
       </svg>
       <Label x={180} y={900} text="গোল" size={18} />
       <Label x={320} y={900} text="আম" size={18} />
       <Label x={490} y={900} text="তাল" size={18} />
       <Label x={660} y={560} text="যানবাহন (বাংলাদেশি লোকাল বাস, প্যাডেল রিকশা — অটো নয়)" size={24} weight={700} anchor="start" />
       <svg x={660} y={580} width={1220} height={330} viewBox="0 0 3700 1000">
-        <LocalBus x={60} y={520} s={0.55} scheme={0} />
-        <LocalBus x={1300} y={520} s={0.55} scheme={1} route="ঢাকা" />
-        <LocalBus x={2540} y={520} s={0.55} scheme={2} />
+        <LocalBus x={40} y={520} s={0.46} scheme={0} />
+        <LocalBus x={1290} y={520} s={0.46} scheme={1} route="ঢাকা" />
+        <LocalBus x={2540} y={520} s={0.46} scheme={2} />
         <Rickshaw x={300} y={980} s={0.75} seed={1} hood="#7a2f2b" />
-        <Rickshaw x={1200} y={980} s={0.75} seed={2} />
-        <Rickshaw x={2100} y={980} s={0.75} seed={3} hood="#2f8a57" flip />
+        <Rickshaw x={1500} y={980} s={0.75} seed={2} />
+        <Rickshaw x={3400} y={980} s={0.75} seed={3} hood="#2f8a57" flip />
       </svg>
       <Notes x={60} y={960} w={1820} size={18} lines={['কোনো ছবি/AI asset নেই; সব টেক্সচার seed-ভিত্তিক — প্রতিটি frame-এ একই ফল · বাসে কোম্পানির নাম নেই, শুধু সাধারণ রুট বোর্ড']} />
     </Sheet>

@@ -9,8 +9,8 @@ export const MEETING = {
   floor: 1480,
   tableTop: 1260,
   table: {x0: 620, x1: 1980},
-  base: {x: 1300, y: 1000, zoom: 0.74} as Cam,
-  rehanaClose: {x: 560, y: 1080, zoom: 1.4} as Cam,
+  base: {x: 1500, y: 1060, zoom: 0.74} as Cam,
+  rehanaClose: {x: 2250, y: 1330, zoom: 2.0} as Cam,
   tableClose: {x: 1300, y: 1120, zoom: 1.25} as Cam,
 };
 
@@ -73,7 +73,7 @@ export const MeetingRoomSet: React.FC<SetProps & {layout?: 'meeting' | 'common'}
         <line x1={0} y1={0} x2={0} y2={-44} stroke={INK} strokeWidth={3} strokeLinecap="round" />
       </g>
       {/* ceiling fan */}
-      <g transform="translate(1300 230)">
+      <g transform="translate(1300 330)">
         <line x1={0} y1={-80} x2={0} y2={0} stroke="#3a3a3a" strokeWidth={6} />
         <ellipse rx={50} ry={20} fill="#6a6e70" stroke={INK} strokeWidth={2.5} />
         {[0, 120, 240].map((a) => {

@@ -10,7 +10,7 @@ export const BAZAAR = {
   road: 1560,
   shopFloor: 1440,
   counterTop: 1240,
-  base: {x: 1700, y: 1000, zoom: 0.52} as Cam,
+  base: {x: 1600, y: 1130, zoom: 0.56} as Cam,
   shopMedium: {x: 1500, y: 1180, zoom: 1.0} as Cam,
 };
 

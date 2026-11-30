@@ -16,7 +16,7 @@ export const STALL = {
   stoveX: 1390,
   kettleX: [1255, 1390, 1515],
   jarX: 720,
-  base: {x: 2300, y: 1150, zoom: 0.42} as Cam,
+  base: {x: 2150, y: 1230, zoom: 0.46} as Cam,
   medium: {x: 1060, y: 1210, zoom: 1.0} as Cam,
   counterClose: {x: 1180, y: 1180, zoom: 1.9} as Cam,
 };
@@ -72,7 +72,7 @@ const FarTown: React.FC<{tod: string}> = ({tod}) => {
   );
 };
 
-const StallStructure: React.FC<{tod: string; frame: number; shutter: number}> = ({tod, frame, shutter}) => {
+const StallStructure: React.FC<{tod: string; frame: number; shutter: number; inside?: React.ReactNode}> = ({tod, frame, shutter, inside}) => {
   const night = tod === 'dawn4' || tod === 'night';
   return (
     <g>
@@ -146,6 +146,7 @@ const StallStructure: React.FC<{tod: string; frame: number; shutter: number}> = 
           ))}
         </g>
       ))}
+      {inside}
       {/* stove on counter-side shelf */}
       <Stove x={STALL.stoveX} y={STALL.counterTop + 2} s={0.8} glow={night ? 1 : 0.75} />
       {/* counter */}
@@ -230,8 +231,7 @@ export const TeaStallSet: React.FC<SetProps & {shutter?: number; bus?: {x: numbe
           <LocalBus x={2700} y={1600} s={0.82} scheme={1} route="ঢাকা" />
           <LocalBus x={4950} y={1620} s={0.8} scheme={2} flip route="লোকাল" />
           <Rickshaw x={-200} y={1600} s={0.75} seed={1} hood="#7a2f2b" />
-          {actorsBack}
-          <StallStructure tod={tod} frame={frame} shutter={shutter} />
+          <StallStructure tod={tod} frame={frame} shutter={shutter} inside={actorsBack} />
           <Bench x0={STALL.benchX[0]} x1={STALL.benchX[1]} ground={STALL.ground} seat={STALL.benchSeat} />
           {actors}
           {bus ? <LocalBus x={bus.x} y={2240} s={0.95} scheme={bus.scheme ?? 0} frame={frame} speed={bus.speed ?? 30} /> : null}
@@ -241,12 +241,14 @@ export const TeaStallSet: React.FC<SetProps & {shutter?: number; bus?: {x: numbe
         <Layer cam={cam} base={base} depth={1.3}>
           {/* bus stand shelter at right foreground */}
           <g>
-            <rect x={4380} y={760} width={40} height={1900} fill="#5d6a70" stroke={INK} strokeWidth={3} />
-            <rect x={5300} y={760} width={40} height={1900} fill="#5d6a70" stroke={INK} strokeWidth={3} />
-            <CorrugatedTin x={4250} y={680} w={1250} h={110} color="#2f6d6a" ridge={18} seed={9} rust={0.5} horizontal />
-            <rect x={4250} y={680} width={1250} height={110} fill="none" stroke={INK} strokeWidth={3} />
-            <SignBoard x={4470} y={800} w={760} h={120} text="বাসস্ট্যান্ড" bg="#1f5e3a" size={64} />
-            <WoodPlanks x={4430} y={1960} w={860} h={40} color="#6a5a48" plank={20} seed={4} />
+            <rect x={3560} y={1000} width={40} height={1500} fill="#5d6a70" stroke={INK} strokeWidth={3} />
+            <rect x={4380} y={1000} width={40} height={1500} fill="#5d6a70" stroke={INK} strokeWidth={3} />
+            <CorrugatedTin x={3440} y={920} w={1100} h={100} color="#2f6d6a" ridge={18} seed={9} rust={0.5} horizontal />
+            <rect x={3440} y={920} width={1100} height={100} fill="none" stroke={INK} strokeWidth={3} />
+            <SignBoard x={3700} y={1030} w={560} h={100} text="বাসস্ট্যান্ড" bg="#1f5e3a" size={54} />
+            <WoodPlanks x={3600} y={2050} w={780} h={36} color="#6a5a48" plank={18} seed={4} />
+            <rect x={3640} y={2086} width={18} height={150} fill="#4a4038" />
+            <rect x={4320} y={2086} width={18} height={150} fill="#4a4038" />
           </g>
           {fg}
         </Layer>
