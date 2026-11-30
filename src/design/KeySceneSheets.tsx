@@ -2,7 +2,7 @@ import React from 'react';
 import {Sheet} from './Sheet';
 import {INK, FONT_BN} from './tokens';
 import {Panel, SafeGuides, fig, stallGlows, classSeated, BoardSum, KIDS, SEAT_POSE, Glow} from './EnvironmentSheets';
-import {RegisterInsert, LedgerInsert, EssayInsert, TeaTray, FloorInsert} from './Inserts';
+import {RegisterInsert, LedgerInsert, EssayInsert, TeaTray, FloorInsert, BlisterInsert} from './Inserts';
 import {toScreen} from '../env/Grade';
 import {Cam, CHAR_SCALE} from '../env/Stage';
 import {TeaStallSet, STALL} from '../env/sets/TeaStall';
@@ -124,10 +124,7 @@ const NarratorDesk: React.FC<{open?: boolean; text?: string}> = ({open = true, t
         ) : null}
       </g>
     ) : null}
-    {/* narrator = faceless POV: only a sleeve + hand at the desk edge */}
-    <path d={`M${BENCH.narratorX - 120},${BENCH.deskTop + 60} Q${BENCH.narratorX - 70},${BENCH.deskTop + 6} ${BENCH.narratorX - 30},${BENCH.deskTop + 2} L${BENCH.narratorX - 18},${BENCH.deskTop + 14} Q${BENCH.narratorX - 60},${BENCH.deskTop + 30} ${BENCH.narratorX - 90},${BENCH.deskTop + 80}Z`} fill="#e2e5e8" stroke={INK} strokeWidth={2} />
-    <path d={`M${BENCH.narratorX - 34},${BENCH.deskTop + 4} l14,12`} stroke="#b9bec4" strokeWidth={4} />
-    <ellipse cx={BENCH.narratorX - 24} cy={BENCH.deskTop + 6} rx={12} ry={8} fill="#a8714a" stroke={INK} strokeWidth={1.5} />
+    {/* narrator = faceless POV camera: in reverse shots the seat next to Mithu stays empty — only the open copybook */}
   </g>
 );
 const mithuSeated = (o: Partial<React.ComponentProps<typeof Character>> = {}) => (
@@ -239,7 +236,7 @@ export const KS02: React.FC = () => (
         seated={[
           ...kidsNoTeacher(true, 'k3'),
           standAt(CLASS_SIR, 0.6, 8.5, {turn: 60, pose: palm, expr: 'angry', mouth: 'OPEN_A_AA'}),
-          standAt(MITHU, 3.25, 8.1, {outfit: 'school', turn: -70, pose: POSES.headDown, expr: 'ashamed'}),
+          standAt(MITHU, 3.55, 7.95, {outfit: 'school', turn: -70, pose: POSES.headDown, expr: 'ashamed'}),
         ]}
       />
     </Frame>
@@ -254,7 +251,7 @@ export const KS02: React.FC = () => (
         place: 'মিঠু ডান-তৃতীয়াংশে, চোখ ডেস্কে; স্যার অফ-স্ক্রিন বামে (eyeline বামে)',
         action: 'মিঠু মাথা নিচু, কিছু বলে না; পেছনের সারি তাকিয়ে থাকে',
         props: 'নীল কলম বুকপকেটে · হলুদ চায়ের দাগ পকেটের পাশে',
-        layers: 'FG narrator-এর হাত · MG মিঠু+ডেস্ক · BG পেছনের সারি, জানালা',
+        layers: 'FG narrator-এর খোলা খাতা (POV, আসন খালি) · MG মিঠু+ডেস্ক · BG পেছনের সারি, জানালা',
         camera: 'locked → ধীর tilt দাগের দিকে (insert prelap)',
         emotion: 'লজ্জা, কিন্তু চোখে ক্লান্তি — দর্শক প্রশ্ন করুক',
         cue: 'narration চলতে থাকে — মিঠুর কোনো সংলাপ নেই (SH05 পুরো অংশ)',
@@ -303,10 +300,10 @@ export const KS03: React.FC = () => (
       tod="morning"
       meta={{
         size: 'Medium 50mm · reverse · মিঠুর বেঞ্চ',
-        place: 'মিঠু ডান-মাঝে, দৃষ্টি স্ক্রিন-বামে (স্যার); narrator-এর হাত বামে',
+        place: 'মিঠু ডান-মাঝে, দৃষ্টি স্ক্রিন-বামে (স্যার); narrator-এর খোলা খাতা বামে (POV — কেউ বসে নেই)',
         action: 'বন্ধ গণিত খাতা; মিঠু মাথা তুলে শান্তভাবে উত্তর দেয়',
         props: 'গণিত খাতা (নীল, বন্ধ) · narrator-এর খোলা খাতা',
-        layers: 'FG narrator-এর হাত · MG মিঠু+ডেস্ক · BG বিস্মিত পেছনের সারি',
+        layers: 'FG narrator-এর খোলা খাতা (POV, আসন খালি) · MG মিঠু+ডেস্ক · BG বিস্মিত পেছনের সারি',
         camera: 'locked; “দোকানে হিসাব করি” লাইনে ধীর push',
         emotion: 'বিস্ময় → কৌতূহল',
         cue: 'মিঠু: “সাতশ পঞ্চাশ টাকা।” · “দোকানে হিসাব করি স্যার।”',
@@ -371,7 +368,7 @@ export const KS05: React.FC = () => (
       title="ভোর ৪টার আগে ঘুম ভাঙা"
       shots={[16, 16]}
       tod="dawn4"
-      glows={[{x: 980, y: 930, r: 760, strength: 1}]}
+      glows={[{x: 880, y: 600, r: 700, strength: 1}]}
       meta={{
         size: 'Medium-wide 35mm · ঘরের ভেতর, নিচু অ্যাঙ্গেল',
         place: 'মিঠু মাদুরের পাশে বামে; রেহানা ট্রাঙ্কের কাছে হারিকেন জ্বালান',
@@ -465,10 +462,10 @@ export const KS07: React.FC = () => (
       tod="morning"
       meta={{
         size: 'Medium 50mm · reverse · মিঠুর বেঞ্চ',
-        place: 'মিঠু ডান-মাঝে, দৃষ্টি খাতায়; narrator-এর খাতা ও হাত বামে',
+        place: 'মিঠু ডান-মাঝে, দৃষ্টি খাতায়; narrator-এর খোলা খাতা বামে (POV)',
         action: 'অন্যরা লিখছে; মিঠুর কলম থেমে থাকে, তারপর ধীরে লেখে',
         props: 'রচনা খাতা · নীল কলম · narrator-এর খাতায় “ইঞ্জিনিয়ার”',
-        layers: 'FG narrator-এর হাত · MG মিঠু · BG লেখায় ব্যস্ত সারি',
+        layers: 'FG narrator-এর খোলা খাতা (POV, আসন খালি) · MG মিঠু · BG লেখায় ব্যস্ত সারি',
         camera: 'locked → ধীর push মিঠুর মুখে',
         emotion: 'দ্বিধা, ভেতরের ভার',
         cue: 'POV: “কি রে? লিখতেছিস না কেন?” · মিঠু: “লিখতেছি।”',
@@ -555,7 +552,7 @@ export const KS09: React.FC = () => (
       tod="rain"
       meta={{
         size: 'Medium 50mm · reverse · locked',
-        place: 'মিঠুর জায়গা খালি (ডান-মাঝে); narrator-এর হাত বামে; জানালায় বৃষ্টি',
+        place: 'মিঠুর জায়গা খালি (ডান-মাঝে); narrator-এর খোলা খাতা বামে (POV — কেউ বসে নেই); জানালায় বৃষ্টি',
         action: 'স্থির ফ্রেমে শুধু বৃষ্টি ও পেছনের ছাত্রদের নড়াচড়া; সময় গড়ায়',
         props: 'খালি বেঞ্চ · narrator-এর খাতা · জানালার গ্রিল',
         layers: 'FG ডেস্ক · MG খালি জায়গা · BG বৃষ্টি-জানালা, সারি',
@@ -574,18 +571,18 @@ export const KS09: React.FC = () => (
       shots={[46, 47]}
       tod="rain"
       meta={{
-        size: 'MCU 70mm · narrator POV, সামান্য নিচ থেকে',
-        place: 'মিঠু ফ্রেমের মাঝে, দোকানের ভেতর; ডান হাত সামনে খোলা',
+        size: 'Insert 85mm · narrator POV (আগে মিঠুর MCU, তারপর এই হাত)',
+        place: 'ডান হাতের তালু ক্যামেরার দিকে, ফ্রেমের মাঝে; পেছনে ভেজা কাউন্টার',
         action: 'হাত দেখায়, তারপর গুটিয়ে নেয়; চোখ এড়ায়',
         props: 'ফোসকা — ডান তর্জনী ও মধ্যমা (continuity lock)',
-        layers: 'FG হাত · MG মিঠু · BG ভেজা দোকান, বৃষ্টি',
+        layers: 'FG হালকা বৃষ্টি · MG হাত · BG ভেজা কাউন্টার, ইট (soft)',
         camera: 'হাতে ধীর push (evidence beat)',
         emotion: 'কষ্ট লুকানো; narrator-এর উপলব্ধি শুরু',
         cue: 'POV: “ডাক্তার দেখাইছোস?” · মিঠু: “ওষুধ কিনছি। এখন ঠিক আছে।”',
-        lips: 'মিঠু (D25)',
+        lips: 'insert-এ নেই; D25 মিঠুর MCU-তে (SH47)',
       }}
     >
-      <TeaStallSet uid="k18" cam={{x: 1130, y: 1170, zoom: 2.5}} tod="rain" frame={30} rain actorsBack={fig(MITHU, 1130, STALL.platform, {outfit: 'shop', turn: -5, pose: showPalm, expr: 'tired', blisters: true, mouth: 'MID_E'})} />
+      <BlisterInsert />
     </Frame>
   </KS>
 );
@@ -811,7 +808,9 @@ export const KS14: React.FC = () => (
       }}
     >
       <FloorInsert wet={0.2}>
-        <SandalPair x={470} y={900} s={3.2} rot={-8} />
+        <g transform="translate(470 960) scale(1 0.42)">
+          <SandalPair x={0} y={0} s={3.0} rot={-8} />
+        </g>
         <Character def={REHANA} x={1150} y={1010} scale={7.5} turn={20} pose={POSES.stand} newSandals shadow={false} />
       </FloorInsert>
     </Frame>
@@ -831,7 +830,7 @@ export const KS15: React.FC = () => (
         place: 'মিঠু নিজের বেঞ্চে দাঁড়িয়ে, দৃষ্টি স্ক্রিন-বামে (স্যার ও দরজায় সুমন অফ-স্ক্রিন)',
         action: 'মিঠু দাঁড়িয়ে নরম কিন্তু দৃঢ় কথা; স্যার থেমে সুমনের দিকে ফেরেন',
         props: 'ব্যাগ (সুমন) · হাজিরা খাতা টেবিলে',
-        layers: 'FG narrator-এর হাত · MG মিঠু+ডেস্ক · BG বিস্মিত পেছনের সারি, জানালা',
+        layers: 'FG narrator-এর খোলা খাতা (POV, আসন খালি) · MG মিঠু+ডেস্ক · BG বিস্মিত পেছনের সারি, জানালা',
         camera: 'SH91 দরজার wide (K03 framing) → এই reverse; D58-এ ধীর push',
         emotion: 'সহমর্মিতার উত্তরাধিকার',
         cue: 'মিঠু: “স্যার, আগে জিজ্ঞাসা করেন, ওর সকালটা কেমন কাটে।”',
