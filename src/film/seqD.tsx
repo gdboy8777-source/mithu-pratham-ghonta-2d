@@ -48,7 +48,7 @@ const Resolution: React.FC<{c: {g: number; f: number; dur: number; t: number}; c
         {mithu === false ? null : <Actor def={MITHU} outfit="school" x={1000} y={STALL.benchSeat + 12} anchor="hip" pose={writeSit} turn={35} shadow={false} expr="happy" holdL={<Book kind="personal" s={0.4} y={-10} />} {...mithu} />}
         {customers ? (
           <>
-            <Actor def={CUSTOMER_A} x={1640} y={STALL.ground} turn={-60} pose={{...POSES.standRelaxed, armR: {out: 10, fwd: 60, elbow: 90, hand: 'hold', front: true}}} holdR={<TeaCup s={0.5} y={6} />} talk={false} />
+            <Actor def={CUSTOMER_A} x={1640} y={STALL.ground} turn={-60} pose={{...POSES.standRelaxed, armR: {out: 10, fwd: 60, elbow: 90, hand: 'hold', front: true}}} holdR={<TeaCup s={0.8} y={6} />} talk={false} />
             <Actor def={CUSTOMER_B} x={1820} y={STALL.ground + 10} turn={-70} pose={POSES.standRelaxed} talk={false} />
           </>
         ) : null}

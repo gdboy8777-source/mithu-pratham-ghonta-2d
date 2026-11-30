@@ -242,7 +242,7 @@ export const SEQ_A: ShotDef[] = [
           }
           front={
             <>
-              <Actor def={CUSTOMER_A} x={760} y={STALL.benchSeat + 12} anchor="hip" pose={{...POSES.sit, armR: {out: 10, fwd: 60, elbow: 90, hand: 'hold', front: true}}} holdR={<TeaCup s={0.5} y={6} />} turn={60} shadow={false} />
+              <Actor def={CUSTOMER_A} x={760} y={STALL.benchSeat + 12} anchor="hip" pose={{...POSES.sit, armR: {out: 10, fwd: 60, elbow: 90, hand: 'hold', front: true}}} holdR={<TeaCup s={0.8} y={6} />} turn={60} shadow={false} />
               <Actor def={CUSTOMER_B} x={1450} y={STALL.ground} turn={-50} pose={POSES.standRelaxed} />
               {/* M15: the bus stand is busy — passers-by on the pavement */}
               <Students c={c} ground={STALL.ground + 40} n={4} x0={600} x1={4200} seed={31} />
@@ -276,8 +276,8 @@ export const SEQ_A: ShotDef[] = [
         cam={push({x: 1000, y: 1250, zoom: 1.35}, 0.08, c.f, c.dur)}
         back={
           <>
-            <Actor def={REHANA} x={920} y={STALL.platform} turn={10} pose={POSES.holdFront} holdR={<TeaCup s={0.5} y={8} />} expr={exprAt([[0, 'tired'], [c.dur * 0.5, 'gentle']], c.f)} />
-            <Actor def={MITHU} outfit="shop" x={1200} y={STALL.platform} turn={-35} pose={posePath([[0, POSES.stand], [c.dur * 0.4, POSES.holdFront]], c.f)} holdR={<TeaCup s={0.5} y={8} tea="milk" />} expr="gentle" />
+            <Actor def={REHANA} x={920} y={STALL.platform} turn={10} pose={POSES.holdFront} holdR={<TeaCup s={0.8} y={8} />} expr={exprAt([[0, 'tired'], [c.dur * 0.5, 'gentle']], c.f)} />
+            <Actor def={MITHU} outfit="shop" x={1200} y={STALL.platform} turn={-35} pose={posePath([[0, POSES.stand], [c.dur * 0.4, POSES.holdFront]], c.f)} holdR={<TeaCup s={0.8} y={8} tea="milk" />} expr="gentle" />
           </>
         }
         front={<Actor def={MOU} x={760} y={STALL.benchSeat + 10} anchor="hip" pose={POSES.sit} turn={40} shadow={false} expr="happy" />}
@@ -443,7 +443,7 @@ export const SEQ_A: ShotDef[] = [
           uid="s24b"
           cam={{x: Math.max(250, x + 200), y: 1240, zoom: 0.85}}
           back={<Actor def={REHANA} x={950} y={STALL.platform} turn={-20} pose={sw(f, 50, POSES.wave, POSES.holdFront)} expr="gentle" />}
-          front={<><Students c={c} ground={STALL.ground + 50} n={3} x0={900} x1={4000} seed={44} /><Actor def={MITHU} outfit="school" x={x} y={STALL.ground + 10} turn={-75} pose={run(f * 14)} expr="determined" /></>}
+          front={<><Students c={c} ground={STALL.ground + 50} n={3} x0={900} x1={4000} seed={44} /><Actor def={MITHU} outfit="school" x={x} y={STALL.ground + 135} turn={-75} pose={run(f * 14)} expr="determined" /></>}
         />
       );
     },

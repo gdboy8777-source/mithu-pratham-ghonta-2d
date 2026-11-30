@@ -154,13 +154,13 @@ export const SEQ_B: ShotDef[] = [
     render: (c) => {
       const off = c.g - c.f;
       const cam = push({x: 980, y: 1250, zoom: 1.9}, 0.06, c.f, c.dur, 0.7, 1);
-      return <Bench c={c} uid="s35" cam={cam} back="worried" look={20} mithu={<><Actor def={CLASS_SIR} x={700} y={BENCH.floor - 4} turn={80} pose={{...sw(c.f, dA('D17') - off, POSES.holdFront, palm), headTurn: 0.3}} holdL={reg} expr={exprAt([[0, 'stern'], [dA('D18') - off, 'angry']], c.f)} />{mithuStand({def: MITHU, turn: -35, expr: 'sad'})}</>} desk={<><DeskBook /><OpenBook x={BENCH.narratorX} /></>} />;
+      return <Bench c={c} uid="s35" cam={cam} back="worried" look={20} backDrop={[2]} mithu={<><Actor def={CLASS_SIR} x={700} y={BENCH.floor - 4} turn={80} pose={{...sw(c.f, dA('D17') - off, POSES.holdFront, palm), headTurn: 0.3}} holdL={reg} expr={exprAt([[0, 'stern'], [dA('D18') - off, 'angry']], c.f)} />{mithuStand({def: MITHU, turn: -35, expr: 'sad'})}</>} desk={<><DeskBook /><OpenBook x={BENCH.narratorX} /></>} />;
     },
   },
   {
     shot: 36,
     tod: 'morning',
-    render: (c) => <Bench c={c} uid="s36" cam={push({x: 1080, y: 1180, zoom: 3.0}, 0.04, c.f, c.dur)} back="worried" look={20} mithu={<><Actor def={CLASS_SIR} x={760} y={BENCH.floor - 4} turn={55} pose={POSES.holdFront} holdL={reg} expr="stern" />{mithuStand({def: MITHU, turn: -40, expr: exprAt([[0, 'sad'], [c.dur * 0.8, 'ashamed']], c.f), pose: POSES.headDown})}</>} desk={<><DeskBook /><OpenBook x={BENCH.narratorX} /></>} />,
+    render: (c) => <Bench c={c} uid="s36" cam={push({x: 1080, y: 1180, zoom: 3.0}, 0.04, c.f, c.dur)} back="worried" look={20} backDrop={[2]} mithu={<><Actor def={CLASS_SIR} x={760} y={BENCH.floor - 4} turn={55} pose={POSES.holdFront} holdL={reg} expr="stern" />{mithuStand({def: MITHU, turn: -40, expr: exprAt([[0, 'sad'], [c.dur * 0.8, 'ashamed']], c.f), pose: POSES.headDown})}</>} desk={<><DeskBook /><OpenBook x={BENCH.narratorX} /></>} />,
   },
   {
     shot: 37,
@@ -230,7 +230,7 @@ export const SEQ_B: ShotDef[] = [
         case 4:
           return <ClassWide c={c} uid="s39d" cam={{x: 960, y: 430, zoom: 2.6}} board={<BoardSum />} />;
         default:
-          return <Stall c={c} uid="s39e" tod="afternoon" cam={{x: 1180, y: 1220, zoom: 1.7}} back={<Actor def={MITHU} outfit="school" x={1120} y={STALL.platform} turn={-30} pose={sw(lf, 30, pourAt(c.g), offer)} holdR={lf < 30 ? <Kettle s={0.55} y={-6} /> : <TeaCup s={0.5} y={6} />} expr="gentle" />} front={<Actor def={CUSTOMER_A} x={1450} y={STALL.ground} turn={-60} pose={lf > 30 ? {...POSES.standRelaxed, armR: {out: 10, fwd: 60, elbow: 30, hand: 'open', front: true}} : POSES.standRelaxed} talk={false} />} />;
+          return <Stall c={c} uid="s39e" tod="afternoon" cam={{x: 1180, y: 1220, zoom: 1.7}} back={<Actor def={MITHU} outfit="school" x={1120} y={STALL.platform} turn={-30} pose={sw(lf, 30, pourAt(c.g), offer)} holdR={lf < 30 ? <Kettle s={0.55} y={-6} /> : <TeaCup s={0.8} y={6} />} expr="gentle" />} front={<Actor def={CUSTOMER_A} x={1450} y={STALL.ground} turn={-60} pose={lf > 30 ? {...POSES.standRelaxed, armR: {out: 10, fwd: 60, elbow: 30, hand: 'open', front: true}} : POSES.standRelaxed} talk={false} />} />;
       }
     },
   },

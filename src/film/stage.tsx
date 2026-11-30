@@ -146,8 +146,11 @@ const backKid = (c: Ctx, x: number, i: number, expr: string, look: number) => {
   const pose: Pose = {...POSES.sitWrite, armR: {...POSES.sitWrite.armR, elbow: 70 + w}};
   return <Actor key={i} def={EXTRA_NOBAG[i % 6]} outfit="school" x={x} y={1335} scale={CHAR_SCALE * 0.85} anchor="hip" pose={look ? SEAT_POSE : pose} turn={[10, -5, 5, -10, 0, -15][i] + look} expr={expr} shadow={false} seed={i * 31} talk={false} />;
 };
-export const BackRow: React.FC<{c: Ctx; expr?: string; look?: number}> = ({c, expr = 'neutral', look = 0}) => (
-  <>{[330, 560, 790, 1420, 1610, 1800].map((x, i) => backKid(c, x, i, expr, look))}</>
+/** Back-row kids sit ON the three back benches (240–620, 880–1260, 1460–1840). The middle bench only seats one
+ *  kid at its left end so no head ever pokes out of Mithu's shoulder (Mithu sits at x 1150 in front of it). */
+const BACK_SEATS = [330, 530, 925, 1550, 1750];
+export const BackRow: React.FC<{c: Ctx; expr?: string; look?: number; drop?: number[]}> = ({c, expr = 'neutral', look = 0, drop = []}) => (
+  <>{BACK_SEATS.map((x, i) => (drop.includes(i) ? null : backKid(c, x, i, expr, look)))}</>
 );
 export const DeskBook: React.FC<{x?: number; color?: string}> = ({x = BENCH.mithuX + 10, color = '#2f6d9a'}) => (
   <g>
@@ -168,8 +171,8 @@ export const OpenBook: React.FC<{x: number; text?: string}> = ({x, text}) => (
 );
 export const mithuSeat = (o: AP = {}) => <Actor def={KIDS[1]} outfit="school" x={BENCH.mithuX} y={BENCH.seat} anchor="hip" pose={POSES.sitWrite} turn={-12} expr="neutral" shadow={false} {...o} />;
 export const mithuStand = (o: AP = {}) => <Actor def={KIDS[1]} outfit="school" x={BENCH.mithuX} y={BENCH.floor} pose={POSES.headDown} turn={-15} expr="ashamed" {...o} />;
-export const Bench: React.FC<{c: Ctx; cam: Cam; tod?: string; mithu?: React.ReactNode; back?: string; look?: number; desk?: React.ReactNode; uid: string; front?: React.ReactNode}> = ({c, cam, tod = 'morning', mithu, back = 'neutral', look = 0, desk, uid, front}) => (
-  <ClassroomBenchSet uid={uid} cam={cam} tod={tod} frame={c.g} rowBack={<BackRow c={c} expr={back} look={look} />} actorsBack={mithu} deskItems={desk ?? <OpenBook x={BENCH.narratorX} />} actors={front} />
+export const Bench: React.FC<{c: Ctx; cam: Cam; tod?: string; mithu?: React.ReactNode; back?: string; look?: number; desk?: React.ReactNode; uid: string; front?: React.ReactNode; backDrop?: number[]}> = ({c, cam, tod = 'morning', mithu, back = 'neutral', look = 0, desk, uid, front, backDrop}) => (
+  <ClassroomBenchSet uid={uid} cam={cam} tod={tod} frame={c.g} rowBack={<BackRow c={c} expr={back} look={look} drop={backDrop} />} actorsBack={mithu} deskItems={desk ?? <OpenBook x={BENCH.narratorX} />} actors={front} />
 );
 export {BENCH};
 
@@ -189,20 +192,31 @@ export {STALL};
 // ------------------------------------------------------------------ crowd of students walking (school exterior)
 export const Students: React.FC<{c: Ctx; ground: number; n?: number; x0?: number; x1?: number; seed?: number; umbrellas?: boolean}> = ({c, ground, n = 6, x0 = 300, x1 = 3300, seed = 1, umbrellas}) => (
   <>
-    {Array.from({length: n}).map((_, i) => {
-      const sp = 3.2 + hash(seed + i) * 1.6;
-      const start = x0 - hash(seed * 7 + i) * 900;
-      const x = Math.min(x1, start + c.f * sp);
-      const dy = -30 + hash(seed * 3 + i) * 80;
-      const moving = x < x1;
-      const pose = moving ? walk(x - start, 110 + i * 6, i % 3 === 0 ? POSES.strap : undefined) : POSES.standRelaxed;
-      return (
-        <g key={i}>
-          <Actor def={EXTRAS_BAG[i % 6]} outfit="school" x={x} y={ground + dy} turn={moving ? 80 : 40} pose={pose} expr={i % 2 ? 'happy' : 'neutral'} seed={seed * 11 + i} talk={false} />
-          {umbrellas ? <path d={`M${x - 70},${ground + dy - 360} q70,-70 140,0 Z M${x},${ground + dy - 360} l0,90`} fill={['#2f3f6a', '#7a2f2b', '#2f5e3a'][i % 3]} stroke={INK} strokeWidth={3} /> : null}
-        </g>
-      );
-    })}
+    {Array.from({length: n})
+      .map((_, i) => {
+        // evenly spread walkers (no clumps): fixed spacing + small jitter, similar speeds
+        const sp = 3.6 + hash(seed + i) * 0.7;
+        const start = x0 - i * 300 - hash(seed * 7 + i) * 120;
+        const x = Math.min(x1, start + c.f * sp);
+        const dy = (i % 2 ? 26 : -18) + hash(seed * 3 + i) * 16;
+        return {i, x, dy, start};
+      })
+      .sort((a, b) => a.dy - b.dy)
+      .map(({i, x, dy, start}) => {
+        const moving = x < x1;
+        const base = moving ? walk(x - start, 110 + i * 6, i % 3 === 0 && !umbrellas ? POSES.strap : undefined) : POSES.standRelaxed;
+        // umbrella held properly in the right hand (shaft from the fist, canopy above the head)
+        const pose: Pose = umbrellas ? {...base, armR: {out: 12, fwd: 55, elbow: 100, hand: 'hold', front: true}} : base;
+        const col = ['#2f3f6a', '#7a2f2b', '#2f5e3a'][i % 3];
+        const umb = umbrellas ? (
+          <g>
+            <line x1={0} y1={30} x2={0} y2={-360} stroke="#3a2a20" strokeWidth={7} />
+            <path d="M0,30 q0,22 -16,22" stroke="#3a2a20" strokeWidth={7} fill="none" />
+            <path d="M-210,-330 Q0,-520 210,-330 Q160,-350 105,-330 Q52,-352 0,-330 Q-52,-352 -105,-330 Q-160,-350 -210,-330Z" fill={col} stroke={INK} strokeWidth={5} />
+          </g>
+        ) : undefined;
+        return <Actor key={i} def={EXTRAS_BAG[i % 6]} outfit="school" x={x} y={ground + dy} turn={moving ? 80 : 40} pose={pose} holdR={umb} expr={i % 2 ? 'happy' : 'neutral'} seed={seed * 11 + i} talk={false} />;
+      })}
   </>
 );
 
@@ -266,7 +280,7 @@ export const StallCrowd: React.FC<{c: Ctx; n?: number; arrive?: number[]; call?:
       const callPose: Partial<Pose> = calling ? {armR: {out: 30, fwd: 70, elbow: 50 + 20 * Math.max(0, osc(c.g, 14, k)), hand: 'open', front: true}} : {};
       if (s.sit) {
         const pose: Pose = {...POSES.sit, armR: {out: 10, fwd: 60, elbow: 70 + 30 * sip, hand: 'hold', front: true}, ...callPose};
-        return <Actor key={k} def={def} x={s.x} y={STALL.benchSeat + 12} anchor="hip" pose={pose} turn={s.turn} holdR={s.cup && !calling ? <TeaCup s={0.5} y={6} /> : undefined} shadow={false} expr={calling ? 'happy' : 'neutral'} seed={k * 17} talk={false} />;
+        return <Actor key={k} def={def} x={s.x} y={STALL.benchSeat + 12} anchor="hip" pose={pose} turn={s.turn} holdR={s.cup && !calling ? <TeaCup s={0.8} y={6} /> : undefined} shadow={false} expr={calling ? 'happy' : 'neutral'} seed={k * 17} talk={false} />;
       }
       const at = arrive[k] ?? -1;
       if (c.f < at) return null;
@@ -275,7 +289,7 @@ export const StallCrowd: React.FC<{c: Ctx; n?: number; arrive?: number[]; call?:
       const x = s.x + dir * 420 * (1 - t);
       const moving = t < 1;
       const pose: Pose = moving ? walk(c.f * 4, 110) : {...POSES.standRelaxed, armR: {out: 10, fwd: 55, elbow: 60 + 30 * sip, hand: 'hold', front: true}, ...callPose};
-      return <Actor key={k} def={def} x={x} y={STALL.ground + (k % 2) * 14} pose={pose} turn={moving ? -dir * 80 : s.turn} holdR={s.cup && !moving && !calling ? <TeaCup s={0.5} y={8} /> : undefined} expr={calling ? 'happy' : 'neutral'} seed={k * 17} talk={false} />;
+      return <Actor key={k} def={def} x={x} y={STALL.ground + (k % 2) * 14} pose={pose} turn={moving ? -dir * 80 : s.turn} holdR={s.cup && !moving && !calling ? <TeaCup s={0.8} y={8} /> : undefined} expr={calling ? 'happy' : 'neutral'} seed={k * 17} talk={false} />;
     })}
   </>
 );
