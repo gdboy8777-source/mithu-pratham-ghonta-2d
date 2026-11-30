@@ -11,7 +11,7 @@
 | Visual research | `research/visual_research.md`, `research/reference_sources.md` | Git (URLs only) | — | ✅ |
 | Character designs (APPROVED 2026-11-30) | `approvals/character_designs/` (CD01–CD17, PDF, APPROVAL.md) | Git (stills run 46501276204) | — | ✅ commit 347cb58 |
 | Environment designs (APPROVED 2026-11-30) | `approvals/environment_designs/` (ED01–ED14, PDF, APPROVAL.md) | Git (stills run 46506547823) | — | ✅ commit bd5ba38 |
-| Key-scene board (awaiting approval) | `approvals/key_scenes/` (KS01–KS15, PDF, README) + `production/shot_times.json` | Git (stills run 46510924003) | — | ✅ commit d3918fe |
+| Key-scene board (APPROVED 2026-11-30) | `approvals/key_scenes/` (KS01–KS15, PDF, README) + `production/shot_times.json` | Git (stills run 46510924003) | — | ✅ commit d3918fe |
 | Key-scene board | `approvals/key_scenes/` | Git | — | pending |
 | Final MP4 | GitHub Release asset | Release | — | pending |
 

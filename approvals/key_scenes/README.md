@@ -1,6 +1,6 @@
 # Key-scene board — approval gate (Stage 6)
 
-Status: **AWAITING APPROVAL**
+Status: **APPROVED 2026-11-30** (see APPROVAL.md)
 
 Rendered remotely by GitHub Actions ("Design stills" workflow, run 46510924003, committed as d3918fe) from `src/design/KeySceneSheets.tsx`.
 

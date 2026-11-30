@@ -7,9 +7,9 @@
 | 3 | Bilingual (Bengali → English), one-subject-at-a-time visual research | ✅ done (`research/`) |
 | 4 | Character design pack → **user approval gate** | ✅ APPROVED 2026-11-30 (run [https://github.com/gdboy8777-source/mithu-pratham-ghonta-2d/actions/runs/46501276204](https://github.com/gdboy8777-source/mithu-pratham-ghonta-2d/actions/runs/46501276204), commit 347cb58) |
 | 5 | Environment design pack → **user approval gate** | ✅ APPROVED 2026-11-30 (run 46506547823, commit bd5ba38) |
-| 6 | Key-scene board → **user approval gate** | ⏳ awaiting approval (KS01–KS15, run 46510924003, commit d3918fe) |
+| 6 | Key-scene board → **user approval gate** | ✅ APPROVED 2026-11-30 (KS01–KS15, run 46510924003, commit d3918fe) |
 | 7 | Remotion project and remote render workflows | ⏳ (repo + backup done) |
-| 8 | Animation production (audio-locked shots, lip-sync on dialogue only) | blocked by gates 4–6 |
+| 8 | Animation production (audio-locked shots, lip-sync on dialogue only) | ⏳ in progress (gates 4–6 passed) |
 | 9 | Technical implementation / deterministic timing | blocked |
 | 10 | Remote QA: stills, contact sheets, motion clips, ffprobe | blocked |
 | 11 | Release: tag, GitHub Release with MP4, handover | blocked |
