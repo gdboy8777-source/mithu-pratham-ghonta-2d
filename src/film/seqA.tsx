@@ -1,9 +1,9 @@
 // SEQ 01–04 · shots 1–27 (0:00 – 2:59.8). Staging follows the approved key-scene board.
 import React from 'react';
 import {ShotDef, Actor, exprAt, keyAt} from './core';
-import {seg, camMove, camPath, push, posePath, walkTo, osc, lin, run, lerp, mixPose, sw} from './anim';
+import {seg, camMove, camPath, push, posePath, walkTo, osc, lin, run, lerp, mixPose, sw, mcu, nod} from './anim';
 import {sA, dA, dB, shotSents} from './timing';
-import {StallCrowd, Chalk, homeGlow, Zm, pick, inClass, ClassWide, Bench, BENCH, mithuSeat, mithuStand, DeskBook, OpenBook, Stall, STALL, cupRow, Students, TypeOverlay} from './stage';
+import {StallCrowd, Chalk, homeGlow, Zm, pick, inClass, ClassWide, Bench, BENCH, mithuSeat, mithuStand, DeskBook, OpenBook, Stall, STALL, cupRow, Students, TypeOverlay, classMCU} from './stage';
 import {RegisterInsert} from '../design/Inserts';
 import {ClockInsert, StoveInsert, MilkInsert, JarInsert, CreditInsert} from './inserts2';
 import {FatherPhotoInsert, KalshiInsert, WashCupInsert} from './inserts3';
@@ -68,7 +68,7 @@ export const SEQ_A: ShotDef[] = [
     tod: 'neutral',
     render: (c) => (
       <Zm z={1 + 0.03 * seg(c.f, 0, c.dur)} cx={1180} cy={560}>
-        <RegisterInsert ink="late" progress={seg(c.f, c.dur * 0.15, c.dur * 0.7)} hand={c.f < c.dur * 0.85} />
+        <RegisterInsert ink="late" progress={seg(c.f, c.dur * 0.15, c.dur * 0.7)} handOut={seg(c.f, c.dur * 0.74, c.dur * 0.74 + 12)} />
       </Zm>
     ),
   },
@@ -92,7 +92,9 @@ export const SEQ_A: ShotDef[] = [
       const d1 = dA('D01') - (c.g - c.f);
       const mx = keyAt([[0, 4.2], [d1 - 25, 3.55]], c.f);
       const walking = c.f < d1 - 25;
-      const cam = push({x: 1160, y: 500, zoom: 2.1}, 0.16, c.f, c.dur);
+      const d1b = dB('D01') - (c.g - c.f);
+      // M1: wide → sir MCU for D01 → back to the wide for Mithu's reaction
+      const cam = c.f >= d1 - 3 && c.f < d1b + 6 ? classMCU(0.6, 8.5, 168, {lead: -0.14}) : push({x: 1160, y: 500, zoom: 2.1}, 0.16, c.f, c.dur);
       const sirE = exprAt([[0, 'stern'], [d1, 'angry']], c.f);
       return (
         <ClassWide
@@ -168,7 +170,10 @@ export const SEQ_A: ShotDef[] = [
     tod: 'morning',
     render: (c) => {
       const d = dA('D02') - (c.g - c.f);
-      const cam = camPath([[0, {x: 960, y: 430, zoom: 2.2}], [d + 40, {x: 960, y: 430, zoom: 2.3}], [c.dur, {x: 960, y: 560, zoom: 1.15}]], c.f);
+      const db = dB('D02') - (c.g - c.f);
+      // M1: sir MCU (board on the left of frame) for D02, then ease out to the class wide
+      const m2 = classMCU(1.25, 8.6, 168, {span: 0.85, lead: 0.16});
+      const cam = c.f < d - 3 ? {x: 960, y: 430, zoom: 2.2} : c.f < db + 6 ? m2 : camMove(m2, {x: 960, y: 560, zoom: 1.15}, c.f, db + 6, c.dur);
       const turn = keyAt([[0, -150], [d - 10, -150], [d + 14, 30]], c.f);
       return <ClassWide c={c} uid="s8" cam={cam} board={<Chalk k="sum" />} extra={[inClass(CLASS_SIR, 1.25, 8.6, {turn, pose: sw(c.f, d, pointBoard, palm), expr: 'neutral'})]} />;
     },

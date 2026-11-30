@@ -39,7 +39,7 @@ export const PaperPage: React.FC<{x: number; y: number; w: number; h: number; ro
 export const DeskTop: React.FC<{color?: string}> = ({color = '#7f5532'}) => <WoodPlanks x={0} y={0} w={1920} h={1080} color={color} plank={120} seed={11} wear={0.7} />;
 
 /** Attendance register close-up. `ink`: 'late' = red দেরি being written; 'present' = black উপস্থিত. */
-export const RegisterInsert: React.FC<{ink: 'late' | 'present' | 'absent' | 'regular'; progress?: number; hand?: boolean}> = ({ink: mode, progress = 1, hand = true}) => {
+export const RegisterInsert: React.FC<{ink: 'late' | 'present' | 'absent' | 'regular'; progress?: number; hand?: boolean; handOut?: number}> = ({ink: mode, progress = 1, hand = true, handOut = 0}) => {
   const ink: 'late' | 'present' = mode === 'late' || mode === 'absent' ? 'late' : 'present';
   const rows = 9;
   const mithuRow = 4;
@@ -109,7 +109,7 @@ export const RegisterInsert: React.FC<{ink: 'late' | 'present' | 'absent' | 'reg
         <rect x={300} y={y0 + mithuRow * 72} width={1320} height={72} fill={ink === 'late' ? '#f6d9d4' : '#e4ecd9'} opacity={0.35} />
       </PaperPage>
       {/* teacher's hand with pen at the new entry */}
-      {hand && mode !== 'absent' && mode !== 'regular' ? <g transform={`translate(${x0 + (ink === 'late' ? 5 : 6) * cw + cw * (0.3 + 0.6 * progress)} ${y0 + mithuRow * 72 + 40})`}>
+      {hand && handOut < 1 && mode !== 'absent' && mode !== 'regular' ? <g transform={`translate(${x0 + (ink === 'late' ? 5 : 6) * cw + cw * (0.3 + 0.6 * progress) + handOut * handOut * 700} ${y0 + mithuRow * 72 + 40 + handOut * handOut * 520})`}>
         <g transform="rotate(-35)">
           <InkPen x={0} y={-60} s={2.2} color={ink === 'late' ? PALETTE.redInk : '#222'} />
         </g>

@@ -122,3 +122,13 @@ export const osc = (g: number, period: number, seed = 0) => Math.sin(((g + seed 
 
 /** M6: switch from pose `a` to pose `b` around frame `t` with an eased ~10-frame blend (no 1-frame snaps). */
 export const sw = (f: number, t: number, a: Pose, b: Pose, d = 10): Pose => mixPose(a, b, seg(f, t - d / 2, t + d / 2));
+
+/** M1: medium close-up framing for a standing character (feet at footY, world units).
+ *  span = frame height as a fraction of body height; lead = subject offset from centre as a fraction of frame width (+ = right). */
+export const mcu = (x: number, footY: number, heightCm: number, o: {scale?: number; span?: number; lead?: number; up?: number} = {}): Cam => {
+  const h = heightCm * 4 * (o.scale ?? 0.62);
+  const Hf = (o.span ?? 0.62) * h;
+  return {x: x - (o.lead ?? 0) * Hf * (16 / 9), y: footY - h + 0.42 * Hf - (o.up ?? 0) * h, zoom: 1080 / Hf};
+};
+/** A short double head-nod starting at t0 (returns a headNod amount). */
+export const nod = (f: number, t0: number, amt = 0.25) => (f >= t0 && f < t0 + 36 ? amt * Math.abs(Math.sin(((f - t0) / 18) * Math.PI)) : 0);

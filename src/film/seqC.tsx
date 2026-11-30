@@ -1,13 +1,13 @@
 // SEQ 08–11 · shots 57–80 (7:34.2 – 11:17.1). Staging follows KS11–KS13.
 import React from 'react';
 import {ShotDef, Actor, exprAt, keyAt} from './core';
-import {seg, camMove, camPath, push, posePath, walkTo, walk, osc, mixPose, sw} from './anim';
+import {seg, camMove, camPath, push, posePath, walkTo, walk, osc, mixPose, sw, mcu, nod} from './anim';
 import {dA, dB, sA} from './timing';
 import {WageLedgerInsert, BookGeoInsert} from './inserts3';
 import {TRADER, DRIVER_2} from '../characters/extras';
 import {CharacterDef} from '../characters/types';
 import {GeometryBox} from '../props/Props';
-import {Chalk, Zm, pick, inClass, ClassWide, Bench, BENCH, mithuSeat, DeskBook, OpenBook, Stall, STALL, Students, homeGlow} from './stage';
+import {Chalk, Zm, pick, inClass, ClassWide, Bench, BENCH, mithuSeat, DeskBook, OpenBook, Stall, STALL, Students, homeGlow, classMCU} from './stage';
 import {RegisterInsert} from '../design/Inserts';
 import {TwoHandsInsert, GlassesInsert, SpoonInsert, ScheduleInsert, MoneyInsert, KitInsert, BookLedgerInsert, ClockInsert} from './inserts2';
 import {SchoolExteriorSet, SCHOOL} from '../env/sets/SchoolExterior';
@@ -313,8 +313,9 @@ export const SEQ_C: ShotDef[] = [
     render: (c) => {
       const off = c.g - c.f;
       const end = dB('D42') - off + 8;
-      if (c.f < end) return <Common c={c} uid="s73" layout="k24" cam={{x: 1280, y: 1100, zoom: 2.4}} hashem={{turn: 60, pose: palm, expr: 'gentle'}} naim={{pose: POSES.standRelaxed}} />;
-      return <Common c={c} uid="s73b" layout="k24" cam={{x: 1560, y: 1080, zoom: 3.4}} rehana={{expr: 'sad', pose: POSES.stand}} />;
+      // M2: Hashem MCU while he speaks D42 → reaction two-shot of Naim and Rehana
+      if (c.f < end) return <Common c={c} uid="s73" layout="k24" cam={push(mcu(1200, MEETING.floor - 30, 163, {scale: CHAR_SCALE * 0.95, lead: -0.14}), 0.04, c.f, end)} hashem={{turn: 60, pose: palm, expr: 'gentle'}} naim={{pose: POSES.standRelaxed}} />;
+      return <Common c={c} uid="s73b" layout="k24" cam={{x: 1470, y: 1180, zoom: 2.5}} naim={{turn: 40, expr: 'gentle'}} rehana={{turn: -30, expr: 'sad', pose: POSES.stand}} />;
     },
   },
   {
@@ -323,8 +324,25 @@ export const SEQ_C: ShotDef[] = [
     render: (c) => {
       const off = c.g - c.f;
       const d45 = dA('D45') - off;
-      const cam = c.f < d45 ? {x: 1650, y: 1250, zoom: 1.7} : push({x: 1700, y: 1180, zoom: 2.1}, 0.1, c.f - d45, c.dur - d45);
-      return <Common c={c} uid="s74" layout="k24" cam={cam} rehana={{expr: exprAt([[0, 'worried'], [d45 + 40, 'gentle']], c.f), pose: sw(c.f, d45, POSES.headDown, POSES.stand)}} mithu={{expr: exprAt([[0, 'neutral'], [d45, 'determined']], c.f)}} />;
+      const d43b = dB('D43') - off;
+      const d44a = dA('D44') - off;
+      const d44b = dB('D44') - off;
+      // M3: Rehana MCU (turned to Mithu) → Mithu MCU with a nod → Rehana MCU (D44) → two-shot for D45
+      const rC = mcu(1560, MEETING.floor + 60, 152, {lead: -0.13});
+      const mC = mcu(1800, MEETING.floor + 60, 142, {lead: 0.13});
+      const two = push({x: 1690, y: 1200, zoom: 2.0}, 0.1, c.f - (d44b + 10), c.dur - (d44b + 10));
+      const cam = c.f < d43b + 12 ? push(rC, 0.03, c.f, d43b + 12) : c.f < d44a - 6 ? mC : c.f < d44b + 10 ? rC : two;
+      const n1 = nod(c.f, d43b + 40);
+      return (
+        <Common
+          c={c}
+          uid="s74"
+          layout="k24"
+          cam={cam}
+          rehana={{turn: 60, expr: exprAt([[0, 'worried'], [d45 + 40, 'gentle']], c.f), pose: {...POSES.stand, headTurn: 0.25}}}
+          mithu={{expr: exprAt([[0, 'neutral'], [d43b + 30, 'determined']], c.f), pose: {...POSES.holdFront, headNod: n1}}}
+        />
+      );
     },
   },
   {
@@ -376,7 +394,10 @@ export const SEQ_C: ShotDef[] = [
       const off = c.g - c.f;
       const d46 = dA('D46') - off;
       const m = walkTo(c.f, 0, d46 - 10, 900, 1000, 110, POSES.strap, POSES.strap);
-      const cam = c.f < d46 ? camMove({x: 1100, y: 1280, zoom: 1.0}, {x: 980, y: 1280, zoom: 1.2}, c.f, 0, d46) : push({x: 980, y: 1250, zoom: 1.4}, 0.06, c.f - d46, c.dur - d46);
+      const d47a = dA('D47') - off;
+      const d47b = dB('D47') - off;
+      // M1: MCU on Mithu for his line D47
+      const cam = c.f >= d47a - 3 && c.f < d47b + 8 ? mcu(m.x, SCHOOL.ground, 142, {lead: 0.12}) : c.f < d46 ? camMove({x: 1100, y: 1280, zoom: 1.0}, {x: 980, y: 1280, zoom: 1.2}, c.f, 0, d46) : push({x: 980, y: 1250, zoom: 1.4}, 0.06, c.f - d46, c.dur - d46);
       return <SchoolExteriorSet uid="s78" hideFg cam={cam} tod="morning" frame={c.g} actors={<Actor def={MITHU} outfit="clean" x={m.x} y={SCHOOL.ground} turn={m.moving ? 75 : 50} pose={m.pose} lacesTied expr="happy" />} />;
     },
   },
@@ -398,7 +419,7 @@ export const SEQ_C: ShotDef[] = [
       const off = c.g - c.f;
       const ins = dB('D49') - off + 10;
       if (c.f < ins) return <Bench c={c} uid="s80" cam={{x: 1150, y: 1210, zoom: 3.0}} mithu={mithuSeat({def: MITHU, outfit: 'clean', pose: POSES.sit, expr: 'happy', turn: -15})} desk={<><DeskBook /><OpenBook x={BENCH.narratorX} /></>} />;
-      return <Zm z={1 + 0.08 * seg(c.f, ins, c.dur)} cx={1180} cy={560}>{<RegisterInsert ink="present" progress={seg(c.f, ins + 6, c.dur - 30)} hand={c.f < c.dur - 10} />}</Zm>;
+      return <Zm z={1 + 0.08 * seg(c.f, ins, c.dur)} cx={1180} cy={560}>{<RegisterInsert ink="present" progress={seg(c.f, ins + 6, c.dur - 30)} handOut={seg(c.f, c.dur - 24, c.dur - 12)} />}</Zm>;
     },
   },
 ];

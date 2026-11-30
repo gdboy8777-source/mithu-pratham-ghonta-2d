@@ -50,11 +50,11 @@ export const ClockInsert: React.FC<{h: number; m: number; rain?: boolean}> = ({h
 };
 
 /** Copybook page with a title and handwritten lines; `p` reveals lines in order. */
-export const NotebookInsert: React.FC<{title?: string; lines: string[]; p?: number; ticks?: boolean; finger?: number; color?: string; rot?: number; uid: string; sums?: boolean}> = ({title, lines, p = 1, ticks, finger, color = '#1f2a5a', rot = -1.5, uid, sums}) => {
+export const NotebookInsert: React.FC<{title?: string; lines: string[]; p?: number; ticks?: boolean; finger?: number; color?: string; rot?: number; uid: string; sums?: boolean; noDesk?: boolean}> = ({title, lines, p = 1, ticks, finger, color = '#1f2a5a', rot = -1.5, uid, sums, noDesk}) => {
   const n = lines.length;
   return (
     <g>
-      <DeskTop />
+      {noDesk ? null : <DeskTop />}
       <PaperPage x={300} y={70} w={1320} h={940} ruled={100} rot={rot}>
         {title ? (
           <T x={960} y={170} s={56} w={700} c={color} a="middle">
@@ -65,9 +65,21 @@ export const NotebookInsert: React.FC<{title?: string; lines: string[]; p?: numb
           const pi = Math.max(0, Math.min(1, p * n - i));
           return (
             <Reveal key={i} id={`nb${uid}${i}`} x={420} y={210 + i * 100} w={1150} h={100} p={pi}>
-              <T x={430} y={280 + i * 100} s={sums ? 54 : 50} c={color}>
-                {l}
-              </T>
+              {l === '~' ? (
+                // abstract handwritten working (no legible/invented numbers)
+                <path
+                  d={`M440,${270 + i * 100} ${Array.from({length: 9}, (_, k) => `q22,${-18 - ((i * 7 + k * 5) % 9)} 44,0 t${30 + ((i * 3 + k * 11) % 26)},0 m${18 + ((k * 7 + i) % 14)},0`).join(' ')}`}
+                  stroke={color}
+                  strokeWidth={5}
+                  fill="none"
+                  strokeLinecap="round"
+                  opacity={0.8}
+                />
+              ) : (
+                <T x={430} y={280 + i * 100} s={sums ? 54 : 50} c={color}>
+                  {l}
+                </T>
+              )}
               {ticks ? <path d={`M1480,${262 + i * 100} l14,16 l30,-34`} stroke={PALETTE.redInk} strokeWidth={6} fill="none" /> : null}
             </Reveal>
           );
@@ -166,7 +178,8 @@ export const GlassesInsert: React.FC<{p: number}> = ({p}) => {
         <path d="M-300,-20 l-120,-50 M300,-20 l120,-50" stroke="#2a2420" strokeWidth={12} />
         <path d="M-210,-60 q30,-20 60,-10" stroke="#fff" strokeWidth={8} opacity={0.6} fill="none" />
       </g>
-      {p < 0.85 ? <Hand x={1260} y={y - 40 - (p > 0.6 ? (p - 0.6) * 600 : 0)} s={1.3} rot={-100} sleeve="#ece3cf" skin="#a77653" /> : null}
+      {/* M5: the hand lifts away and leaves the frame smoothly (no one-frame vanish) */}
+      {p < 0.95 ? <Hand x={1260 + (p > 0.6 ? ((p - 0.6) / 0.35) ** 2 * 500 : 0)} y={y - 40 - (p > 0.6 ? ((p - 0.6) / 0.35) ** 2 * 1100 : 0)} s={1.3} rot={-100} sleeve="#ece3cf" skin="#a77653" /> : null}
     </g>
   );
 };

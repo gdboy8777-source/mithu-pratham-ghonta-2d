@@ -39,7 +39,7 @@ export const POSES: Record<string, Pose> = {
   runA: {armR: {out: 8, fwd: 50, elbow: 85, hand: 'fist'}, armL: {out: 8, fwd: -40, elbow: 70, hand: 'fist'}, legR: {hip: -35, knee: 70}, legL: {hip: 50, knee: 30}, lean: 10},
   handsHip: {armR: {out: 45, fwd: -8, elbow: 105, cross: 95, hand: 'fist'}, armL: {out: 45, fwd: -8, elbow: 105, cross: 95, hand: 'fist'}},
   explain: {armR: {out: 18, fwd: 30, elbow: 70, hand: 'open', front: true}, armL: {out: 8, fwd: 6, elbow: 14}},
-  palmsOpen: {armR: {out: 24, fwd: 32, elbow: 55, hand: 'open', front: true}, armL: {out: 24, fwd: 32, elbow: 55, hand: 'open', front: true}},
+  palmsOpen: {armR: {out: 30, fwd: 22, elbow: 70, hand: 'open', front: true}, armL: {out: 30, fwd: 22, elbow: 70, hand: 'open', front: true}}, // M12: lowered, relaxed (palm up)
   point: {armR: {out: 30, fwd: 70, elbow: 10, hand: 'point', front: true}, armL: {out: 6, fwd: 2, elbow: 8}},
   holdFront: {armR: {out: 8, fwd: 40, elbow: 55, cross: 30, hand: 'hold', front: true}, armL: {out: 8, fwd: 40, elbow: 55, cross: 30, hand: 'hold', front: true}},
   carryKettle: {armR: {out: 10, fwd: 22, elbow: 40, hand: 'hold', front: true}, armL: {out: 8, fwd: 6, elbow: 20}, lean: -2},

@@ -1,10 +1,10 @@
 // SEQ 11–14 · shots 81–105 (11:17.1 – 14:47.0). Staging follows KS13–KS15.
 import React from 'react';
 import {ShotDef, Actor, exprAt, keyAt} from './core';
-import {seg, camMove, camPath, push, posePath, walkTo, walk, run, osc, mixPose, sw} from './anim';
+import {seg, camMove, camPath, push, posePath, walkTo, walk, run, osc, mixPose, sw, mcu, nod} from './anim';
 import {dA, dB, sA} from './timing';
 import {NewLedgerInsert, PledgePageInsert, ShirtAromaInsert} from './inserts3';
-import {Chalk, Zm, pick, inClass, ClassWide, Bench, BENCH, mithuSeat, mithuStand, DeskBook, OpenBook, Stall, STALL, Students, EXTRAS, EXTRAS_BAG} from './stage';
+import {Chalk, Zm, pick, inClass, ClassWide, Bench, BENCH, mithuSeat, mithuStand, DeskBook, OpenBook, Stall, STALL, Students, EXTRAS, EXTRAS_BAG, classMCU} from './stage';
 import {RegisterInsert, LedgerInsert, BlisterInsert, FloorInsert} from '../design/Inserts';
 import {ResultInsert, PledgeInsert, ClockInsert, BookLedgerInsert, NotebookInsert} from './inserts2';
 import {SchoolExteriorSet, SCHOOL} from '../env/sets/SchoolExterior';
@@ -114,7 +114,9 @@ export const SEQ_D: ShotDef[] = [
     render: (c) => {
       const off = c.g - c.f;
       const d52 = dA('D52') - off;
-      const cam = camPath([[0, {x: 1420, y: 1180, zoom: 1.35}], [d52, {x: 1500, y: 1080, zoom: 2.0}], [c.dur, {x: 1530, y: 1060, zoom: 2.5}]], c.f);
+      const d52b = dB('D52') - off;
+      // M1: Rehana MCU for D52, then the family two-shot
+      const cam = c.f >= d52 - 3 && c.f < d52b + 8 ? mcu(1460, HOME.floor, 152, {lead: -0.13}) : camPath([[0, {x: 1420, y: 1180, zoom: 1.35}], [d52, {x: 1500, y: 1080, zoom: 2.0}], [c.dur, {x: 1530, y: 1060, zoom: 2.5}]], c.f);
       return <HomeSet uid="s84" cam={cam} tod="day" window="day" lamp={false} actors={<><Actor def={MOU} x={1180} y={HOME.floor} turn={30} expr="happy" /><Actor def={REHANA} x={1460} y={HOME.floor} turn={40} expr={exprAt([[0, 'crying'], [dB('D52') - off, 'gentle']], c.f)} pose={sw(c.f, d52 - 20, POSES.holdFront, handOnHead)} holdL={resultPaper} /><Actor def={MITHU} outfit="school" x={1620} y={HOME.floor} turn={-45} expr={exprAt([[0, 'proud'], [d52, 'gentle']], c.f)} pose={c.f > d52 + 30 ? {...POSES.stand, armR: {out: 30, fwd: 50, elbow: 60, hand: 'hold', front: true}} : POSES.stand} /></>} />;
     },
   },
@@ -215,7 +217,8 @@ export const SEQ_D: ShotDef[] = [
       const off = c.g - c.f;
       const d57 = dA('D57') - off;
       const sp = cproj(2.6, 0, 8.3);
-      const cam = c.f < d57 - 6 ? {x: 1130, y: 500, zoom: 2.1} : {x: sp.x + 40, y: sp.y - 150, zoom: 3.0};
+      const cam = c.f < d57 - 6 ? {x: 1130, y: 500, zoom: 2.1} : classMCU(2.6, 8.3, 168, {lead: 0.12});
+      void sp;
       return <ClassWide c={c} uid="s91" cam={cam} board={<Chalk k="lesson" seed={5} />} empty={false} extra={[inClass(CLASS_SIR, 2.6, 8.3, {turn: keyAt([[0, -60], [d57 - 30, 70]], c.f), pose: sw(c.f, d57, POSES.holdFront, palm), holdL: reg, expr: 'stern'}), sumonDoor()]} />;
     },
   },
@@ -257,7 +260,9 @@ export const SEQ_D: ShotDef[] = [
       const lead = seg(c.f, 0, d59 - 30);
       const sx = 3.55 - lead * 0.25;
       const tx = 2.6 + lead * 0.3;
-      const cam = camMove({x: 1150, y: 520, zoom: 2.0}, {x: 1230, y: 480, zoom: 2.6}, c.f, 0, d59);
+      const d59b = dB('D59') - off;
+      // M1: sir MCU (Sumon at the right edge of frame) for D59
+      const cam = c.f >= d59 - 6 && c.f < d59b + 10 ? classMCU(2.9, 8.0, 168, {span: 0.85, lead: -0.14}) : camMove({x: 1150, y: 520, zoom: 2.0}, {x: 1230, y: 480, zoom: 2.6}, c.f, 0, d59);
       return <ClassWide c={c} uid="s95" board={<Chalk k="lesson" seed={5} />} cam={cam} extra={[inClass(CLASS_SIR, tx, 8.0, {turn: keyAt([[0, 90], [d59 - 20, 60]], c.f), pose: c.f > d59 - 20 ? {...palm, lean: 14} : {...walk(c.f * 3, 120), armR: {out: 30, fwd: 40, elbow: 40, hand: 'open', front: true}}, expr: 'gentle'}), inClass(SUMON, sx, 7.95, {outfit: 'school', turn: -60, pose: POSES.strap, expr: 'sad', talk: false})]} />;
     },
   },
@@ -318,7 +323,7 @@ export const SEQ_D: ShotDef[] = [
     },
   },
   // M4: SH99→100 is now a clear change of size/axis — Rehana MCU (“রেহানা খালা এখনো দোকান চালান”); Mithu is off-frame right.
-  {shot: 100, tod: 'afternoon', render: (c) => <Resolution c={c} uid="s100" cam={push({x: 820, y: 1000, zoom: 2.6}, 0.06, c.f, c.dur)} mithu={{x: 1260}} customers />},
+  {shot: 100, tod: 'afternoon', render: (c) => <Resolution c={c} uid="s100" cam={push(mcu(860, STALL.platform, 152, {span: 0.75, lead: -0.12}), 0.06, c.f, c.dur)} mithu={{x: 1260}} customers />},
   {shot: 101, tod: 'neutral', render: (c) => <Zm z={1 + 0.03 * seg(c.f, 0, c.dur)} cx={1180} cy={560}>{<RegisterInsert ink="regular" progress={1} hand={false} />}</Zm>},
   {
     shot: 102,

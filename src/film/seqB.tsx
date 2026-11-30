@@ -1,9 +1,9 @@
 // SEQ 05–08 · shots 28–56 (2:59.8 – 7:34.2). Staging follows KS07–KS11.
 import React from 'react';
 import {ShotDef, Actor, exprAt, keyAt} from './core';
-import {seg, camMove, camPath, push, posePath, walkTo, walk, run, osc, mixPose, sw} from './anim';
+import {seg, camMove, camPath, push, posePath, walkTo, walk, run, osc, mixPose, sw, mcu, nod} from './anim';
 import {dA, dB, sA, wA, wB, shotSents} from './timing';
-import {Chalk, Zm, pick, inClass, ClassWide, Bench, BENCH, mithuSeat, mithuStand, DeskBook, OpenBook, Stall, STALL, Students, RainFx, PovHands, EXTRAS} from './stage';
+import {Chalk, Zm, pick, inClass, ClassWide, Bench, BENCH, mithuSeat, mithuStand, DeskBook, OpenBook, Stall, STALL, Students, RainFx, PovHands, EXTRAS, classMCU} from './stage';
 import {EssayInsert, LedgerInsert, BlisterInsert, RegisterInsert, TeaTray} from '../design/Inserts';
 import {NotebookInsert, ResultInsert, ClockInsert, TwoHandsInsert} from './inserts2';
 import {SchoolExteriorSet, SCHOOL} from '../env/sets/SchoolExterior';
@@ -257,7 +257,7 @@ export const SEQ_B: ShotDef[] = [
       const p = pick(c.f, [c.dur * 0.2, c.dur * 0.4, c.dur * 0.6], [0, 1, 2, 3]);
       if (p.i < 3) return <Zm z={1.02 + p.i * 0.01}>{<RegisterInsert ink="absent" progress={0.5 + p.i * 0.25} hand={false} />}</Zm>;
       const lf = c.f - p.f0;
-      return <ClassWide c={c} uid="s42" tod="rain" cam={{x: 760, y: 560, zoom: 2.6}} empty board={<Chalk k="lesson" seed={2} />} extra={[inClass(CLASS_SIR, 0.4, 8.5, {turn: 70, pose: {...POSES.holdFront, headNod: lf > 30 ? 0.1 : 0, headTurn: osc(lf, 50) * 0.1}, holdL: reg, expr: 'sad'})]} />;
+      return <ClassWide c={c} uid="s42" tod="rain" cam={classMCU(0.4, 8.5, 168, {lead: -0.12})} empty board={<Chalk k="lesson" seed={2} />} extra={[inClass(CLASS_SIR, 0.4, 8.5, {turn: 70, pose: {...POSES.holdFront, headNod: lf > 30 ? 0.1 : 0, headTurn: osc(lf, 50) * 0.1}, holdL: reg, expr: 'sad'})]} />;
     },
   },
   {
@@ -337,13 +337,26 @@ export const SEQ_B: ShotDef[] = [
       if (c.f < d26 - 4) return <Stall c={c} uid="s49" tod="rain" rain cam={{x: 1110, y: 1150, zoom: 2.4}} back={<><Actor def={REHANA} x={830} y={STALL.platform} turn={15} pose={POSES.slump} expr="tired" /><Actor def={MITHU} outfit="shop" x={1160} y={STALL.platform} turn={-10} pose={offer} holdR={<Book kind="maths" s={0.5} y={-30} />} blisters expr="gentle" /></>} />;
       if (c.f < dB('D26') - off + 10) return <Stall c={c} uid="s49b" tod="rain" rain cam={push({x: 1160, y: 1080, zoom: 3.2}, 0.05, c.f - d26, 140)} back={<Actor def={MITHU} outfit="shop" x={1160} y={STALL.platform} turn={-10} pose={offer} holdR={<Book kind="maths" s={0.5} y={-30} />} blisters expr="gentle" />} />;
       const lf = c.f - (dB('D26') - off + 10);
-      const page = Math.min(2, Math.floor(lf / 60));
+      // M7: flip through three filled pages — two of abstract working with ticks, then the approved sums
+      const PG = 36;
+      const page = Math.min(2, Math.floor(lf / PG));
       const sets = [
-        ['২৫০ × ৫ = ১২৫০', '২০০০ − ১২৫০ = ৭৫০'],
-        ['২৫০ × ৫ = ১২৫০'],
-        ['২০০০ − ১২৫০ = ৭৫০'],
+        ['~', '~', '~', '~', '~', '~'],
+        ['~', '~', '~', '~', '~', '~', '~'],
+        ['২৫০ × ৫ = ১২৫০', '২০০০ − ১২৫০ = ৭৫০', '~', '~'],
       ];
-      return <NotebookInsert uid={`s49n${page}`} lines={sets[page]} sums ticks p={1} finger={page === 2 ? seg(lf, 130, 160) : undefined} rot={page - 1} />;
+      const nb = (k: number, nd = false) => <NotebookInsert noDesk={nd} uid={`s49n${k}${nd ? 't' : ''}`} lines={sets[k]} sums ticks p={1} finger={k === 2 ? seg(lf, PG * 2 + 14, PG * 2 + 34) * 1 : undefined} rot={k - 1} />;
+      const turn = page > 0 ? seg(lf, page * PG, page * PG + 9) : 1; // the old page lifts away to the left
+      return (
+        <g>
+          {nb(page)}
+          {page > 0 && turn < 1 ? (
+            <g transform={`translate(300 0) scale(${1 - turn} 1) translate(-300 0)`} opacity={1 - turn * 0.4}>
+              {nb(page - 1, true)}
+            </g>
+          ) : null}
+        </g>
+      );
     },
   },
   {
@@ -413,7 +426,7 @@ export const SEQ_B: ShotDef[] = [
   {
     shot: 55,
     tod: 'neutral',
-    render: (c) => <Meeting c={c} uid="s55" cam={{x: 2050, y: 1140, zoom: 1.35}} t2={{turn: 45, pose: palm, expr: 'stern'}} rehana={{expr: exprAt([[0, 'sad'], [c.dur * 0.75, 'ashamed']], c.f), pose: POSES.headDown}} />,
+    render: (c) => <Meeting c={c} uid="s55" cam={c.g >= dA('D28') - 3 && c.g < dB('D28') + 6 ? mcu(1800, MEETING.floor, 170, {lead: 0.12}) : {x: 2050, y: 1140, zoom: 1.35}} t2={{turn: 45, pose: palm, expr: 'stern'}} rehana={{expr: exprAt([[0, 'sad'], [c.dur * 0.75, 'ashamed']], c.f), pose: POSES.headDown}} />,
   },
   {
     shot: 56,

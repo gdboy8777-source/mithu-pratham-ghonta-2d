@@ -38,6 +38,13 @@ export const pick = <T,>(f: number, cuts: number[], items: T[]): {i: number; ite
 
 // ------------------------------------------------------------------ classroom (one-point, from the back)
 export const kids = (empty: boolean, uid: string): Seated[] => classSeated(empty, uid).slice(0, -1);
+/** M1: medium close-up on a classroom character standing at (X, Z) in classroom metres. */
+export const classMCU = (X: number, Z: number, heightCm: number, o: {span?: number; lead?: number; seated?: number} = {}): Cam => {
+  const p = cproj(X, 0, Z);
+  const h = (heightCm / 100) * p.s;
+  const Hf = (o.span ?? 0.62) * h;
+  return {x: p.x - (o.lead ?? 0) * Hf * (16 / 9), y: p.y - h + 0.42 * Hf + (o.seated ?? 0) * p.s, zoom: 1080 / Hf};
+};
 export const inClass = (def: CharacterDef, X: number, Z: number, o: AP = {}): Seated => {
   const p = cproj(X, 0, Z);
   return {X, Z: Z + 0.35, node: <Actor def={def} x={p.x} y={p.y} scale={charScaleAt(Z)} pose={POSES.stand} expr="neutral" {...o} />};
@@ -140,7 +147,7 @@ const backKid = (c: Ctx, x: number, i: number, expr: string, look: number) => {
   return <Actor key={i} def={EXTRA_NOBAG[i % 6]} outfit="school" x={x} y={1335} scale={CHAR_SCALE * 0.85} anchor="hip" pose={look ? SEAT_POSE : pose} turn={[10, -5, 5, -10, 0, -15][i] + look} expr={expr} shadow={false} seed={i * 31} talk={false} />;
 };
 export const BackRow: React.FC<{c: Ctx; expr?: string; look?: number}> = ({c, expr = 'neutral', look = 0}) => (
-  <>{[330, 530, 970, 1170, 1550, 1750].map((x, i) => backKid(c, x, i, expr, look))}</>
+  <>{[330, 560, 790, 1420, 1610, 1800].map((x, i) => backKid(c, x, i, expr, look))}</>
 );
 export const DeskBook: React.FC<{x?: number; color?: string}> = ({x = BENCH.mithuX + 10, color = '#2f6d9a'}) => (
   <g>
