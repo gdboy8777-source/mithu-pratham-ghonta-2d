@@ -494,7 +494,7 @@ rain = locked wide + slow push; meeting = static; ending = slow POV. Narrator is
 - **Location / geography:** Tea stall by the bus stand (school screen-left, bazaar screen-right; Mithu/Rehana inside the counter, customers in front) + Home, one room (mat screen-left, bed screen-right)
 - **Size / angle:** MCU Rehana → Mou insert → Mithu
 - **Subject:** Rehana D23 (fever)
-- **Camera path & motivation:** Slow push on Rehana; short cut to Mou in bed; back to Mithu working
+- **Camera path & motivation:** Slow push on Rehana; short cut to Mou, slumped and unwell at home; back to Mithu working
 - **FG / MG / BG:** —
 - **Eyelines / movement:** Rehana to POV; Mithu eyes down
 - **Audio beat:** D23 rehana @340.4s
