@@ -168,8 +168,8 @@ export const cupRow = (n: number, x0 = 1150, y = STALL.counterTop - 2, gap = 34)
     ))}
   </g>
 );
-export const Stall: React.FC<{c: Ctx; cam?: Cam; tod?: string; back?: React.ReactNode; front?: React.ReactNode; bus?: {x: number; scheme?: number}; rain?: boolean; shutter?: number; uid: string; fg?: React.ReactNode; hideFg?: boolean}> = ({c, cam, tod = 'day', back, front, bus, rain, shutter, uid, fg, hideFg}) => (
-  <TeaStallSet uid={uid} cam={cam} tod={tod} frame={c.g} actorsBack={back} actors={front} bus={bus ? {x: bus.x, scheme: bus.scheme ?? 0, speed: 30} : undefined} rain={rain} shutter={shutter} fg={fg} hideFg={hideFg} />
+export const Stall: React.FC<{c: Ctx; cam?: Cam; tod?: string; back?: React.ReactNode; front?: React.ReactNode; bus?: {x: number; scheme?: number; speed?: number}; rain?: boolean; shutter?: number; uid: string; fg?: React.ReactNode; hideFg?: boolean}> = ({c, cam, tod = 'day', back, front, bus, rain, shutter, uid, fg, hideFg}) => (
+  <TeaStallSet uid={uid} cam={cam} tod={tod} frame={c.g} actorsBack={back} actors={front} bus={bus ? {x: bus.x, scheme: bus.scheme ?? 0, speed: bus.speed ?? 30} : undefined} rain={rain} shutter={shutter} fg={fg} hideFg={hideFg} />
 );
 export {STALL};
 

@@ -83,8 +83,29 @@ export const SEQ_D: ShotDef[] = [
     shot: 83,
     tod: 'day',
     render: (c) => {
-      const cam = camMove({x: 1430, y: 1150, zoom: 3.2}, {x: 1430, y: 1020, zoom: 3.0}, c.f, c.dur * 0.2, c.dur * 0.8);
-      return <HomeSet uid="s83" cam={cam} tod="day" window="day" lamp={false} actors={<><Actor def={MOU} x={980} y={HOME.floor} turn={30} expr="happy" /><Actor def={REHANA} x={1430} y={HOME.floor} turn={10} expr={exprAt([[0, 'surprised'], [c.dur * 0.6, 'crying']], c.f)} pose={POSES.holdFront} holdR={resultPaper} /><Actor def={MITHU} outfit="school" x={1680} y={HOME.floor} turn={-40} expr="proud" /></>} />;
+      // C20: “স্কুলে আইসা ফলাফল দেখলেন” — at SCHOOL (verandah). She arrives, takes the paper, a long look;
+      // the push ends on her face in the upper third (no heads at the bottom edge).
+      const off = c.g - c.f;
+      const take = sA(242) - off - 6;
+      const rx = keyAt([[0, 2950], [take - 14, 2470]], c.f);
+      const walking = c.f < take - 14;
+      const hasPaper = c.f >= take;
+      const cam = camPath([[0, {x: 2560, y: 1230, zoom: 1.25}], [take, {x: 2420, y: 1200, zoom: 1.45}], [c.dur, {x: 2440, y: 1010, zoom: 3.0}]], c.f);
+      return (
+        <SchoolExteriorSet
+          uid="s83"
+          hideFg
+          cam={cam}
+          tod="morning"
+          frame={c.g}
+          actors={
+            <>
+              <Actor def={MITHU} outfit="clean" x={2240} y={1500} turn={keyAt([[0, 40], [take - 30, 30]], c.f)} pose={hasPaper ? POSES.standRelaxed : {...POSES.holdFront, armR: {out: 20, fwd: 70, elbow: 30, hand: 'hold', front: true}}} holdR={hasPaper ? undefined : resultPaper} expr="proud" talk={false} />
+              <Actor def={REHANA} outfit="meeting" x={rx} y={1500} turn={walking ? -75 : -25} pose={walking ? walk(c.f * 4, 115) : hasPaper ? {...POSES.holdFront, headNod: 0.16} : POSES.standRelaxed} holdR={hasPaper ? resultPaper : undefined} expr={exprAt([[0, 'worried'], [take, 'surprised'], [take + 60, 'crying']], c.f)} talk={false} />
+            </>
+          }
+        />
+      );
     },
   },
   {

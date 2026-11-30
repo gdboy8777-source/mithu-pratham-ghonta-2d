@@ -154,9 +154,17 @@ export const LedgerInsert: React.FC<{reveal?: number; highlight?: number}> = ({r
 };
 
 /** Essay copybook: "আমার জীবনের লক্ষ্য" with Mithu's lines (script W02, verbatim). */
-export const EssayInsert: React.FC<{reveal?: number; stopped?: boolean}> = ({reveal = 1, stopped = false}) => {
+export const EssayInsert: React.FC<{lineP: number[]; stopped?: boolean; uid?: string}> = ({lineP, stopped = false, uid = 'e'}) => {
+  // C14: three lines written strictly one after another (word-timed wipes); the pen tip follows the active line.
   const text = ['আমি বড় হইয়া একটা দোকান করমু।', 'দোকানটা এমন হইবো, আমার আম্মারে', 'আর ভোর চারটায় উঠতে হইবো না।'];
-  const n = Math.round(text.length * reveal);
+  const widths = [760, 820, 720];
+  const cl = (v: number) => Math.max(0, Math.min(1, v));
+  let active = 0;
+  lineP.forEach((p, i) => {
+    if (p > 0) active = i;
+  });
+  const tipX = 460 + widths[active] * cl(lineP[active] ?? 0);
+  const tipY = 300 + active * 110 + 50;
   return (
     <g>
       <DeskTop />
@@ -165,18 +173,23 @@ export const EssayInsert: React.FC<{reveal?: number; stopped?: boolean}> = ({rev
           আমার জীবনের লক্ষ্য
         </text>
         <line x1={720} y1={210} x2={1200} y2={210} stroke="#1f2a5a" strokeWidth={3} />
-        {text.slice(0, n).map((t, i) => (
-          <text key={i} x={460} y={300 + i * 110 + 60} fontFamily={FONT_BN} fontSize={52} fill="#1f2a5a">
-            {t}
-          </text>
+        {text.map((t, i) => (
+          <g key={i}>
+            <clipPath id={`essay${uid}${i}`}>
+              <rect x={440} y={300 + i * 110} width={(widths[i] + 40) * cl(lineP[i] ?? 0)} height={90} />
+            </clipPath>
+            <text clipPath={`url(#essay${uid}${i})`} x={460} y={300 + i * 110 + 60} fontFamily={FONT_BN} fontSize={52} fill="#1f2a5a">
+              {t}
+            </text>
+          </g>
         ))}
-      </PaperPage>
-      <g transform={`translate(${stopped ? 1280 : 1350} ${stopped ? 600 : 560})`}>
-        <g transform="rotate(-38)">
-          <Pen x={0} y={-80} s={2.6} />
+        <g transform={`translate(${stopped ? tipX + 60 : tipX} ${stopped ? tipY + 40 : tipY})`}>
+          <g transform="rotate(-38)">
+            <Pen x={0} y={-80} s={2.6} />
+          </g>
+          <Hand x={70} y={30} s={1.25} rot={-25} sleeve="#f4f2ec" />
         </g>
-        <Hand x={70} y={30} s={1.25} rot={-25} sleeve="#f4f2ec" />
-      </g>
+      </PaperPage>
     </g>
   );
 };

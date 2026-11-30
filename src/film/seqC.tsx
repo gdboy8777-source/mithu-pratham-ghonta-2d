@@ -4,6 +4,8 @@ import {ShotDef, Actor, exprAt, keyAt} from './core';
 import {seg, camMove, camPath, push, posePath, walkTo, walk, osc, mixPose} from './anim';
 import {dA, dB, sA} from './timing';
 import {WageLedgerInsert, BookGeoInsert} from './inserts3';
+import {TRADER, DRIVER_2} from '../characters/extras';
+import {CharacterDef} from '../characters/types';
 import {GeometryBox} from '../props/Props';
 import {Chalk, Zm, pick, inClass, ClassWide, Bench, BENCH, mithuSeat, DeskBook, OpenBook, Stall, STALL, Students, homeGlow} from './stage';
 import {RegisterInsert} from '../design/Inserts';
@@ -208,8 +210,35 @@ export const SEQ_C: ShotDef[] = [
     shot: 66,
     tod: 'neutral',
     render: (c) => {
-      const cam = camPath([[0, {x: 2150, y: 1170, zoom: 1.3}], [c.dur * 0.5, {x: 1700, y: 1150, zoom: 1.2}], [c.dur, {x: 1080, y: 1170, zoom: 1.5}]], c.f);
-      return <Common c={c} uid="s66" cam={cam} hashem={{talk: false}} />;
+      // C11: “এক জায়গায় বসল” — eight people SEATED in a loose circle on the benches and odd chairs.
+      const cam = camPath([[0, {x: 1520, y: 1130, zoom: 0.8}], [c.dur, {x: 1450, y: 1160, zoom: 0.95}]], c.f);
+      const sitP = (k: number): Pose => ({...POSES.sit, headNod: 0.04 * Math.sin((c.g + k * 40) / 50), armR: {out: 14, fwd: 30, elbow: 70, hand: 'relaxed', front: true}, armL: {out: 14, fwd: 30, elbow: 70, hand: 'relaxed', front: true}});
+      const S = (def: CharacterDef, x: number, seat: number, turn: number, k: number, o: object = {}) => <Actor key={k} def={def} x={x} y={seat} anchor="hip" pose={sitP(k)} turn={turn} shadow={false} talk={false} expr="neutral" seed={k * 13} {...o} />;
+      return (
+        <MeetingRoomSet
+          uid="s66"
+          layout="common"
+          cam={cam}
+          tod="neutral"
+          frame={c.g}
+          actorsBack={
+            <>
+              {S(CLASS_SIR, 760, MEETING.floor - 236, 15, 1)}
+              {S(HEAD_SIR, 1840, MEETING.floor - 231, -15, 2, {expr: 'gentle'})}
+            </>
+          }
+          actors={
+            <>
+              {S(TRADER, 430, MEETING.floor - 180, 40, 3)}
+              {S(HASHEM, 650, MEETING.floor - 180, 35, 4, {expr: 'gentle'})}
+              {S(REHANA, 2060, MEETING.floor - 170, -35, 5, {expr: 'worried'})}
+              {S(NARRATOR_MOTHER, 2260, MEETING.floor - 170, -40, 6)}
+              {S(NAIM, 2450, MEETING.floor - 170, -45, 7)}
+              {S(DRIVER_2, 2700, MEETING.floor - 245, -55, 8)}
+            </>
+          }
+        />
+      );
     },
   },
   {

@@ -1,13 +1,13 @@
 // SEQ 05–08 · shots 28–56 (2:59.8 – 7:34.2). Staging follows KS07–KS11.
 import React from 'react';
 import {ShotDef, Actor, exprAt, keyAt} from './core';
-import {seg, camMove, camPath, push, posePath, walkTo, walk, osc, mixPose} from './anim';
-import {dA, dB, sA, shotSents} from './timing';
+import {seg, camMove, camPath, push, posePath, walkTo, walk, run, osc, mixPose} from './anim';
+import {dA, dB, sA, wA, wB, shotSents} from './timing';
 import {Chalk, Zm, pick, inClass, ClassWide, Bench, BENCH, mithuSeat, mithuStand, DeskBook, OpenBook, Stall, STALL, Students, RainFx, PovHands, EXTRAS} from './stage';
 import {EssayInsert, LedgerInsert, BlisterInsert, RegisterInsert, TeaTray} from '../design/Inserts';
 import {NotebookInsert, ResultInsert, ClockInsert, TwoHandsInsert} from './inserts2';
 import {SchoolExteriorSet, SCHOOL} from '../env/sets/SchoolExterior';
-import {HomeSet, HOME, Mora, MORA_H} from '../env/sets/Home';
+import {HomeSet, HOME, Mora, MORA_H, Kantha} from '../env/sets/Home';
 import {BazaarSet, BAZAAR} from '../env/sets/Bazaar';
 import {MeetingRoomSet, MEETING} from '../env/sets/MeetingRoom';
 import {BoardSum, stallGlows} from '../design/EnvironmentSheets';
@@ -54,6 +54,31 @@ const Meeting: React.FC<{c: {g: number}; cam: React.ComponentProps<typeof Meetin
   <MeetingRoomSet uid={uid} cam={cam} tod="neutral" frame={c.g} actorsBack={teachers({head, sir, t2})} actors={parents(rx, rehana)} />
 );
 
+/** C19 — Mou with fever: lying on the chouki under a kantha, wet cloth on her forehead, eyes closed, slow breathing. */
+const MouInBed: React.FC<{f: number}> = ({f}) => {
+  const fx = 1400;
+  const fy = HOME.bed.top - 40;
+  const H = 448;
+  const br = 1 + 0.012 * Math.sin(f / 22);
+  return (
+    <g>
+      <g transform={`rotate(90 ${fx} ${fy})`}>
+        <Actor def={MOU} x={fx} y={fy} pose={{...POSES.stand, armR: {out: 6, fwd: 0, elbow: 10}, armL: {out: 6, fwd: 0, elbow: 10}}} turn={-90} expr="tired" blink={1} talk={false} shadow={false} />
+        {/* folded wet cloth on the forehead */}
+        <rect x={fx - 46} y={fy - H * 0.95} width={34} height={58} rx={6} fill="#f4f7f8" stroke={INK} strokeWidth={2.5} />
+        <line x1={fx - 40} y1={fy - H * 0.95 + 18} x2={fx - 18} y2={fy - H * 0.95 + 18} stroke="#b9c7cf" strokeWidth={2} />
+      </g>
+      {/* kantha over the body up to the shoulders (breathing) */}
+      <g transform={`translate(${fx - 120} ${HOME.bed.top + 30}) scale(1 ${br}) translate(${-(fx - 120)} ${-(HOME.bed.top + 30)})`}>
+        <Kantha x={fx - 120} y={HOME.bed.top - 122} w={H * 0.78 + 120} h={140} />
+      </g>
+      {/* bowl of water on the bed edge */}
+      <ellipse cx={HOME.bed.x0 + 120} cy={HOME.bed.top + 4} rx={50} ry={12} fill="#9aa3a8" stroke={INK} strokeWidth={2.5} />
+      <ellipse cx={HOME.bed.x0 + 120} cy={HOME.bed.top} rx={40} ry={8} fill="#cfe3ee" />
+    </g>
+  );
+};
+
 export const SEQ_B: ShotDef[] = [
   {
     shot: 28,
@@ -93,7 +118,8 @@ export const SEQ_B: ShotDef[] = [
       const off = c.g - c.f;
       const w0 = dA('W02') - off;
       const w1 = dB('W02') - off;
-      if (c.f < w1 + 10) return <Zm z={1 + 0.05 * seg(c.f, w0, w1)} cx={960} cy={500}>{<EssayInsert reveal={seg(c.f, w0, w1, (t) => t)} stopped={c.f > w1} />}</Zm>;
+      const lp = [[419, 424], [425, 429], [430, 435]].map(([a, b]) => seg(c.f, wA(a) - off, wB(b) - off, (t) => t));
+      if (c.f < w1 + 10) return <Zm z={1 + 0.05 * seg(c.f, w0, w1)} cx={960} cy={500}>{<EssayInsert uid="s31" lineP={lp} stopped={c.f > w1} />}</Zm>;
       return <Bench c={c} uid="s31" cam={{x: 1150, y: 1240, zoom: 3.6}} mithu={mithuSeat({expr: 'gentle', turn: -10, pose: POSES.sit})} desk={<><DeskBook /><OpenBook x={BENCH.narratorX} text="ইঞ্জিনিয়ার" /></>} />;
     },
   },
@@ -145,26 +171,44 @@ export const SEQ_B: ShotDef[] = [
     shot: 38,
     tod: 'afternoon',
     render: (c) => {
-      const cut = c.dur * 0.42;
-      if (c.f < cut) {
-        // narrator POV follow: Mithu alone ahead on the road, a bus brakes (school left → bazaar right)
-        const mx = 900 + c.f * 9;
-        const bx = Math.max(1700, 3600 - c.f * 30);
-        return (
-          <Stall
-            c={c}
-            uid="s38a"
-            tod="afternoon"
-            cam={{x: 1700 + c.f * 6, y: 1240, zoom: 0.7}}
-            back={null}
-            bus={{x: bx}}
-            front={<Actor def={MITHU} outfit="school" x={mx} y={STALL.ground + 60} turn={75} pose={walk(mx - 900, 120, POSES.strap)} expr="tired" talk={false} />}
-          />
-        );
-      }
-      const f = c.f - cut;
-      const x = 700 + f * 8;
-      return <BazaarSet uid="s38" cam={{x: x + 250, y: 1320, zoom: 1.25}} tod="afternoon" frame={c.g} actorsBack={<Actor def={HASHEM} x={1500} y={BAZAAR.shopFloor} turn={25} pose={POSES.standRelaxed} talk={false} />} actors={<Actor def={MITHU} outfit="school" x={x} y={BAZAAR.road + 60} turn={75} pose={walk(f * 8, 120, POSES.carryKettle)} holdR={<TeaTray s={0.9} y={20} />} expr="tired" />} />;
+      // C10 — narration order: walks alone with his school bag → a bus pulls in and stops → he runs → takes the tray.
+      const off = c.g - c.f;
+      const a94 = sA(94) - off;
+      const a95 = sA(95) - off;
+      const runEnd = a95 + 24;
+      const take = runEnd + 4;
+      const xAt95 = 1000;
+      const walkX = xAt95 - 3.4 * (a95 - c.f);
+      const mx = c.f < a95 ? walkX : Math.min(1400, xAt95 + (c.f - a95) * 16.5);
+      const running = c.f >= a95 && c.f < runEnd;
+      const stopT = seg(c.f, a94, a94 + 70, (t) => 1 - (1 - t) * (1 - t));
+      const bx = 4200 - (4200 - 2350) * stopT;
+      const hasTray = c.f >= take;
+      const dropped = c.f >= runEnd - 2;
+      const pose = c.f < a95 ? walk(c.f * 3.4, 120, POSES.strap) : running ? run((c.f - a95) * 16.5) : hasTray ? {...POSES.carryKettle} : {...POSES.holdFront, armR: {out: 20, fwd: 80, elbow: 30, hand: 'open' as const, front: true}};
+      const cam = camPath([[0, {x: 900, y: 1240, zoom: 0.6}], [a94, {x: 1150, y: 1240, zoom: 0.6}], [a95, {x: 1350, y: 1240, zoom: 0.68}], [c.dur, {x: 1400, y: 1250, zoom: 0.8}]], c.f);
+      const bag = (
+        <g transform={`translate(${1150} ${STALL.benchSeat - 28})`}>
+          <rect x={-34} y={-44} width={68} height={58} rx={12} fill="#3c5a73" stroke={INK} strokeWidth={3} />
+          <path d="M-20,-44 q20,-20 40,0" stroke="#2a3f52" strokeWidth={6} fill="none" />
+        </g>
+      );
+      return (
+        <Stall
+          c={c}
+          uid="s38"
+          tod="afternoon"
+          cam={cam}
+          bus={c.f >= a94 ? {x: bx, speed: stopT < 1 ? 30 * (1 - stopT) : 0} : undefined}
+          back={<Actor def={REHANA} x={1330} y={STALL.platform} turn={-20} pose={hasTray ? POSES.holdFront : {...POSES.holdFront, armR: {out: 18, fwd: 85, elbow: 25, hand: 'hold', front: true}}} holdR={!hasTray && c.f > a95 - 20 ? <TeaTray s={0.8} y={10} /> : undefined} expr="tired" talk={false} />}
+          front={
+            <>
+              {dropped ? bag : null}
+              <Actor def={dropped ? {...MITHU, outfits: {...MITHU.outfits, school: {...MITHU.outfits.school, bag: undefined}}} : MITHU} outfit="school" x={mx} y={STALL.ground + 60} turn={hasTray ? 40 : 75} pose={pose} holdR={hasTray ? <TeaTray s={0.8} y={16} /> : undefined} expr={running ? 'determined' : 'tired'} talk={false} />
+            </>
+          }
+        />
+      );
     },
   },
   {
@@ -259,7 +303,7 @@ export const SEQ_B: ShotDef[] = [
       const mouCut = d23 + (dB('D23') - dA('D23')) * 0.45;
       const back = d23 + (dB('D23') - dA('D23')) * 0.62;
       if (c.f >= mouCut && c.f < back)
-        return <HomeSet uid="s45m" cam={camMove({x: 1580, y: 1320, zoom: 1.9}, {x: 1600, y: 1330, zoom: 2.0}, c.f, mouCut, back)} tod="rain" window="rain" lamp={false} actors={<Actor def={MOU} x={1600} y={HOME.floor} pose={{...POSES.slump, armR: {out: 30, fwd: 40, elbow: 140, hand: 'open', front: true}}} turn={15} expr="tired" blink={0.5} talk={false} />} />;
+        return <HomeSet uid="s45m" cam={camMove({x: 1600, y: 1200, zoom: 1.9}, {x: 1640, y: 1210, zoom: 2.05}, c.f, mouCut, back)} tod="rain" window="rain" lamp={false} actors={<MouInBed f={c.g} />} />;
       if (c.f >= back) return <Stall c={c} uid="s45c" tod="rain" rain cam={{x: 1160, y: 1160, zoom: 2.6}} back={<Actor def={MITHU} outfit="shop" x={1160} y={STALL.platform} turn={-10} pose={pourAt(c.g, 3)} holdR={<Kettle s={0.55} y={-6} />} expr="sad" blisters />} />;
       return <Stall c={c} uid="s45" tod="rain" rain cam={push({x: 860, y: 1150, zoom: 2.6}, 0.04, c.f, mouCut)} back={<Actor def={REHANA} x={830} y={STALL.platform} turn={30} pose={POSES.slump} expr={exprAt([[0, 'tired'], [d23, 'sad']], c.f)} />} />;
     },

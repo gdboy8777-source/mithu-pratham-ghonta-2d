@@ -492,7 +492,7 @@ export const KS07: React.FC = () => (
         lips: 'নেই — লেখা (W02)',
       }}
     >
-      <EssayInsert reveal={1} stopped />
+      <EssayInsert lineP={[1, 1, 1]} stopped />
     </Frame>
   </KS>
 );

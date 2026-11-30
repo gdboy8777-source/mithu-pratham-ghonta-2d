@@ -18,7 +18,10 @@ for (const row of SHOT_TABLE) {
     continue;
   }
   const dur = row.end_frame - row.start_frame;
-  for (const f of [0, Math.floor(dur * 0.33), Math.floor(dur * 0.5), Math.floor(dur * 0.8), dur - 1]) {
+  // DENSE="17,38,87" → check every 5th frame of those shots (used after editing them).
+  const dense = (process.env.DENSE ?? '').split(',').map(Number).includes(row.shot);
+  const frames = dense ? Array.from({length: Math.ceil(dur / 5)}, (_, i) => Math.min(dur - 1, i * 5)) : [0, Math.floor(dur * 0.33), Math.floor(dur * 0.5), Math.floor(dur * 0.8), dur - 1];
+  for (const f of frames) {
     const g = row.start_frame + f;
     if (shotAt(g).shot !== row.shot) {
       console.log(`shotAt mismatch at ${g}`);
