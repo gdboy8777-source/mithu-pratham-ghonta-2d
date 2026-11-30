@@ -3,12 +3,14 @@ import React from 'react';
 import {ShotDef, Actor, exprAt, keyAt} from './core';
 import {seg, camMove, camPath, push, posePath, walkTo, osc, lin, run, lerp, mixPose} from './anim';
 import {sA, dA, dB, shotSents} from './timing';
-import {homeGlow, Zm, pick, inClass, ClassWide, Bench, BENCH, mithuSeat, mithuStand, DeskBook, OpenBook, Stall, STALL, cupRow, Students, TypeOverlay} from './stage';
+import {StallCrowd, Chalk, homeGlow, Zm, pick, inClass, ClassWide, Bench, BENCH, mithuSeat, mithuStand, DeskBook, OpenBook, Stall, STALL, cupRow, Students, TypeOverlay} from './stage';
 import {RegisterInsert} from '../design/Inserts';
-import {ClockInsert, WashInsert, StoveInsert, MilkInsert, JarInsert, CreditInsert} from './inserts2';
+import {ClockInsert, StoveInsert, MilkInsert, JarInsert, CreditInsert} from './inserts2';
+import {FatherPhotoInsert, KalshiInsert, WashCupInsert} from './inserts3';
 import {SchoolExteriorSet, SCHOOL} from '../env/sets/SchoolExterior';
 import {HomeSet, HOME, Mora, MORA_H} from '../env/sets/Home';
 import {BoardSum, stallGlows} from '../design/EnvironmentSheets';
+import {DRIVER_2} from '../characters/extras';
 import {POSES, Pose} from '../characters/pose';
 import {MITHU, REHANA, MOU, CLASS_SIR, NARRATOR_MOTHER, CUSTOMER_A, CUSTOMER_B} from '../characters/cast';
 import {Book, Kettle, TeaCup} from '../props/Props';
@@ -80,7 +82,7 @@ export const SEQ_A: ShotDef[] = [
       if (p.item === '930') return <ClockInsert h={9} m={30} />;
       if (p.item === '1000') return <ClockInsert h={10} m={0} />;
       const cam = camMove({x: 960, y: 540, zoom: 1}, {x: 700, y: 600, zoom: 1.6}, c.f, 0, s1);
-      return <ClassWide c={c} uid="s3" cam={cam} empty extra={[inClass(CLASS_SIR, 1.25, 8.6, {turn: -110, pose: pointBoard})]} board={<BoardSum />} />;
+      return <ClassWide c={c} uid="s3" cam={cam} empty extra={[inClass(CLASS_SIR, 1.25, 8.6, {turn: -110, pose: pointBoard})]} board={<Chalk k="lesson" seed={1} />} />;
     },
   },
   {
@@ -98,6 +100,7 @@ export const SEQ_A: ShotDef[] = [
           uid="s4"
           cam={cam}
           empty
+          board={<Chalk k="lesson" seed={1} />}
           extra={[
             inClass(CLASS_SIR, 0.6, 8.5, {turn: keyAt([[0, -60], [d1 - 20, 60]], c.f), pose: c.f > d1 ? palm : POSES.holdFront, holdL: reg, expr: sirE}),
             inClass(MITHU, mx, 7.95, {outfit: 'school', turn: -70, pose: walking ? posePath([[0, POSES.walkA], [12, POSES.walkB], [24, POSES.walkA], [36, POSES.walkB]], c.f % 36) : POSES.headDown, expr: 'ashamed'}),
@@ -167,7 +170,7 @@ export const SEQ_A: ShotDef[] = [
       const d = dA('D02') - (c.g - c.f);
       const cam = camPath([[0, {x: 960, y: 430, zoom: 2.2}], [d + 40, {x: 960, y: 430, zoom: 2.3}], [c.dur, {x: 960, y: 560, zoom: 1.15}]], c.f);
       const turn = keyAt([[0, -150], [d - 10, -150], [d + 14, 30]], c.f);
-      return <ClassWide c={c} uid="s8" cam={cam} board={<BoardSum />} extra={[inClass(CLASS_SIR, 1.25, 8.6, {turn, pose: c.f > d ? palm : pointBoard, expr: 'neutral'})]} />;
+      return <ClassWide c={c} uid="s8" cam={cam} board={<Chalk k="sum" />} extra={[inClass(CLASS_SIR, 1.25, 8.6, {turn, pose: c.f > d ? palm : pointBoard, expr: 'neutral'})]} />;
     },
   },
   {
@@ -184,7 +187,7 @@ export const SEQ_A: ShotDef[] = [
       const d5 = dA('D05') - (c.g - c.f);
       if (c.f < d5 - 6) {
         const p = cproj(1.25, 0, 8.6);
-        return <ClassWide c={c} uid="s10" cam={{x: p.x, y: p.y - 150, zoom: 4.2}} board={<BoardSum />} extra={[inClass(CLASS_SIR, 1.25, 8.6, {turn: 20, pose: palm, expr: 'surprised'})]} />;
+        return <ClassWide c={c} uid="s10" cam={{x: p.x, y: p.y - 150, zoom: 4.2}} board={<Chalk k="solved" />} extra={[inClass(CLASS_SIR, 1.25, 8.6, {turn: 20, pose: palm, expr: 'surprised'})]} />;
       }
       return <Bench c={c} uid="s10b" cam={push({x: 1140, y: 1245, zoom: 2.9}, 0.1, c.f - d5, c.dur - d5)} back="surprised" look={25} mithu={mithuSeat({pose: POSES.sit, expr: exprAt([[0, 'gentle'], [dB('D05') - (c.g - c.f) - d5, 'happy']], c.f - d5), turn: -25})} desk={<><DeskBook /><OpenBook x={BENCH.narratorX} text="২৫০ × ৫" /></>} />;
     },
@@ -192,8 +195,12 @@ export const SEQ_A: ShotDef[] = [
   {
     shot: 11,
     tod: 'night',
-    glows: () => [{x: 880, y: 600, r: 700, strength: 0.9}],
-    render: (c) => (
+    glows: (c) => (c.f < sA(27) - (c.g - c.f) - 8 ? [] : [{x: 880, y: 600, r: 700, strength: 0.9}]),
+    render: (c) => {
+      // C18: father's death → his framed (faceless) photo + medicine; debt line → the family, nobody smiling.
+      const s2 = sA(27) - (c.g - c.f) - 8;
+      if (c.f < s2) return <Zm z={1 + 0.06 * seg(c.f, 0, s2)} cx={960} cy={480}>{<FatherPhotoInsert p={seg(c.f, 0, s2)} />}</Zm>;
+      return (
       <HomeSet
         uid="s11"
         cam={{x: 1180, y: 1150, zoom: 1.1}}
@@ -204,11 +211,12 @@ export const SEQ_A: ShotDef[] = [
           <>
             <Actor def={REHANA} x={1360} y={HOME.floor - MORA_H} anchor="hip" pose={posePath([[0, POSES.holdFront], [c.dur * 0.5, {...POSES.holdFront, headNod: 0.14}]], c.f)} turn={-15} expr={exprAt([[0, 'tired'], [c.dur * 0.45, 'sad']], c.f)} holdR={<rect x={-22} y={-40} width={44} height={56} fill="#efe6cf" stroke={INK} strokeWidth={2} />} />
             <Actor def={MITHU} outfit="shop" x={1620} y={HOME.floor} turn={keyAt([[0, -60], [c.dur * 0.4, -60], [c.dur * 0.6, 20]], c.f)} pose={POSES.holdFront} holdR={<Book kind="maths" s={0.3} y={-20} />} expr="worried" />
-            <Actor def={MOU} x={900} y={HOME.floor} turn={30} pose={POSES.holdFront} expr="neutral" />
+            <Actor def={MOU} x={900} y={HOME.floor} turn={30} pose={{...POSES.holdFront, headNod: 0.12}} expr="sad" />
           </>
         }
       />
-    ),
+      );
+    },
   },
   {
     shot: 12,
@@ -308,7 +316,16 @@ export const SEQ_A: ShotDef[] = [
       );
     },
   },
-  {shot: 17, tod: 'dawn', render: (c) => <Zm z={1 + 0.04 * seg(c.f, 0, c.dur)}>{<WashInsert f={c.g} />}</Zm>},
+  {
+    shot: 17,
+    tod: 'dawn',
+    render: (c) => {
+      // C9: “দোকানের পানি আনতো” → kalshi into the drum; “কাপ ধুইতো” → scrubbing an EMPTY cup.
+      const cut = Math.min(c.dur - 30, sA(43) - (c.g - c.f) - 2);
+      if (c.f < cut) return <Zm z={1 + 0.03 * seg(c.f, 0, cut)}>{<KalshiInsert f={c.g} p={seg(c.f, 2, cut * 0.6)} />}</Zm>;
+      return <Zm z={1 + 0.04 * seg(c.f, cut, c.dur)}>{<WashCupInsert f={c.g} />}</Zm>;
+    },
+  },
   {shot: 18, tod: 'neutral', render: (c) => <Zm z={1 + 0.05 * seg(c.f, c.dur * 0.6, c.dur)} cy={500}>{<StoveInsert p={seg(c.f, 6, c.dur * 0.55)} f={c.g} />}</Zm>},
   {shot: 19, tod: 'neutral', render: (c) => <Zm z={1 + 0.06 * seg(c.f, 0, c.dur)}>{<MilkInsert p={seg(c.f, c.dur * 0.4, c.dur * 0.9)} f={c.g} />}</Zm>},
   {
@@ -328,10 +345,11 @@ export const SEQ_A: ShotDef[] = [
           bus={{x: 3800 - f * 16, scheme: 1}}
           back={
             <>
-              <Actor def={MITHU} outfit="shop" x={1150} y={STALL.platform} turn={30} pose={POSES.holdFront} expr="determined" />
+              <Actor def={MITHU} outfit="shop" x={1150} y={STALL.platform} turn={30} pose={f > 30 ? pourAt(c.g) : POSES.holdFront} holdR={f > 30 ? <Kettle s={0.55} y={-6} /> : undefined} expr="determined" />
               <Actor def={REHANA} x={850} y={STALL.platform} turn={15} pose={POSES.holdFront} expr="tired" />
             </>
           }
+          front={<StallCrowd c={{...c, f}} arrive={[0, 0, 0, 10, 34, 58]} />}
         />
       );
     },
@@ -341,7 +359,7 @@ export const SEQ_A: ShotDef[] = [
     tod: 'day',
     render: (c) => {
       const cam = camMove({x: 1900, y: 1240, zoom: 0.95}, {x: 1150, y: 1240, zoom: 1.05}, c.f, 0, c.dur * 0.85);
-      const drv = walkTo(c.f, 0, c.dur * 0.6, 2500, 1500, 110);
+      const drv = walkTo(c.f, 0, c.dur * 0.6, 2500, 1820, 110);
       const rk = 2900 - Math.min(c.f, c.dur * 0.7) * 3;
       return (
         <Stall
@@ -351,13 +369,13 @@ export const SEQ_A: ShotDef[] = [
           back={
             <>
               <Actor def={REHANA} x={820} y={STALL.platform} turn={20} pose={POSES.holdFront} />
-              <Actor def={MITHU} outfit="shop" x={1080} y={STALL.platform} turn={-10} pose={pourAt(c.g)} expr="happy" holdR={<Kettle s={0.55} y={-6} />} />
+              <Actor def={MITHU} outfit="shop" x={1080} y={STALL.platform} turn={keyAt([[0, -10], [sA(50) - (c.g - c.f) + 8, -10], [sA(50) - (c.g - c.f) + 18, 25]], c.f)} pose={pourAt(c.g)} expr="happy" holdR={<Kettle s={0.55} y={-6} />} />
             </>
           }
           front={
             <>
-              <Actor def={CUSTOMER_A} x={drv.x} y={STALL.ground} turn={drv.moving ? -80 : -40} pose={drv.pose} />
-              <Actor def={CUSTOMER_B} x={1720} y={STALL.ground + 10} turn={-60} pose={POSES.standRelaxed} holdR={<TeaCup s={0.5} y={8} />} />
+              <StallCrowd c={c} n={4} call={{k: 3, at: sA(50) - (c.g - c.f)}} />
+              <Actor def={DRIVER_2} x={drv.x} y={STALL.ground + 30} turn={drv.moving ? -80 : -40} pose={drv.pose} talk={false} />
               <Rickshaw x={rk} y={1800} s={0.8} seed={4} frame={c.g} speed={c.f < c.dur * 0.7 ? 3 : 0} />
             </>
           }

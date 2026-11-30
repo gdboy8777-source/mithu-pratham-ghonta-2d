@@ -72,7 +72,10 @@ const BenchDesk: React.FC<{X: number; Z: number; w?: number; seed: number}> = ({
 
 export type Seated = {X: number; Z: number; node: React.ReactNode};
 
-export const ClassroomSet: React.FC<SetProps & {seated?: Seated[]; boardText?: React.ReactNode; clock?: string; windowRain?: boolean}> = ({uid = '', cam = CLASSROOM.base, tod = 'morning', frame = 0, actors, seated = [], boardText, windowRain, fg}) => {
+export const ClassroomSet: React.FC<SetProps & {seated?: Seated[]; boardText?: React.ReactNode; clock?: string; classLabel?: string; windowRain?: boolean}> = ({uid = '', cam = CLASSROOM.base, tod = 'morning', frame = 0, actors, seated = [], boardText, clock = '09:30', classLabel = 'ষষ্ঠ শ্রেণি', windowRain, fg}) => {
+  const [hh, mm] = clock.split(':').map(Number);
+  const minA = (mm / 60) * Math.PI * 2;
+  const hrA = (((hh % 12) + mm / 60) / 12) * Math.PI * 2;
   const rainy = tod === 'rain' || windowRain;
   const wallC = '#ece2c8';
   const band = '#8fae94';
@@ -207,7 +210,7 @@ export const ClassroomSet: React.FC<SetProps & {seated?: Seated[]; boardText?: R
       <path d={poly([P(-2.0, 1.05, ROOM.d - 0.02), P(2.0, 1.05, ROOM.d - 0.02), P(2.0, 1.0, ROOM.d - 0.15), P(-2.0, 1.0, ROOM.d - 0.15)])} fill="#5a3d27" stroke={INK} strokeWidth={1.5} />
       {boardText}
       <g transform={`translate(${P(-3.3, 2.75, ROOM.d - 0.02)[0]} ${P(-3.3, 2.75, ROOM.d - 0.02)[1]})`}>
-        <SignBoard x={0} y={0} w={130} h={44} text="ষষ্ঠ শ্রেণি" bg="#2f4a3c" size={24} />
+        <SignBoard x={0} y={0} w={130} h={44} text={classLabel} bg="#2f4a3c" size={24} />
       </g>
       {/* clock */}
       <circle cx={clockP.x} cy={clockP.y} r={clockP.s * 0.17} fill="#fbf8f0" stroke={INK} strokeWidth={2.5} />
@@ -217,8 +220,8 @@ export const ClassroomSet: React.FC<SetProps & {seated?: Seated[]; boardText?: R
         const r = clockP.s * 0.14;
         return <line key={k} x1={clockP.x + Math.sin(a) * r} y1={clockP.y - Math.cos(a) * r} x2={clockP.x + Math.sin(a) * r * 0.85} y2={clockP.y - Math.cos(a) * r * 0.85} stroke={INK} strokeWidth={1.5} />;
       })}
-      <line x1={clockP.x} y1={clockP.y} x2={clockP.x + clockP.s * 0.07} y2={clockP.y - clockP.s * 0.04} stroke={INK} strokeWidth={3} strokeLinecap="round" />
-      <line x1={clockP.x} y1={clockP.y} x2={clockP.x} y2={clockP.y - clockP.s * 0.12} stroke={INK} strokeWidth={2} strokeLinecap="round" />
+      <line x1={clockP.x} y1={clockP.y} x2={clockP.x + Math.sin(hrA) * clockP.s * 0.08} y2={clockP.y - Math.cos(hrA) * clockP.s * 0.08} stroke={INK} strokeWidth={3} strokeLinecap="round" />
+      <line x1={clockP.x} y1={clockP.y} x2={clockP.x + Math.sin(minA) * clockP.s * 0.12} y2={clockP.y - Math.cos(minA) * clockP.s * 0.12} stroke={INK} strokeWidth={2} strokeLinecap="round" />
       {/* ceiling fans */}
       {[fanP, fanP2].map((fp, i) => (
         <g key={`fan${i}`}>

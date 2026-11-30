@@ -200,14 +200,19 @@ export const FloorInsert: React.FC<{children: React.ReactNode; wet?: number}> = 
 );
 
 /** Mithu's right hand, palm to camera, blisters on index + middle fingers (continuity lock). */
-export const BlisterInsert: React.FC<{skin?: string; sleeve?: string; sleeveLine?: string}> = ({skin = '#b07a52', sleeve = '#b9a36a', sleeveLine = '#8f7a45'}) => {
+export const BlisterInsert: React.FC<{skin?: string; sleeve?: string; sleeveLine?: string; rain?: boolean; scars?: boolean; bg?: 'stall' | 'class'}> = ({skin = '#b07a52', sleeve = '#b9a36a', sleeveLine = '#8f7a45', rain = false, scars = false, bg = 'stall'}) => {
   const fingers = [
     {x: -95, len: 230, rot: -12, w: 54},
     {x: -32, len: 270, rot: -4, w: 58},
     {x: 32, len: 255, rot: 4, w: 56},
     {x: 92, len: 205, rot: 12, w: 50},
   ];
-  const blister = (cx: number, cy: number, r: number) => (
+  const blister = (cx: number, cy: number, r: number) =>
+    scars ? (
+      <g opacity={0.55}>
+        <ellipse cx={cx} cy={cy} rx={r * 0.8} ry={r * 0.55} fill={shade(skin, 0.18)} stroke={shade(skin, -0.22)} strokeWidth={2} />
+      </g>
+    ) : (
     <g>
       <ellipse cx={cx} cy={cy} rx={r} ry={r * 0.8} fill="#f1c9a8" stroke="#c0584a" strokeWidth={4} />
       <ellipse cx={cx - r * 0.3} cy={cy - r * 0.3} rx={r * 0.35} ry={r * 0.22} fill="#fff4e8" opacity={0.85} />
@@ -215,39 +220,53 @@ export const BlisterInsert: React.FC<{skin?: string; sleeve?: string; sleeveLine
   );
   return (
     <g>
-      {/* blurred stall background: wet counter + brick */}
-      <rect x={0} y={0} width={1920} height={1080} fill="#6f5a4c" />
-      {Array.from({length: 14}).map((_, r) => (
-        <rect key={r} x={0} y={r * 48} width={1920} height={44} fill={r % 2 ? '#7b5a48' : '#82604c'} opacity={0.6} />
-      ))}
-      <rect x={0} y={760} width={1920} height={320} fill="#5a3b26" />
-      <rect x={0} y={750} width={1920} height={20} fill="#6e4a2c" stroke={INK} strokeWidth={3} />
-      <rect x={0} y={0} width={1920} height={1080} fill="#56606a" opacity={0.25} />
-      <g transform="translate(960 640) rotate(-6)">
-        {/* sleeve */}
+      {bg === 'stall' ? (
+        <g>
+          {/* blurred stall background: wet counter + brick (under the stall roof: no rain in front of the hand) */}
+          <rect x={0} y={0} width={1920} height={1080} fill="#6f5a4c" />
+          {Array.from({length: 14}).map((_, r) => (
+            <rect key={r} x={0} y={r * 48} width={1920} height={44} fill={r % 2 ? '#7b5a48' : '#82604c'} opacity={0.6} />
+          ))}
+          <rect x={0} y={760} width={1920} height={320} fill="#5a3b26" />
+          <rect x={0} y={750} width={1920} height={20} fill="#6e4a2c" stroke={INK} strokeWidth={3} />
+          <rect x={0} y={0} width={1920} height={1080} fill="#56606a" opacity={rain ? 0.25 : 0.08} />
+        </g>
+      ) : (
+        <g>
+          {/* classroom: cream wall, green band, wooden desk top */}
+          <rect x={0} y={0} width={1920} height={1080} fill="#e6dcc2" />
+          <rect x={0} y={560} width={1920} height={220} fill="#8fae94" />
+          <rect x={0} y={760} width={1920} height={320} fill="#6a4226" />
+          <rect x={0} y={750} width={1920} height={20} fill="#7f5532" stroke={INK} strokeWidth={3} />
+        </g>
+      )}
+      <g transform="translate(960 640) scale(-1 1) rotate(-6)">
+        {/* sleeve — group is mirrored so this is the RIGHT hand, palm to camera, thumb on screen-right */}
         <path d="M-200,220 L-230,560 L230,560 L200,220Z" fill={sleeve} stroke={INK} strokeWidth={4} />
         {Array.from({length: 6}).map((_, i) => (
           <line key={i} x1={-200 + i * 80} y1={230} x2={-220 + i * 86} y2={560} stroke={sleeveLine} strokeWidth={6} opacity={0.6} />
         ))}
         {/* palm */}
         <path d="M-150,-40 C-160,80 -150,180 -100,240 L110,240 C160,180 170,80 150,-40 Z" fill={skin} stroke={INK} strokeWidth={5} />
-        {/* thumb (right hand, palm to camera => thumb on screen-left) */}
+        {/* thumb (drawn screen-left, mirrored by the parent transform to screen-right) */}
         <path d="M-140,60 C-230,10 -290,-70 -270,-110 C-250,-140 -210,-110 -180,-60 C-160,-30 -140,-10 -130,0Z" fill={skin} stroke={INK} strokeWidth={5} />
         {fingers.map((f, i) => (
           <g key={i} transform={`translate(${f.x} -30) rotate(${f.rot})`}>
             <rect x={-f.w / 2} y={-f.len} width={f.w} height={f.len + 20} rx={f.w / 2} fill={skin} stroke={INK} strokeWidth={5} />
             <path d={`M${-f.w / 2 + 8},${-f.len * 0.55} q${f.w / 2 - 8},8 ${f.w - 16},0 M${-f.w / 2 + 8},${-f.len * 0.25} q${f.w / 2 - 8},8 ${f.w - 16},0`} stroke={shade(skin, -0.25)} strokeWidth={3} fill="none" />
-            {/* index (i=0 is screen-left = index for a right palm facing camera) and middle carry blisters */}
+            {/* i=0 sits next to the thumb = index; i=1 = middle. Both carry the blisters (mirror keeps this) */}
             {i === 0 ? <>{blister(0, -f.len * 0.72, 17)}{blister(-2, -f.len * 0.38, 13)}</> : null}
             {i === 1 ? <>{blister(2, -f.len * 0.66, 18)}{blister(0, -f.len * 0.3, 12)}</> : null}
           </g>
         ))}
         <path d="M-110,40 q100,40 210,-10 M-100,120 q90,30 200,0" stroke={shade(skin, -0.3)} strokeWidth={4} fill="none" />
       </g>
-      {/* soft rain over the frame (does not hide the hand) */}
-      {Array.from({length: 50}).map((_, i) => (
-        <line key={i} x1={(i * 397) % 1920} y1={(i * 211) % 1000} x2={(i * 397) % 1920 - 10} y2={((i * 211) % 1000) + 50} stroke="#dfe6ec" strokeWidth={2} opacity={0.35} />
-      ))}
+      {/* rain only beyond the roof edge (top band), never in front of the hand */}
+      {rain && bg === 'stall'
+        ? Array.from({length: 24}).map((_, i) => (
+            <line key={i} x1={(i * 397) % 1920} y1={(i * 53) % 120} x2={(i * 397) % 1920 - 6} y2={((i * 53) % 120) + 34} stroke="#dfe6ec" strokeWidth={2} opacity={0.3} />
+          ))
+        : null}
     </g>
   );
 };

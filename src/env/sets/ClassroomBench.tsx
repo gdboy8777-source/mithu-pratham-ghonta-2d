@@ -73,11 +73,12 @@ export const ClassroomBenchSet: React.FC<
         <clipPath id={`benchWin${uid}`}>
           <path d="M1480,840 L1960,700 L1960,1230 L1480,1240Z" />
         </clipPath>
-        <path d="M1480,840 L1960,700 L1960,1230 L1480,1240Z" fill={rainy ? '#9aa6ae' : '#cfe6ea'} />
+        <path d="M1480,840 L1960,700 L1960,1230 L1480,1240Z" fill={rainy ? '#7c878f' : '#cfe6ea'} />
         <g clipPath={`url(#benchWin${uid})`}>
-          <rect x={1480} y={1060} width={480} height={200} fill={rainy ? '#5f7a5c' : '#7fae6a'} />
-          <Tree x={1760} y={1300} s={0.7} seed={12} tint={rainy ? -0.3 : 0} />
-          {rainy ? <Rain x={1480} y={700} w={480} h={560} frame={frame} density={60} opacity={0.8} /> : null}
+          <rect x={1480} y={1060} width={480} height={200} fill={rainy ? '#4c5f4c' : '#7fae6a'} />
+          <Tree x={1760} y={1300} s={0.7} seed={12} tint={rainy ? -0.5 : 0} />
+          {rainy ? <rect x={1480} y={700} width={480} height={560} fill="#56636c" opacity={0.35} /> : null}
+          {rainy ? <Rain x={1480} y={700} w={480} h={560} frame={frame} density={110} opacity={0.95} /> : null}
         </g>
         {Array.from({length: 6}).map((_, k) => {
           const t = (k + 1) / 7;

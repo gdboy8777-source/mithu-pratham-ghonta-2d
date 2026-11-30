@@ -9,24 +9,16 @@ import {POSES, Pose} from '../characters/pose';
 import {CharacterProps} from '../characters/Character';
 import {CharacterDef} from '../characters/types';
 import {SUMON, MITHU} from '../characters/cast';
+import {EXTRA_POOL, EXTRA_NOBAG} from '../characters/extras';
 import {TeaCup} from '../props/Props';
 import {INK, FONT_BN} from '../design/tokens';
 import {osc, walk, hash, lerp} from './anim';
 
 type AP = Partial<CharacterProps> & {seed?: number; talk?: boolean};
 
-/** Generic classmates (not Mithu, not Sumon): approved kid rig with varied skin, hair and height. */
-const mk = (b: CharacterDef, id: string, skin: string, hair: CharacterDef['hair'], h: number, bag: boolean): CharacterDef => {
-  const d: CharacterDef = {...b, id, nameBn: 'সহপাঠী', nameEn: 'Classmate', skin, hair, heightCm: h, tiredEyes: 0, blistersRightHand: false};
-  return bag ? d : {...d, outfits: {...d.outfits, school: {...d.outfits.school, bag: undefined}}};
-};
-export const EXTRAS = [
-  mk(SUMON, 'kid_a', '#9c6844', 'boyMessy', 138, false),
-  mk(MITHU, 'kid_b', '#c28c62', 'boyNeat', 145, false),
-  mk(SUMON, 'kid_c', '#8a5a3a', 'boyNeat', 143, false),
-  mk(MITHU, 'kid_d', '#b5835c', 'boyMessy', 140, false),
-];
-export const EXTRAS_BAG = EXTRAS.map((d, i) => mk(i % 2 ? MITHU : SUMON, d.id + '_bag', d.skin, d.hair, d.heightCm, true));
+/** Generic classmates (not Mithu, not Sumon): varied pool without Mithu's pen / tea stain. */
+export const EXTRAS = EXTRA_NOBAG.slice(0, 4);
+export const EXTRAS_BAG = EXTRA_POOL;
 
 /** Zoom wrapper for full-frame inserts: scale z around (cx, cy) which is moved to the frame centre. */
 export const Zm: React.FC<{z: number; cx?: number; cy?: number; children: React.ReactNode}> = ({z, cx = 960, cy = 540, children}) => <g transform={`translate(960 540) scale(${z}) translate(${-cx} ${-cy})`}>{children}</g>;
@@ -44,15 +36,102 @@ export const inClass = (def: CharacterDef, X: number, Z: number, o: AP = {}): Se
   const p = cproj(X, 0, Z);
   return {X, Z: Z + 0.35, node: <Actor def={def} x={p.x} y={p.y} scale={charScaleAt(Z)} pose={POSES.stand} expr="neutral" {...o} />};
 };
-export const ClassWide: React.FC<{c: Ctx; cam?: Cam; empty?: boolean; extra?: Seated[]; board?: React.ReactNode; tod?: string; uid: string; drop?: (s: Seated) => boolean}> = ({c, cam, empty = false, extra = [], board, tod = 'morning', uid, drop}) => (
-  <ClassroomSet uid={uid} cam={cam} tod={tod} frame={c.g} windowRain={tod === 'rain'} boardText={board} seated={[...kids(empty, uid).filter((k) => !(drop && drop(k))), ...extra]} />
-);
+/** Scene time + class sign for every classroom wide (story continuity: C3/C4). Keys are shot uids. */
+const CLASS_SCENE: Record<string, {clock: string; seven?: boolean}> = {
+  s3: {clock: '09:05'}, s4: {clock: '09:30'},
+  s7: {clock: '10:10'}, s8: {clock: '10:15'}, s10: {clock: '10:18'},
+  s28: {clock: '11:05'}, s33: {clock: '11:40'}, s34: {clock: '12:20'},
+  s39d: {clock: '10:10'}, s42: {clock: '09:15'}, s79: {clock: '09:10'},
+  s90: {clock: '09:10', seven: true}, s91: {clock: '09:35', seven: true}, s92: {clock: '09:35', seven: true},
+  s94w: {clock: '09:36', seven: true}, s95: {clock: '09:37', seven: true}, s97: {clock: '10:00', seven: true},
+  s98: {clock: '08:55', seven: true}, s103: {clock: '09:20', seven: true},
+};
+export const ClassWide: React.FC<{c: Ctx; cam?: Cam; empty?: boolean; extra?: Seated[]; board?: React.ReactNode; tod?: string; uid: string; drop?: (s: Seated) => boolean; clock?: string; seated?: Seated[]}> = ({c, cam, empty = false, extra = [], board, tod = 'morning', uid, drop, clock, seated}) => {
+  const sc = CLASS_SCENE[uid] ?? {clock: '09:30'};
+  return (
+    <ClassroomSet
+      uid={uid}
+      cam={cam}
+      tod={tod}
+      frame={c.g}
+      windowRain={tod === 'rain'}
+      boardText={board}
+      clock={clock ?? sc.clock}
+      classLabel={sc.seven ? 'সপ্তম শ্রেণি' : 'ষষ্ঠ শ্রেণি'}
+      seated={seated ?? [...kids(empty, uid).filter((k) => !(drop && drop(k))), ...extra]}
+    />
+  );
+};
+
+/** Board content per scene (C2). 'sum' / 'solved' use only the approved numbers; 'lesson' is illegible chalk
+ *  handwriting + a diagram (another lesson, no invented text); 'erased' is a wiped board with chalk haze. */
+export const Chalk: React.FC<{k: 'sum' | 'solved' | 'lesson' | 'erased'; seed?: number}> = ({k, seed = 1}) => {
+  if (k === 'sum' || k === 'solved') {
+    const p = cproj(-1.6, 2.2, 9.39);
+    const fs = 34 * (p.s / 110);
+    return (
+      <g fill="#f4f4ee" fontFamily={FONT_BN} opacity={0.92}>
+        <text x={p.x} y={p.y} fontSize={fs}>{k === 'sum' ? '২৫০ × ৫ = ?' : '২৫০ × ৫ = ১২৫০'}</text>
+        <text x={p.x} y={p.y + 44 * (p.s / 110)} fontSize={fs}>{k === 'sum' ? '২০০০ − ? = ?' : '২০০০ − ১২৫০ = ৭৫০'}</text>
+      </g>
+    );
+  }
+  const L = cproj(-1.85, 2.3, 9.39);
+  const R = cproj(1.85, 1.2, 9.39);
+  const w = R.x - L.x;
+  const h = R.y - L.y;
+  if (k === 'erased') {
+    return (
+      <g opacity={0.5}>
+        {[0, 1, 2].map((i) => (
+          <path key={i} d={`M${L.x + w * (0.05 + 0.3 * i)},${L.y + h * (0.25 + 0.2 * hash(seed + i))} q${w * 0.12},${-h * 0.15} ${w * 0.25},0 t${w * 0.2},${h * 0.05}`} stroke="#e8efe9" strokeWidth={h * 0.12} strokeLinecap="round" fill="none" opacity={0.12} />
+        ))}
+      </g>
+    );
+  }
+  // illegible handwriting rows: short wavy scribbles of varied length, plus a simple diagram
+  const rows = 4;
+  const diagRight = hash(seed * 3) > 0.5;
+  const textW = w * 0.6;
+  const x0 = diagRight ? L.x + w * 0.04 : L.x + w * 0.36;
+  return (
+    <g stroke="#eef2ec" strokeWidth={Math.max(1.4, h * 0.012)} fill="none" strokeLinecap="round" opacity={0.85}>
+      {Array.from({length: rows}).map((_, r) => {
+        let x = x0 + (r === 0 ? 0 : w * 0.02);
+        const y = L.y + h * (0.14 + r * 0.2);
+        const words: React.ReactNode[] = [];
+        let n = 0;
+        while (x < x0 + textW * (r === 0 ? 0.55 : 0.75 + 0.25 * hash(seed + r * 7)) && n < 9) {
+          const ww = w * (0.04 + 0.06 * hash(seed * 11 + r * 5 + n));
+          const amp = h * 0.03;
+          const segs = Math.max(2, Math.round(ww / (w * 0.012)));
+          let d = `M${x},${y}`;
+          for (let i = 1; i <= segs; i++) d += ` L${x + (ww * i) / segs},${y + (i % 2 ? -amp : amp * 0.4) * (0.6 + 0.4 * hash(seed + r + n + i))}`;
+          words.push(<path key={n} d={d} />);
+          if (r === 0 && n === 0) words.push(<line key="ul" x1={x} y1={y + h * 0.06} x2={x + ww * 1.8} y2={y + h * 0.06} />);
+          x += ww + w * 0.025;
+          n++;
+        }
+        return <g key={r}>{words}</g>;
+      })}
+      {(() => {
+        const cx = diagRight ? L.x + w * 0.82 : L.x + w * 0.16;
+        const cy = L.y + h * 0.5;
+        const r = h * 0.28;
+        const kind = Math.floor(hash(seed * 5) * 3);
+        if (kind === 0) return <path d={`M${cx - r},${cy + r} L${cx + r},${cy + r} L${cx - r * 0.2},${cy - r} Z`} />;
+        if (kind === 1) return <g><circle cx={cx} cy={cy} r={r} /><line x1={cx} y1={cy} x2={cx + r} y2={cy} /></g>;
+        return <g><rect x={cx - r} y={cy - r * 0.7} width={r * 2} height={r * 1.4} /><line x1={cx - r} y1={cy + r * 0.7} x2={cx + r} y2={cy - r * 0.7} /></g>;
+      })()}
+    </g>
+  );
+};
 
 // ------------------------------------------------------------------ reverse bench (from the board side)
 const backKid = (c: Ctx, x: number, i: number, expr: string, look: number) => {
   const w = osc(c.g, 26 + i * 3, i) * 6;
   const pose: Pose = {...POSES.sitWrite, armR: {...POSES.sitWrite.armR, elbow: 70 + w}};
-  return <Actor key={i} def={EXTRAS[i % 4]} outfit="school" x={x} y={1335} scale={CHAR_SCALE * 0.85} anchor="hip" pose={look ? SEAT_POSE : pose} turn={[10, -5, 5, -10, 0, -15][i] + look} expr={expr} shadow={false} seed={i * 31} talk={false} />;
+  return <Actor key={i} def={EXTRA_NOBAG[i % 6]} outfit="school" x={x} y={1335} scale={CHAR_SCALE * 0.85} anchor="hip" pose={look ? SEAT_POSE : pose} turn={[10, -5, 5, -10, 0, -15][i] + look} expr={expr} shadow={false} seed={i * 31} talk={false} />;
 };
 export const BackRow: React.FC<{c: Ctx; expr?: string; look?: number}> = ({c, expr = 'neutral', look = 0}) => (
   <>{[330, 530, 970, 1170, 1550, 1750].map((x, i) => backKid(c, x, i, expr, look))}</>
@@ -106,7 +185,7 @@ export const Students: React.FC<{c: Ctx; ground: number; n?: number; x0?: number
       const pose = moving ? walk(x - start, 110 + i * 6, i % 3 === 0 ? POSES.strap : undefined) : POSES.standRelaxed;
       return (
         <g key={i}>
-          <Actor def={EXTRAS_BAG[i % 4]} outfit="school" x={x} y={ground + dy} turn={moving ? 80 : 40} pose={pose} expr={i % 2 ? 'happy' : 'neutral'} seed={seed * 11 + i} talk={false} />
+          <Actor def={EXTRAS_BAG[i % 6]} outfit="school" x={x} y={ground + dy} turn={moving ? 80 : 40} pose={pose} expr={i % 2 ? 'happy' : 'neutral'} seed={seed * 11 + i} talk={false} />
           {umbrellas ? <path d={`M${x - 70},${ground + dy - 360} q70,-70 140,0 Z M${x},${ground + dy - 360} l0,90`} fill={['#2f3f6a', '#7a2f2b', '#2f5e3a'][i % 3]} stroke={INK} strokeWidth={3} /> : null}
         </g>
       );
@@ -151,3 +230,39 @@ export const PovHands: React.FC<{y?: number; children?: React.ReactNode; sway?: 
   </g>
 );
 import {Hand} from '../design/Inserts';
+
+// ------------------------------------------------------------------ tea-stall regulars (C8)
+import {STALL_CROWD} from '../characters/extras';
+type CrowdSlot = {i: number; x: number; sit: boolean; turn: number; cup?: boolean};
+const CROWD_SLOTS: CrowdSlot[] = [
+  {i: 0, x: 720, sit: true, turn: 40, cup: true},
+  {i: 1, x: 900, sit: true, turn: 25, cup: true},
+  {i: 2, x: 1090, sit: true, turn: -15},
+  {i: 3, x: 1420, sit: false, turn: -60, cup: true},
+  {i: 4, x: 1620, sit: false, turn: -50},
+  {i: 5, x: 520, sit: false, turn: 55, cup: true},
+];
+/** Customers filling the stall. `arrive[k]` = local frame when standing slot k walks in (seated slots are already there).
+ *  `call` = {k, at}: that customer raises a hand toward Mithu from frame `at` (calls him by name). */
+export const StallCrowd: React.FC<{c: Ctx; n?: number; arrive?: number[]; call?: {k: number; at: number}; nod?: number}> = ({c, n = 6, arrive = [], call}) => (
+  <>
+    {CROWD_SLOTS.slice(0, n).map((s, k) => {
+      const def = STALL_CROWD[s.i];
+      const sip = (1 + osc(c.g, 70 + k * 9, k * 2)) / 2;
+      const calling = call && call.k === k && c.f >= call.at;
+      const callPose: Partial<Pose> = calling ? {armR: {out: 30, fwd: 70, elbow: 50 + 20 * Math.max(0, osc(c.g, 14, k)), hand: 'open', front: true}} : {};
+      if (s.sit) {
+        const pose: Pose = {...POSES.sit, armR: {out: 10, fwd: 60, elbow: 70 + 30 * sip, hand: 'hold', front: true}, ...callPose};
+        return <Actor key={k} def={def} x={s.x} y={STALL.benchSeat + 12} anchor="hip" pose={pose} turn={s.turn} holdR={s.cup && !calling ? <TeaCup s={0.5} y={6} /> : undefined} shadow={false} expr={calling ? 'happy' : 'neutral'} seed={k * 17} talk={false} />;
+      }
+      const at = arrive[k] ?? -1;
+      if (c.f < at) return null;
+      const dir = s.x < 900 ? -1 : 1;
+      const t = at < 0 ? 1 : Math.min(1, (c.f - at) / 34);
+      const x = s.x + dir * 420 * (1 - t);
+      const moving = t < 1;
+      const pose: Pose = moving ? walk(c.f * 4, 110) : {...POSES.standRelaxed, armR: {out: 10, fwd: 55, elbow: 60 + 30 * sip, hand: 'hold', front: true}, ...callPose};
+      return <Actor key={k} def={def} x={x} y={STALL.ground + (k % 2) * 14} pose={pose} turn={moving ? -dir * 80 : s.turn} holdR={s.cup && !moving && !calling ? <TeaCup s={0.5} y={8} /> : undefined} expr={calling ? 'happy' : 'neutral'} seed={k * 17} talk={false} />;
+    })}
+  </>
+);

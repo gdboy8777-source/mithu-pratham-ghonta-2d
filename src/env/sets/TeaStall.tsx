@@ -253,7 +253,33 @@ export const TeaStallSet: React.FC<SetProps & {shutter?: number; bus?: {x: numbe
           {fg}
         </Layer>
       ) : null}
-      {rain ? <Rain w={1920} h={1080} frame={frame} /> : null}
+      {rain
+        ? (() => {
+            // Rain only outdoors: the stall interior (under the tin roof) is masked out; drips fall from the roof edge.
+            const sc = (wx: number, wy: number) => ({x: 960 + (wx - cam.x) * cam.zoom, y: 540 + (wy - cam.y) * cam.zoom});
+            const a = sc(420, 905);
+            const b = sc(1680, 1600);
+            const id = `stallRainClip${uid}`;
+            return (
+              <g>
+                <clipPath id={id}>
+                  <path clipRule="evenodd" d={`M-10,-10 H1930 V1090 H-10 Z M${a.x},${a.y} H${b.x} V${b.y} H${a.x} Z`} />
+                </clipPath>
+                <g clipPath={`url(#${id})`}>
+                  <Rain w={1920} h={1080} frame={frame} />
+                </g>
+                <g stroke="#dfe8ee" strokeWidth={Math.max(1.5, 1.2 * cam.zoom)} strokeLinecap="round" opacity={0.6}>
+                  {Array.from({length: 26}).map((_, i) => {
+                    const wx = 430 + i * 48 + rand(i * 7.1) * 20;
+                    const ph = (frame * (6 + rand(i) * 3) + rand(i * 3.3) * 70) % 70;
+                    const p0 = sc(wx, 905 + ph);
+                    return <line key={i} x1={p0.x} y1={p0.y} x2={p0.x} y2={p0.y + 18 * cam.zoom} />;
+                  })}
+                </g>
+              </g>
+            );
+          })()
+        : null}
     </g>
   );
 };

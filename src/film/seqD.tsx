@@ -2,8 +2,9 @@
 import React from 'react';
 import {ShotDef, Actor, exprAt, keyAt} from './core';
 import {seg, camMove, camPath, push, posePath, walkTo, walk, run, osc, mixPose} from './anim';
-import {dA, dB} from './timing';
-import {Zm, pick, inClass, ClassWide, Bench, BENCH, mithuSeat, mithuStand, DeskBook, OpenBook, Stall, STALL, Students, EXTRAS} from './stage';
+import {dA, dB, sA} from './timing';
+import {NewLedgerInsert, PledgePageInsert, ShirtAromaInsert} from './inserts3';
+import {Chalk, Zm, pick, inClass, ClassWide, Bench, BENCH, mithuSeat, mithuStand, DeskBook, OpenBook, Stall, STALL, Students, EXTRAS, EXTRAS_BAG} from './stage';
 import {RegisterInsert, LedgerInsert, BlisterInsert, FloorInsert} from '../design/Inserts';
 import {ResultInsert, PledgeInsert, ClockInsert, BookLedgerInsert, NotebookInsert} from './inserts2';
 import {SchoolExteriorSet, SCHOOL} from '../env/sets/SchoolExterior';
@@ -64,7 +65,7 @@ export const SEQ_D: ShotDef[] = [
       const off = c.g - c.f;
       const sirA = dA('D50') - off - 10;
       const miA = dA('D51') - off - 8;
-      if (c.f < sirA) return <Zm z={1 + 0.05 * seg(c.f, 0, sirA)}>{<BlisterInsert sleeve="#fbfaf6" sleeveLine="#e2ddd0" />}</Zm>;
+      if (c.f < sirA) return <Zm z={1 + 0.05 * seg(c.f, 0, sirA)}>{<BlisterInsert sleeve="#fbfaf6" sleeveLine="#e2ddd0" scars bg="class" />}</Zm>;
       if (c.f < miA) return <Bench c={c} uid="s81s" cam={{x: 820, y: 1100, zoom: 3.0}} mithu={<><Actor def={CLASS_SIR} x={800} y={BENCH.floor - 4} turn={50} pose={POSES.holdFront} holdL={reg} expr="gentle" />{mithuSeat({def: MITHU, outfit: 'clean', pose: POSES.sit, turn: -30, expr: 'neutral'})}</>} desk={<OpenBook x={BENCH.narratorX} />} />;
       return <Bench c={c} uid="s81m" cam={push({x: 1150, y: 1210, zoom: 3.2}, 0.04, c.f - miA, c.dur - miA)} mithu={<><Actor def={CLASS_SIR} x={800} y={BENCH.floor - 4} turn={50} pose={POSES.holdFront} holdL={reg} expr="gentle" />{mithuSeat({def: MITHU, outfit: 'clean', pose: POSES.sit, turn: -30, expr: 'happy'})}</>} desk={<><DeskBook /><OpenBook x={BENCH.narratorX} /></>} />;
     },
@@ -130,7 +131,13 @@ export const SEQ_D: ShotDef[] = [
   {
     shot: 87,
     tod: 'neutral',
-    render: (c) => <Zm z={1.04 + 0.06 * seg(c.f, c.dur * 0.6, c.dur)} cx={960} cy={keyAt([[0, 420], [c.dur * 0.7, 680]], c.f)}>{<LedgerInsert reveal={4} highlight={c.f > c.dur * 0.6 ? 3 : -1} />}</Zm>,
+    render: (c) => {
+      // C1: the NEW account book — the five narrated entries appear on their words; ✓ beside আম্মার স্যান্ডেল.
+      const off = c.g - c.f;
+      const n = [256, 257, 258, 259, 260].reduce((acc, i) => acc + seg(c.f, sA(i) - off, sA(i) - off + 14), 0);
+      const last = sA(260) - off;
+      return <Zm z={1.02 + 0.08 * seg(c.f, last - 20, c.dur)} cx={960} cy={keyAt([[0, 470], [last - 20, 470], [last + 30, 760]], c.f)}>{<NewLedgerInsert uid="s87" n={n} tick={seg(c.f, last + 40, last + 58)} />}</Zm>;
+    },
   },
   {
     shot: 88,
@@ -166,9 +173,10 @@ export const SEQ_D: ShotDef[] = [
     tod: 'neutral',
     render: (c) => {
       const off = c.g - c.f;
+      // C17: “লেখা ছিল” — already written. Cover opens on the first sentence, his finger arrives on “নিজের হাতে”.
       const w0 = dA('W05') - off;
-      const w1 = dB('W05') - off;
-      return <Zm z={1 + 0.07 * seg(c.f, 0, c.dur)} cx={960} cy={500}>{<PledgeInsert uid="s89" p={c.f < w0 ? 0 : seg(c.f, w0, w1, (t) => t)} />}</Zm>;
+      const fA = sA(266) - off;
+      return <Zm z={1 + 0.08 * seg(c.f, 0, c.dur)} cx={960} cy={keyAt([[0, 520], [w0, 520], [c.dur, 500]], c.f)}>{<PledgePageInsert open={seg(c.f, 8, 46)} finger={seg(c.f, fA, fA + 26)} />}</Zm>;
     },
   },
   {
@@ -176,7 +184,7 @@ export const SEQ_D: ShotDef[] = [
     tod: 'morning',
     render: (c) => {
       const cam = camMove({x: 960, y: 430, zoom: 2.0}, {x: 1400, y: 560, zoom: 2.0}, c.f, c.dur * 0.2, c.dur * 0.9);
-      return <ClassWide c={c} uid="s90" cam={cam} board={<BoardSum />} extra={[inClass(CLASS_SIR, 0.4, 8.6, {turn: -40, pose: POSES.holdFront, holdL: reg}), sumonDoor({pose: POSES.strap})]} />;
+      return <ClassWide c={c} uid="s90" cam={cam} board={<Chalk k="lesson" seed={5} />} extra={[inClass(CLASS_SIR, 0.4, 8.6, {turn: -40, pose: POSES.holdFront, holdL: reg}), sumonDoor({pose: POSES.strap})]} />;
     },
   },
   {
@@ -187,7 +195,7 @@ export const SEQ_D: ShotDef[] = [
       const d57 = dA('D57') - off;
       const sp = cproj(2.6, 0, 8.3);
       const cam = c.f < d57 - 6 ? {x: 1130, y: 500, zoom: 2.1} : {x: sp.x + 40, y: sp.y - 150, zoom: 3.0};
-      return <ClassWide c={c} uid="s91" cam={cam} empty={false} extra={[inClass(CLASS_SIR, 2.6, 8.3, {turn: keyAt([[0, -60], [d57 - 30, 70]], c.f), pose: c.f > d57 ? palm : POSES.holdFront, holdL: reg, expr: 'stern'}), sumonDoor()]} />;
+      return <ClassWide c={c} uid="s91" cam={cam} board={<Chalk k="lesson" seed={5} />} empty={false} extra={[inClass(CLASS_SIR, 2.6, 8.3, {turn: keyAt([[0, -60], [d57 - 30, 70]], c.f), pose: c.f > d57 ? palm : POSES.holdFront, holdL: reg, expr: 'stern'}), sumonDoor()]} />;
     },
   },
   {
@@ -195,7 +203,7 @@ export const SEQ_D: ShotDef[] = [
     tod: 'morning',
     render: (c) => {
       const sp = cproj(3.55, 0, 7.95);
-      return <ClassWide c={c} uid="s92" drop={(k) => k.X > 0.8} cam={{x: sp.x - 20, y: sp.y - 165, zoom: 5.0}} extra={[sumonDoor({blink: c.f > c.dur * 0.6 && c.f < c.dur * 0.6 + 5 ? 1 : undefined})]} />;
+      return <ClassWide c={c} uid="s92" board={<Chalk k="lesson" seed={5} />} drop={(k) => k.X > 0.8} cam={{x: sp.x - 20, y: sp.y - 165, zoom: 5.0}} extra={[sumonDoor({blink: c.f > c.dur * 0.6 && c.f < c.dur * 0.6 + 5 ? 1 : undefined})]} />;
     },
   },
   {
@@ -215,7 +223,7 @@ export const SEQ_D: ShotDef[] = [
       const off = c.g - c.f;
       const end = dB('D58') - off + 10;
       if (c.f < end) return <Bench c={c} uid="s94" cam={push({x: 1080, y: 1230, zoom: 2.2}, 0.1, c.f, end)} back="surprised" look={25} mithu={mithuStand({def: MITHU, outfit: 'clean', pose: POSES.explain, turn: -40, expr: 'determined'})} desk={<><DeskBook /><OpenBook x={BENCH.narratorX} /></>} />;
-      return <ClassWide c={c} uid="s94w" cam={{x: 1000, y: 560, zoom: 1.2}} extra={[inClass(CLASS_SIR, 2.6, 8.3, {turn: 160, pose: POSES.holdFront, holdL: reg, expr: 'surprised'}), sumonDoor()]} />;
+      return <ClassWide c={c} uid="s94w" board={<Chalk k="lesson" seed={5} />} cam={{x: 1000, y: 560, zoom: 1.2}} extra={[inClass(CLASS_SIR, 2.6, 8.3, {turn: 160, pose: POSES.holdFront, holdL: reg, expr: 'surprised'}), sumonDoor()]} />;
     },
   },
   {
@@ -229,7 +237,7 @@ export const SEQ_D: ShotDef[] = [
       const sx = 3.55 - lead * 0.25;
       const tx = 2.6 + lead * 0.3;
       const cam = camMove({x: 1150, y: 520, zoom: 2.0}, {x: 1230, y: 480, zoom: 2.6}, c.f, 0, d59);
-      return <ClassWide c={c} uid="s95" cam={cam} extra={[inClass(CLASS_SIR, tx, 8.0, {turn: keyAt([[0, 90], [d59 - 20, 60]], c.f), pose: c.f > d59 - 20 ? {...palm, lean: 14} : {...walk(c.f * 3, 120), armR: {out: 30, fwd: 40, elbow: 40, hand: 'open', front: true}}, expr: 'gentle'}), inClass(SUMON, sx, 7.95, {outfit: 'school', turn: -60, pose: POSES.strap, expr: 'sad', talk: false})]} />;
+      return <ClassWide c={c} uid="s95" board={<Chalk k="lesson" seed={5} />} cam={cam} extra={[inClass(CLASS_SIR, tx, 8.0, {turn: keyAt([[0, 90], [d59 - 20, 60]], c.f), pose: c.f > d59 - 20 ? {...palm, lean: 14} : {...walk(c.f * 3, 120), armR: {out: 30, fwd: 40, elbow: 40, hand: 'open', front: true}}, expr: 'gentle'}), inClass(SUMON, sx, 7.95, {outfit: 'school', turn: -60, pose: POSES.strap, expr: 'sad', talk: false})]} />;
     },
   },
   {
@@ -256,24 +264,36 @@ export const SEQ_D: ShotDef[] = [
     tod: 'morning',
     render: (c) => {
       const cam = camMove({x: 920, y: 560, zoom: 2.2}, {x: 960, y: 540, zoom: 1.05}, c.f, 0, c.dur);
-      return <ClassWide c={c} uid="s97" cam={cam} extra={[inClass(CLASS_SIR, 1.6, 8.0, {turn: 120, pose: {...POSES.holdFront, headNod: 0.1}, holdL: reg, expr: 'gentle', talk: false}), inClass(SUMON, 1.9, 7.6, {outfit: 'school', turn: 200, pose: POSES.strap, talk: false})]} />;
+      return <ClassWide c={c} uid="s97" board={<Chalk k="lesson" seed={6} />} cam={cam} extra={[inClass(CLASS_SIR, 1.6, 8.0, {turn: 120, pose: {...POSES.holdFront, headNod: 0.1}, holdL: reg, expr: 'gentle', talk: false}), inClass(SUMON, 1.9, 7.6, {outfit: 'school', turn: 200, pose: POSES.strap, talk: false})]} />;
     },
   },
   {
     shot: 98,
     tod: 'morning',
     render: (c) => {
-      if (c.f < c.dur * 0.45) return <SchoolExteriorSet uid="s98" cam={camMove({x: 1300, y: 1250, zoom: 0.62}, {x: 1700, y: 1250, zoom: 0.62}, c.f, 0, c.dur * 0.45)} tod="morning" frame={c.g} actors={<Students c={c} ground={SCHOOL.ground} n={4} x0={900} x1={2600} seed={41} />} />;
-      return <Bench c={c} uid="s98b" cam={camMove(BENCH.base, BENCH.medium, c.f, c.dur * 0.45, c.dur)} mithu={mithuSeat({def: MITHU, outfit: 'clean', pose: writeSit, turn: -12, expr: 'gentle'})} desk={<><OpenBook x={BENCH.mithuX + 40} /><OpenBook x={BENCH.narratorX} /></>} />;
+      // C12: bell exterior → an EMPTY classroom at 8:55; Mithu is the first one in; a classmate only follows at the end.
+      const cut = Math.round(c.dur * 0.36);
+      if (c.f < cut) return <SchoolExteriorSet uid="s98" cam={camMove({x: 1300, y: 1250, zoom: 0.62}, {x: 1500, y: 1250, zoom: 0.62}, c.f, 0, cut)} tod="morning" frame={c.g} actors={<Students c={c} ground={SCHOOL.ground} n={3} x0={900} x1={2600} seed={41} />} />;
+      const f = c.f - cut;
+      const D = c.dur - cut;
+      const t = seg(f, 4, D * 0.8);
+      const X = 3.55 + (1.7 - 3.55) * t;
+      const Z = 7.95 + (7.2 - 7.95) * t;
+      const moving = t > 0 && t < 1;
+      const mithuIn = inClass(MITHU, X, Z, {outfit: 'clean', turn: moving ? -75 : -40, pose: moving ? walk(f * 5, 40, POSES.strap) : POSES.strap, expr: 'gentle', talk: false});
+      const kidIn = f > D * 0.72 ? [inClass(EXTRAS_BAG[2], 3.55, 7.95, {outfit: 'school', turn: -70, pose: walk((f - D * 0.72) * 5, 40, POSES.strap), expr: 'neutral', talk: false})] : [];
+      const sp = cproj(2.7, 1.1, 7.6);
+      return <ClassWide c={c} uid="s98" board={<Chalk k="erased" seed={3} />} cam={camMove({x: sp.x, y: sp.y, zoom: 2.0}, {x: sp.x - 40, y: sp.y + 6, zoom: 2.1}, f, 0, D)} seated={[mithuIn, ...kidIn]} />;
     },
   },
   {
     shot: 99,
     tod: 'afternoon',
     render: (c) => {
-      if (c.f < 40) return <Zm z={1.04}>{<NotebookInsert uid="s99" lines={['২৫০ × ৫ = ১২৫০']} sums p={1} />}</Zm>;
-      const m = walkTo(c.f, 40, c.dur * 0.75, 300, 1000, 120, POSES.strap, POSES.strap);
-      return <Resolution c={c} uid="s99b" cam={camMove({x: 1150, y: 1230, zoom: 1.0}, {x: 1150, y: 1230, zoom: 1.15}, c.f, 40, c.dur)} mithu={{x: m.x, y: STALL.ground + 20, anchor: 'feet', turn: m.moving ? 75 : 30, pose: m.pose, holdL: undefined, expr: 'happy', shadow: true}} />;
+      // C7: “শার্টে চায়ের হালকা গন্ধ” → ECU of the shirt pocket with a faint tea mark and an aroma wisp.
+      if (c.f < 64) return <Zm z={1.02 + 0.04 * seg(c.f, 0, 64)} cx={1100} cy={600}>{<ShirtAromaInsert f={c.g} />}</Zm>;
+      const m = walkTo(c.f, 64, c.dur * 0.8, 300, 1000, 120, POSES.strap, POSES.strap);
+      return <Resolution c={c} uid="s99b" cam={camMove({x: 1150, y: 1230, zoom: 1.0}, {x: 1150, y: 1230, zoom: 1.15}, c.f, 64, c.dur)} mithu={{x: m.x, y: STALL.ground + 20, anchor: 'feet', turn: m.moving ? 75 : 30, pose: m.pose, holdL: undefined, expr: 'happy', shadow: true}} />;
     },
   },
   {shot: 100, tod: 'afternoon', render: (c) => <Resolution c={c} uid="s100" cam={{x: 1150, y: 1230, zoom: 1.15}} customers />},
@@ -296,7 +316,7 @@ export const SEQ_D: ShotDef[] = [
     tod: 'morning',
     render: (c) => {
       const cam = camPath([[0, {x: 1100, y: 540, zoom: 1.4}], [c.dur * 0.6, {x: 1260, y: 520, zoom: 2.0}], [c.dur, {x: 1000, y: 600, zoom: 1.9}]], c.f);
-      return <ClassWide c={c} uid="s103" cam={cam} board={<BoardSum />} />;
+      return <ClassWide c={c} uid="s103" cam={cam} board={<Chalk k="lesson" seed={7} />} />;
     },
   },
   {shot: 104, tod: 'neutral', render: (c) => <Zm z={1 + 0.05 * seg(c.f, 0, c.dur)} cx={900} cy={540}>{<BookLedgerInsert p={1} />}</Zm>},

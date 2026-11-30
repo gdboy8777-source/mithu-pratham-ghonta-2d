@@ -140,6 +140,7 @@ export const Stall: React.FC<{cam?: Cam; tod?: string; frame?: number; shutter?:
 };
 
 export const SEAT_POSE = {...POSES.sit, armR: {out: 16, fwd: 18, elbow: 55, back: true}, armL: {out: 16, fwd: 18, elbow: 55, back: true}, lean: 8, headNod: 0.1};
+import {EXTRA_NOBAG} from '../characters/extras';
 export const noBag = (d: CharacterDef): CharacterDef => ({...d, outfits: {...d.outfits, school: {...d.outfits.school, bag: undefined}}});
 export const KIDS = [noBag(SUMON), noBag(MITHU)];
 export const classSeated = (empty?: boolean, uid = ''): Seated[] => {
@@ -153,7 +154,7 @@ export const classSeated = (empty?: boolean, uid = ''): Seated[] => {
         if (empty && isMithu) return;
         if ((r * 4 + c + k) % 3 === 2 && !isMithu) return; // gaps
         const p = cproj(X + dx, 0.45, Z - 0.42);
-        const def = isMithu ? KIDS[1] : KIDS[(r + c + k) % 2];
+        const def = isMithu ? KIDS[1] : EXTRA_NOBAG[(r * 5 + c * 2 + k * 3) % EXTRA_NOBAG.length];
         const cid = `kid${uid}_${r}_${c}_${k}`;
         kids.push({
           X: X + dx,

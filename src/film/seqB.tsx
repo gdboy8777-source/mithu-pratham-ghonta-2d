@@ -3,7 +3,7 @@ import React from 'react';
 import {ShotDef, Actor, exprAt, keyAt} from './core';
 import {seg, camMove, camPath, push, posePath, walkTo, walk, osc, mixPose} from './anim';
 import {dA, dB, sA, shotSents} from './timing';
-import {Zm, pick, inClass, ClassWide, Bench, BENCH, mithuSeat, mithuStand, DeskBook, OpenBook, Stall, STALL, Students, RainFx, PovHands, EXTRAS} from './stage';
+import {Chalk, Zm, pick, inClass, ClassWide, Bench, BENCH, mithuSeat, mithuStand, DeskBook, OpenBook, Stall, STALL, Students, RainFx, PovHands, EXTRAS} from './stage';
 import {EssayInsert, LedgerInsert, BlisterInsert, RegisterInsert, TeaTray} from '../design/Inserts';
 import {NotebookInsert, ResultInsert, ClockInsert, TwoHandsInsert} from './inserts2';
 import {SchoolExteriorSet, SCHOOL} from '../env/sets/SchoolExterior';
@@ -111,7 +111,7 @@ export const SEQ_B: ShotDef[] = [
     tod: 'morning',
     render: (c) => {
       if (c.f < c.dur * 0.6) return <Zm z={1 + 0.08 * seg(c.f, 0, c.dur * 0.6)} cx={760} cy={430}>{<ResultInsert p={seg(c.f, 0, 20)} />}</Zm>;
-      return <ClassWide c={c} uid="s33" cam={{x: 900, y: 560, zoom: 1.5}} extra={[inClass(MITHU, -3.0, 5.6, {outfit: 'school', turn: 160, pose: POSES.holdFront, holdR: <rect x={-20} y={-40} width={40} height={52} fill="#fbf6ea" stroke={INK} strokeWidth={2} />})]} />;
+      return <ClassWide c={c} uid="s33" cam={{x: 900, y: 560, zoom: 1.5}} board={<Chalk k="lesson" seed={4} />} extra={[inClass(MITHU, -3.0, 5.6, {outfit: 'school', turn: 160, pose: POSES.holdFront, holdR: <rect x={-20} y={-40} width={40} height={52} fill="#fbf6ea" stroke={INK} strokeWidth={2} />})]} />;
     },
   },
   {
@@ -119,7 +119,7 @@ export const SEQ_B: ShotDef[] = [
     tod: 'neutral',
     render: (c) => {
       const x = keyAt([[0, 0.8], [c.dur, -1.2]], c.f);
-      return <ClassWide c={c} uid="s34" tod="neutral" cam={camMove({x: 700, y: 640, zoom: 1.7}, {x: 640, y: 680, zoom: 2.0}, c.f, 0, c.dur)} empty extra={[inClass(TEACHER2, x, 8.2, {turn: keyAt([[0, -80], [c.dur, -100]], c.f), pose: walk(c.f * 6, 110, POSES.holdFront), holdR: <rect x={-24} y={-30} width={48} height={40} fill="#fbf6ea" stroke={INK} strokeWidth={2} />, talk: false})]} />;
+      return <ClassWide c={c} uid="s34" tod="neutral" board={<Chalk k="erased" seed={2} />} cam={camMove({x: 700, y: 640, zoom: 1.7}, {x: 640, y: 680, zoom: 2.0}, c.f, 0, c.dur)} empty extra={[inClass(TEACHER2, x, 8.2, {turn: keyAt([[0, -80], [c.dur, -100]], c.f), pose: walk(c.f * 6, 110, POSES.holdFront), holdR: <rect x={-24} y={-30} width={48} height={40} fill="#fbf6ea" stroke={INK} strokeWidth={2} />, talk: false})]} />;
     },
   },
   {
@@ -199,7 +199,6 @@ export const SEQ_B: ShotDef[] = [
   {
     shot: 41,
     tod: 'rain',
-    overlay: (c) => <RainFx f={c.g} o={0.15} n={50} />,
     render: (c) => {
       const p = pick(c.f, [c.dur * 0.36, c.dur * 0.5, c.dur * 0.75, c.dur * 0.86], [0, 1, 2, 3, 4]);
       if (p.i === 1) return <ClockInsert h={10} m={0} rain />;
@@ -214,7 +213,7 @@ export const SEQ_B: ShotDef[] = [
       const p = pick(c.f, [c.dur * 0.2, c.dur * 0.4, c.dur * 0.6], [0, 1, 2, 3]);
       if (p.i < 3) return <Zm z={1.02 + p.i * 0.01}>{<RegisterInsert ink="absent" progress={0.5 + p.i * 0.25} hand={false} />}</Zm>;
       const lf = c.f - p.f0;
-      return <ClassWide c={c} uid="s42" tod="rain" cam={{x: 760, y: 560, zoom: 2.6}} empty board={<BoardSum />} extra={[inClass(CLASS_SIR, 0.4, 8.5, {turn: 70, pose: {...POSES.holdFront, headNod: lf > 30 ? 0.1 : 0, headTurn: osc(lf, 50) * 0.1}, holdL: reg, expr: 'sad'})]} />;
+      return <ClassWide c={c} uid="s42" tod="rain" cam={{x: 760, y: 560, zoom: 2.6}} empty board={<Chalk k="lesson" seed={2} />} extra={[inClass(CLASS_SIR, 0.4, 8.5, {turn: 70, pose: {...POSES.holdFront, headNod: lf > 30 ? 0.1 : 0, headTurn: osc(lf, 50) * 0.1}, holdL: reg, expr: 'sad'})]} />;
     },
   },
   {
@@ -231,7 +230,6 @@ export const SEQ_B: ShotDef[] = [
   {
     shot: 44,
     tod: 'rain',
-    overlay: (c) => <RainFx f={c.g} o={0.18} n={60} />,
     render: (c) => {
       const cam = camPath([[0, {x: 1060, y: 1210, zoom: 1.0}], [c.dur * 0.5, {x: 900, y: 1150, zoom: 1.8}], [c.dur, {x: 1110, y: 1160, zoom: 1.9}]], c.f);
       const look = keyAt([[0, -10], [c.dur * 0.7, -10], [c.dur * 0.78, -45], [c.dur * 0.9, -10]], c.f);
@@ -255,7 +253,6 @@ export const SEQ_B: ShotDef[] = [
   {
     shot: 45,
     tod: 'rain',
-    overlay: (c) => <RainFx f={c.g} o={0.15} n={50} />,
     render: (c) => {
       const off = c.g - c.f;
       const d23 = dA('D23') - off;
@@ -267,11 +264,10 @@ export const SEQ_B: ShotDef[] = [
       return <Stall c={c} uid="s45" tod="rain" rain cam={push({x: 860, y: 1150, zoom: 2.6}, 0.04, c.f, mouCut)} back={<Actor def={REHANA} x={830} y={STALL.platform} turn={30} pose={POSES.slump} expr={exprAt([[0, 'tired'], [d23, 'sad']], c.f)} />} />;
     },
   },
-  {shot: 46, tod: 'rain', render: (c) => <Zm z={1 + 0.06 * seg(c.f, 0, c.dur)} cx={940} cy={480}>{<BlisterInsert />}</Zm>},
+  {shot: 46, tod: 'rain', render: (c) => <Zm z={1 + 0.06 * seg(c.f, 0, c.dur)} cx={940} cy={480}>{<BlisterInsert rain />}</Zm>},
   {
     shot: 47,
     tod: 'rain',
-    overlay: (c) => <RainFx f={c.g} o={0.12} n={40} />,
     render: (c) => {
       const off = c.g - c.f;
       const d25 = dA('D25') - off;
@@ -283,7 +279,6 @@ export const SEQ_B: ShotDef[] = [
   {
     shot: 48,
     tod: 'rain',
-    overlay: (c) => <RainFx f={c.g} o={0.12} n={40} />,
     render: (c) => {
       const pose = posePath([[0, {...POSES.holdFront, lean: 25, armR: {out: 10, fwd: 20, elbow: 40, hand: 'hold', front: true}}], [c.dur * 0.45, POSES.holdFront], [c.dur * 0.8, offer]], c.f);
       return <Stall c={c} uid="s48" tod="rain" rain cam={push({x: 1060, y: 1190, zoom: 2.0}, 0.06, c.f, c.dur, 0.5, 1)} back={<><Actor def={REHANA} x={830} y={STALL.platform} turn={15} pose={POSES.slump} expr="tired" /><Actor def={MITHU} outfit="shop" x={1160} y={STALL.platform} turn={-10} pose={pose} holdR={<Book kind="maths" s={0.5} y={-30} />} blisters expr="gentle" /></>} />;
@@ -323,14 +318,13 @@ export const SEQ_B: ShotDef[] = [
   {
     shot: 51,
     tod: 'rain',
-    overlay: (c) => <RainFx f={c.g} o={0.12} n={40} />,
     render: (c) => {
       if (c.f < c.dur * 0.5) {
         const tilt = seg(c.f, 0, c.dur * 0.5);
         return (
           <g>
             <g opacity={0.9}>
-              <Stall c={c} uid="s51a" tod="rain" cam={{x: 1160, y: 1200, zoom: 1.4}} back={<Actor def={MITHU} outfit="shop" x={1160} y={STALL.platform} turn={-10} pose={POSES.holdFront} blisters expr="gentle" />} />
+              <Stall c={c} uid="s51a" tod="rain" rain cam={{x: 1160, y: 1200, zoom: 1.4}} back={<Actor def={MITHU} outfit="shop" x={1160} y={STALL.platform} turn={-10} pose={POSES.holdFront} blisters expr="gentle" />} />
             </g>
             <rect width={1920} height={1080} fill="#2a3036" opacity={0.35} />
             <PovHands y={120 - tilt * 160}>

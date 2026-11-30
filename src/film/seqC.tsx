@@ -2,8 +2,10 @@
 import React from 'react';
 import {ShotDef, Actor, exprAt, keyAt} from './core';
 import {seg, camMove, camPath, push, posePath, walkTo, walk, osc, mixPose} from './anim';
-import {dA, dB} from './timing';
-import {Zm, pick, inClass, ClassWide, Bench, BENCH, mithuSeat, DeskBook, OpenBook, Stall, STALL, Students, homeGlow} from './stage';
+import {dA, dB, sA} from './timing';
+import {WageLedgerInsert, BookGeoInsert} from './inserts3';
+import {GeometryBox} from '../props/Props';
+import {Chalk, Zm, pick, inClass, ClassWide, Bench, BENCH, mithuSeat, DeskBook, OpenBook, Stall, STALL, Students, homeGlow} from './stage';
 import {RegisterInsert} from '../design/Inserts';
 import {TwoHandsInsert, GlassesInsert, SpoonInsert, ScheduleInsert, MoneyInsert, KitInsert, BookLedgerInsert, ClockInsert} from './inserts2';
 import {SchoolExteriorSet, SCHOOL} from '../env/sets/SchoolExterior';
@@ -232,8 +234,13 @@ export const SEQ_C: ShotDef[] = [
     shot: 69,
     tod: 'neutral',
     render: (c) => {
-      if (c.f < c.dur * 0.5) return <MoneyInsert p={seg(c.f, 4, c.dur * 0.45)} />;
-      return <Zm z={1 + 0.03 * seg(c.f, c.dur * 0.5, c.dur)}>{<BookLedgerInsert p={seg(c.f, c.dur * 0.55, c.dur * 0.95)} />}</Zm>;
+      // C6: wage page (labels only) → advance money → “দোকানের আয় থেকে” line on the wage page.
+      const off = c.g - c.f;
+      const a1 = sA(195) - off - 4;
+      const a2 = sA(196) - off - 4;
+      if (c.f < a1) return <Zm z={1 + 0.03 * seg(c.f, 0, a1)}>{<WageLedgerInsert uid="s69a" p={[seg(c.f, 4, 30), 0, 0]} />}</Zm>;
+      if (c.f < a2) return <MoneyInsert p={seg(c.f, a1 + 4, a2 - 10)} />;
+      return <Zm z={1.02 + 0.04 * seg(c.f, a2, c.dur)} cy={460}>{<WageLedgerInsert uid="s69b" p={[1, seg(c.f, a2, a2 + 24), seg(c.f, a2 + 30, a2 + 80)]} />}</Zm>;
     },
   },
   {
@@ -310,10 +317,19 @@ export const SEQ_C: ShotDef[] = [
     shot: 77,
     tod: 'morning',
     render: (c) => {
+      // C16: he carries ONLY a book and a geometry box; CU insert on “শুধু একটা বই আর জ্যামিতি বক্স”.
       const m = 900 + c.f * 5;
-      const cut = c.dur * 0.7;
-      const cam: Cam = c.f < cut ? {x: m + 60, y: SCHOOL.ground - 280, zoom: 2.4} : {x: m + 20, y: SCHOOL.ground - 330, zoom: 4.2};
-      return <SchoolExteriorSet uid="s77" hideFg cam={cam} tod="morning" frame={c.g} actors={<Actor def={MITHU} outfit="clean" x={m} y={SCHOOL.ground} turn={75} pose={walk(c.f * 5, 110, POSES.strap)} lacesTied expr="gentle" talk={false} />} />;
+      const cut = sA(220) - (c.g - c.f) - 4;
+      if (c.f >= cut) return <Zm z={1 + 0.04 * seg(c.f, cut, c.dur)}>{<BookGeoInsert f={c.g} />}</Zm>;
+      const cam: Cam = {x: m + 60, y: SCHOOL.ground - 280, zoom: 2.4};
+      const carry = {...POSES.holdFront, armL: {out: 14, fwd: 40, elbow: 95, hand: 'hold' as const, front: true}};
+      const books = (
+        <g transform="rotate(-8)">
+          <Book kind="maths" s={0.32} y={-14} />
+          <GeometryBox s={0.24} y={-48} />
+        </g>
+      );
+      return <SchoolExteriorSet uid="s77" hideFg cam={cam} tod="morning" frame={c.g} actors={<Actor def={MITHU} outfit="clean" x={m} y={SCHOOL.ground} turn={75} pose={walk(c.f * 5, 110, carry)} holdR={books} lacesTied expr="gentle" talk={false} />} />;
     },
   },
   {
@@ -335,7 +351,7 @@ export const SEQ_C: ShotDef[] = [
       const d48 = dA('D48') - off;
       const sp = cproj(0.2, 0, 8.6);
       const cam = c.f < d48 - 20 ? camMove({x: 1000, y: 560, zoom: 2.4}, {x: 700, y: 620, zoom: 1.6}, c.f, 0, d48 - 30) : push({x: sp.x, y: sp.y - 160, zoom: 3.6}, 0.03, c.f - d48, c.dur - d48);
-      return <ClassWide c={c} uid="s79" cam={cam} board={<BoardSum />} extra={[inClass(CLASS_SIR, 0.2, 8.6, {turn: 10, pose: POSES.holdFront, holdL: reg, expr: 'neutral'})]} />;
+      return <ClassWide c={c} uid="s79" cam={cam} board={<Chalk k="lesson" seed={3} />} extra={[inClass(CLASS_SIR, 0.2, 8.6, {turn: 10, pose: POSES.holdFront, holdL: reg, expr: 'neutral'})]} />;
     },
   },
   {

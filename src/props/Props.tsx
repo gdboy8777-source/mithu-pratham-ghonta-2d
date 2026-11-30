@@ -62,13 +62,13 @@ export const BiscuitJar: React.FC<P & {fill?: number}> = ({fill = 0.7, ...p}) =>
 };
 
 /** Small white ceramic tea cup with saucer. Origin = saucer bottom centre. */
-export const TeaCup: React.FC<P & {tea?: 'red' | 'milk'; steam?: number}> = ({tea = 'red', steam = 0, ...p}) => (
+export const TeaCup: React.FC<P & {tea?: 'red' | 'milk' | 'empty'; steam?: number}> = ({tea = 'red', steam = 0, ...p}) => (
   <g transform={T(p)}>
     <ellipse cx={0} cy={-4} rx={38} ry={8} fill="#f4f1ea" stroke={INK} strokeWidth={2.5} />
     <path d="M-24,-46 L24,-46 L18,-10 Q0,-4 -18,-10Z" fill="#fbfaf6" stroke={INK} strokeWidth={2.5} strokeLinejoin="round" />
     <path d="M23,-38 q16,2 10,16 q-4,6 -14,4" fill="none" stroke={INK} strokeWidth={6} />
     <path d="M23,-38 q16,2 10,16 q-4,6 -14,4" fill="none" stroke="#fbfaf6" strokeWidth={3} />
-    <ellipse cx={0} cy={-46} rx={24} ry={5} fill={tea === 'red' ? '#9b3b1e' : '#c8935e'} stroke={INK} strokeWidth={2} />
+    <ellipse cx={0} cy={-46} rx={24} ry={5} fill={tea === 'red' ? '#9b3b1e' : tea === 'milk' ? '#c8935e' : '#e6e1d6'} stroke={INK} strokeWidth={2} />
     {steam > 0 ? <path d="M-6,-56 q-8,-12 2,-24 q8,-10 0,-22" fill="none" stroke="#fff" strokeWidth={3.5} opacity={steam * 0.8} strokeLinecap="round" /> : null}
   </g>
 );
@@ -178,5 +178,19 @@ export const Stove: React.FC<P & {glow?: number}> = ({glow = 0.8, ...p}) => (
     <ellipse cx={0} cy={-14} rx={22} ry={10} fill="#ff8a2a" opacity={glow} />
     <ellipse cx={0} cy={-12} rx={12} ry={5} fill="#ffd35a" opacity={glow} />
     <rect x={-74} y={-98} width={148} height={12} rx={4} fill="#3b3330" stroke={INK} strokeWidth={2.5} />
+  </g>
+);
+
+/** Geometry box (tin): closed lid with a ruler/protractor emboss. Origin = centre. */
+export const GeometryBox: React.FC<P & {open?: number}> = ({open = 0, ...p}) => (
+  <g transform={T(p)}>
+    <rect x={-70} y={-28} width={140} height={56} rx={6} fill="#2f5f8a" stroke={INK} strokeWidth={2.5} />
+    <rect x={-62} y={-20} width={124} height={40} rx={4} fill="none" stroke="#c8d6e0" strokeWidth={1.5} opacity={0.7} />
+    <path d="M-40,8 a22,22 0 0 1 44,0 Z" fill="none" stroke="#e8eef2" strokeWidth={2} />
+    <line x1={12} y1={10} x2={56} y2={-12} stroke="#e8eef2" strokeWidth={2} />
+    {[0, 1, 2, 3, 4].map((i) => (
+      <line key={i} x1={14 + i * 9} y1={9 - i * 4.5} x2={17 + i * 9} y2={14 - i * 4.5} stroke="#e8eef2" strokeWidth={1.2} />
+    ))}
+    {open > 0 ? <rect x={-70} y={-28 - 56 * open} width={140} height={56 * open} rx={6} fill="#3a6f9c" stroke={INK} strokeWidth={2} /> : null}
   </g>
 );
