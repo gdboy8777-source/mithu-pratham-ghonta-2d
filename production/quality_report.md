@@ -100,3 +100,27 @@ The file was downloaded back from the Release URL and checked outside the workfl
 - SHA-256 `e860ffba9fa01690886f42850dad17680033a2b5093a6e2a59a98aa17af05a68` (verified on the downloaded file).
 - QA: tsc clean; dense smoke 0 problems; remote previews v11a1, v11b1, v11b2, v11c1 reviewed; frames from the released MP4 spot-checked.
 - Fix status per audit item: see `production/audit_report.md` → "v1.1.0 fix status".
+
+---
+
+## v1.2.0 — user-reported fixes + low-level SFX
+
+Source of issues: 7 viewer screenshots of v1.1.0 supplied by the user.
+
+| Reported issue | Fix | Verified (preview `v12a`, mid-frame of all 105 shots) |
+|---|---|---|
+| Classroom back-row kids floating / standing, heads poking out behind Mithu | `BackRow` rebuilt on the real bench spans (`BACK_SEATS` 330/530/925/1550/1750), every kid seated; middle-bench kid dropped (`backDrop`) in Mithu close shots (SH35/36) | SH5, SH6, SH9, SH25, SH30, SH32, SH35, SH36, SH93, SH94, SH96, SH105 |
+| Rain umbrellas floating above heads | umbrella is now a held prop (`holdR`): shaft in the right hand, canopy above the head | SH40 |
+| School-exterior walkers clumped | even spacing (300 px + jitter), alternating depth, depth-sorted | SH1, SH12, SH24, SH40, SH75 |
+| SH24 Mithu running through the rickshaw | Mithu's running line moved forward (ground +135) — he passes in front | SH24 |
+| SH35/36 teacher's arm through a student | student removed from that seat in these shots | SH35, SH36 |
+| Toy-sized tea cups | every held cup scaled 0.5 → 0.8 (sir 0.85) | SH21, SH22, SH63, SH86 |
+
+### SFX (new)
+* `scripts/make_sfx.py` — fully procedural (numpy/scipy, fixed seed): no samples, no generative audio.
+* Placement from `production/env_track.json` (set on screen every 6 frames, built by `scripts/env_track.tsx`):
+  classroom/meeting = room tone + ceiling fan (+ faint birds), tea stall = simmering kettle + cup clinks + street traffic (+ crickets at night),
+  home = room tone + crickets/birds, school exterior = birds + distant traffic, bazaar = traffic + clinks, rain wherever rain is visible.
+* Spot effects: buses (engine, horn, brake where the bus stops), school bell (SH98 / SH102), page flips (SH49), pen on paper (SH02, SH31, SH80), kettle set down.
+* Level: SFX RMS ≈ −41.6 dBFS vs speech ≈ −18.6 dBFS (≈ 23 dB below), extra −6 dB ducking whenever the narrator speaks, peak ≤ −12 dBFS.
+* Mix: `amix normalize=0` in `final-render.yml`; narration gain and timing untouched.
