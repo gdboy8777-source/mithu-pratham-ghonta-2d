@@ -39,8 +39,9 @@ jobs:
       - name: Composition metadata vs audio
         run: |
           set -euo pipefail
-          npx remotion compositions src/index.ts --log=error > tmp/comps.txt
-          cat tmp/comps.txt | grep -E "^Main" | tee tmp/main.txt
+          npx remotion compositions src/index.ts 2>&1 | sed 's/\x1b\[[0-9;]*m//g' > tmp/comps.txt
+          head -n 12 tmp/comps.txt
+          grep -E "(^|[[:space:]])Main[[:space:]]" tmp/comps.txt | tee tmp/main.txt
           grep -q "1920x1080" tmp/main.txt
           grep -Eq "\b30\b" tmp/main.txt
           grep -q "26610" tmp/main.txt

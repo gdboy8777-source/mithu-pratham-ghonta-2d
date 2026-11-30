@@ -40,7 +40,7 @@ jobs:
           cat out/list.txt
           ffmpeg -hide_banner -loglevel error -f concat -safe 0 -i out/list.txt -c copy out/video_only.mp4
           ffmpeg -hide_banner -loglevel error -i out/video_only.mp4 -i "inputs/audio/Generated Audio November 30, 2026 - 12_04PM.wav" \
-            -map 0:v:0 -map 1:a:0 -c:v copy -c:a aac -b:a 192k -ar 48000 -movflags +faststart -shortest \
+            -map 0:v:0 -map 1:a:0 -c:v copy -c:a aac -b:a 128k -movflags +faststart \
             out/mithu_pratham_ghonta_1080p30.mp4
           ls -la out
       - name: ffprobe verification
@@ -91,7 +91,7 @@ jobs:
           cat > out/notes.md <<NOTES
           Final render of **স্কুলে দেরি করে আসা ছেলেটা অলস ছিল না | প্রথম ঘণ্টা** (code-built 2D Remotion animation).
 
-          - 1920×1080, 16:9, 30 fps, H.264 (yuv420p) + AAC audio (supplied narration/dialogue track, unmodified timing)
+          - 1920×1080, 16:9, 30 fps, H.264 (yuv420p) + AAC audio (supplied track, original 24 kHz mono, unmodified timing)
           - Segments run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ inputs.segments_run_id }}
           - Final run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
           - Commit: ${{ github.sha }}
