@@ -4,7 +4,20 @@
   "speaker": "class_sir",
   "mode": "DIALOGUE",
   "text": "আবার দেরি? বাড়িতে ঘড়ি নাই?",
-  "found": false
+  "found": true,
+  "char_start": 289,
+  "char_end": 317,
+  "word_ids": [
+   48,
+   49,
+   50,
+   51,
+   52
+  ],
+  "start": 22.9,
+  "end": 24.38,
+  "start_frame": 687,
+  "end_frame": 731
  },
  {
   "id": "D02",
@@ -12,8 +25,8 @@
   "mode": "DIALOGUE",
   "text": "একটা জিনিসের দাম দুইশ পঞ্চাশ টাকা। পাঁচটা কিনে দুই হাজার টাকা দিলে ফেরত কত পাইবা?",
   "found": true,
-  "char_start": 612,
-  "char_end": 693,
+  "char_start": 624,
+  "char_end": 705,
   "word_ids": [
    107,
    108,
@@ -42,8 +55,8 @@
   "mode": "DIALOGUE",
   "text": "সাতশ পঞ্চাশ টাকা।",
   "found": true,
-  "char_start": 724,
-  "char_end": 741,
+  "char_start": 736,
+  "char_end": 753,
   "word_ids": [
    128,
    129,
@@ -59,7 +72,18 @@
   "speaker": "class_sir",
   "mode": "DIALOGUE",
   "text": "কেমনে এত তাড়াতাড়ি?",
-  "found": false
+  "found": true,
+  "char_start": 766,
+  "char_end": 786,
+  "word_ids": [
+   133,
+   134,
+   135
+  ],
+  "start": 62.18,
+  "end": 63.22,
+  "start_frame": 1865,
+  "end_frame": 1897
  },
  {
   "id": "D05",
@@ -67,8 +91,8 @@
   "mode": "DIALOGUE",
   "text": "দোকানে হিসাব করি স্যার।",
   "found": true,
-  "char_start": 796,
-  "char_end": 819,
+  "char_start": 810,
+  "char_end": 833,
   "word_ids": [
    140,
    141,
@@ -85,14 +109,50 @@
   "speaker": "rehana",
   "mode": "DIALOGUE",
   "text": "পোলাডারে পড়াইতে চাই। কিন্তু সকালবেলা দোকানটা একা সামলাইতে পারি না।",
-  "found": false
+  "found": true,
+  "char_start": 1251,
+  "char_end": 1318,
+  "word_ids": [
+   215,
+   216,
+   217,
+   218,
+   219,
+   220,
+   221,
+   222,
+   223,
+   224
+  ],
+  "start": 98.08,
+  "end": 102.16,
+  "start_frame": 2942,
+  "end_frame": 3065
  },
  {
   "id": "D07",
   "speaker": "narrator_mother",
   "mode": "DIALOGUE",
   "text": "পোলারে পড়তে দেন। এই বয়সে দোকান সামলাইলে পড়াশোনা শিখবো কবে?",
-  "found": false
+  "found": true,
+  "char_start": 1331,
+  "char_end": 1392,
+  "word_ids": [
+   227,
+   228,
+   229,
+   230,
+   231,
+   232,
+   233,
+   234,
+   235,
+   236
+  ],
+  "start": 104.32,
+  "end": 107.66,
+  "start_frame": 3130,
+  "end_frame": 3230
  },
  {
   "id": "D08",
@@ -100,8 +160,8 @@
   "mode": "DIALOGUE",
   "text": "চেষ্টা তো করি আপা।",
   "found": true,
-  "char_start": 1401,
-  "char_end": 1419,
+  "char_start": 1423,
+  "char_end": 1441,
   "word_ids": [
    242,
    243,
@@ -119,8 +179,8 @@
   "mode": "DIALOGUE",
   "text": "এই মিঠু, এক কাপ লাল চা দে।",
   "found": true,
-  "char_start": 1671,
-  "char_end": 1697,
+  "char_start": 1700,
+  "char_end": 1726,
   "word_ids": [
    284,
    285,
@@ -140,42 +200,130 @@
   "speaker": "customer_b",
   "mode": "DIALOGUE",
   "text": "আর আমারটা চিনি ছাড়া।",
-  "found": false
+  "found": true,
+  "char_start": 1727,
+  "char_end": 1748,
+  "word_ids": [
+   291,
+   292,
+   293,
+   294
+  ],
+  "start": 139.24,
+  "end": 140.14,
+  "start_frame": 4177,
+  "end_frame": 4204
  },
  {
   "id": "D11",
   "speaker": "narrator_pov",
   "mode": "POV_DIALOGUE",
   "text": "তুই এত সকালে উঠিস, রাতে পড়িস কখন?",
-  "found": false
+  "found": true,
+  "char_start": 1991,
+  "char_end": 2025,
+  "word_ids": [
+   337,
+   338,
+   339,
+   340,
+   341,
+   342,
+   343
+  ],
+  "start": 160.28,
+  "end": 162.8,
+  "start_frame": 4808,
+  "end_frame": 4884
  },
  {
   "id": "D12",
   "speaker": "mithu",
   "mode": "DIALOGUE",
   "text": "দোকান বন্ধ কইরা বাসায় যাই। আম্মারে হিসাব দেই। তারপর পড়ি।",
-  "found": false
+  "found": true,
+  "char_start": 2037,
+  "char_end": 2095,
+  "word_ids": [
+   346,
+   347,
+   348,
+   349,
+   350,
+   351,
+   352,
+   353,
+   354,
+   355
+  ],
+  "start": 165.1,
+  "end": 169.26,
+  "start_frame": 4953,
+  "end_frame": 5078
  },
  {
   "id": "D13",
   "speaker": "narrator_pov",
   "mode": "POV_DIALOGUE",
   "text": "তোর ঘুম পায় না?",
-  "found": false
+  "found": true,
+  "char_start": 2096,
+  "char_end": 2112,
+  "word_ids": [
+   356,
+   357,
+   358,
+   359
+  ],
+  "start": 170.28,
+  "end": 171.08,
+  "start_frame": 5108,
+  "end_frame": 5132
  },
  {
   "id": "D14",
   "speaker": "mithu",
   "mode": "DIALOGUE",
   "text": "ঘুম তো পায়। কিন্তু অংকের খাতা খুললে ঘুম একটু কম পায়।",
-  "found": false
+  "found": true,
+  "char_start": 2131,
+  "char_end": 2185,
+  "word_ids": [
+   363,
+   364,
+   365,
+   366,
+   367,
+   368,
+   369,
+   370,
+   371,
+   372,
+   373
+  ],
+  "start": 174.58,
+  "end": 178.54,
+  "start_frame": 5237,
+  "end_frame": 5356
  },
  {
   "id": "W01",
   "speaker": "narrator_pov",
   "mode": "WRITTEN_TEXT",
   "text": "বড় হয়ে ইঞ্জিনিয়ার হমু।",
-  "found": false
+  "found": true,
+  "char_start": 2255,
+  "char_end": 2280,
+  "word_ids": [
+   385,
+   386,
+   387,
+   388
+  ],
+  "start": 185.48,
+  "end": 186.84,
+  "start_frame": 5564,
+  "end_frame": 5605
  },
  {
   "id": "D15",
@@ -183,8 +331,8 @@
   "mode": "POV_DIALOGUE",
   "text": "কি রে? লিখতেছিস না কেন?",
   "found": true,
-  "char_start": 2325,
-  "char_end": 2348,
+  "char_start": 2371,
+  "char_end": 2394,
   "word_ids": [
    404,
    405,
@@ -203,8 +351,8 @@
   "mode": "DIALOGUE",
   "text": "লিখতেছি।",
   "found": true,
-  "char_start": 2355,
-  "char_end": 2363,
+  "char_start": 2401,
+  "char_end": 2409,
   "word_ids": [
    410
   ],
@@ -218,7 +366,32 @@
   "speaker": "mithu",
   "mode": "WRITTEN_TEXT",
   "text": "আমি বড় হইয়া একটা দোকান করমু। দোকানটা এমন হইবো, আমার আম্মারে আর ভোর চারটায় উঠতে হইবো না।",
-  "found": false
+  "found": true,
+  "char_start": 2451,
+  "char_end": 2541,
+  "word_ids": [
+   419,
+   420,
+   421,
+   422,
+   423,
+   424,
+   425,
+   426,
+   427,
+   428,
+   429,
+   430,
+   431,
+   432,
+   433,
+   434,
+   435
+  ],
+  "start": 205.68,
+  "end": 212.64,
+  "start_frame": 6170,
+  "end_frame": 6379
  },
  {
   "id": "D17",
@@ -226,8 +399,8 @@
   "mode": "DIALOGUE",
   "text": "মাথা আছে, কিন্তু মনোযোগ নাই। এভাবে চললে কিছু হইবো না।",
   "found": true,
-  "char_start": 2821,
-  "char_end": 2874,
+  "char_start": 2876,
+  "char_end": 2929,
   "word_ids": [
    488,
    489,
@@ -250,7 +423,20 @@
   "speaker": "class_sir",
   "mode": "DIALOGUE",
   "text": "তোমার মায়েরে স্কুলে আইতে কইবা।",
-  "found": false
+  "found": true,
+  "char_start": 2966,
+  "char_end": 2997,
+  "word_ids": [
+   504,
+   505,
+   506,
+   507,
+   508
+  ],
+  "start": 250.18,
+  "end": 251.58,
+  "start_frame": 7505,
+  "end_frame": 7547
  },
  {
   "id": "D19",
@@ -258,8 +444,8 @@
   "mode": "DIALOGUE",
   "text": "মা তো সকালে আসতে পারবো না স্যার। দোকান থাকে।",
   "found": true,
-  "char_start": 2958,
-  "char_end": 3002,
+  "char_start": 3015,
+  "char_end": 3059,
   "word_ids": [
    512,
    513,
@@ -281,14 +467,43 @@
   "speaker": "class_sir",
   "mode": "DIALOGUE",
   "text": "পড়াশোনা করতে হইলে সময় বের করতে হয়।",
-  "found": false
+  "found": true,
+  "char_start": 3086,
+  "char_end": 3123,
+  "word_ids": [
+   525,
+   526,
+   527,
+   528,
+   529,
+   530,
+   531
+  ],
+  "start": 260.74,
+  "end": 262.76,
+  "start_frame": 7822,
+  "end_frame": 7883
  },
  {
   "id": "D21",
   "speaker": "class_sir",
   "mode": "DIALOGUE",
   "text": "মিঠু মনে হয় পড়াশোনা ছেড়েই দিছে।",
-  "found": false
+  "found": true,
+  "char_start": 3651,
+  "char_end": 3685,
+  "word_ids": [
+   624,
+   625,
+   626,
+   627,
+   628,
+   629
+  ],
+  "start": 314.9,
+  "end": 316.82,
+  "start_frame": 9447,
+  "end_frame": 9505
  },
  {
   "id": "D22",
@@ -296,8 +511,8 @@
   "mode": "POV_DIALOGUE",
   "text": "মিঠু স্কুলে যাস না কেন?",
   "found": true,
-  "char_start": 3769,
-  "char_end": 3792,
+  "char_start": 3845,
+  "char_end": 3868,
   "word_ids": [
    656,
    657,
@@ -315,7 +530,38 @@
   "speaker": "rehana",
   "mode": "DIALOGUE",
   "text": "ওর ছোট বোনের জ্বর হইছে বাবা। আমি নিজেও দুইদিন ধইরা জ্বরে। দোকান বন্ধ রাখলে খামু কি? তাই ওরে একটু বেশি সময় থাকতে হইতেছে।",
-  "found": false
+  "found": true,
+  "char_start": 3907,
+  "char_end": 4027,
+  "word_ids": [
+   668,
+   669,
+   670,
+   671,
+   672,
+   673,
+   674,
+   675,
+   676,
+   677,
+   678,
+   679,
+   680,
+   681,
+   682,
+   683,
+   684,
+   685,
+   686,
+   687,
+   688,
+   689,
+   690
+  ],
+  "start": 340.42,
+  "end": 349.3,
+  "start_frame": 10213,
+  "end_frame": 10479
  },
  {
   "id": "D24",
@@ -323,8 +569,8 @@
   "mode": "POV_DIALOGUE",
   "text": "ডাক্তার দেখাইছোস?",
   "found": true,
-  "char_start": 4042,
-  "char_end": 4059,
+  "char_start": 4121,
+  "char_end": 4138,
   "word_ids": [
    707,
    708
@@ -340,8 +586,8 @@
   "mode": "DIALOGUE",
   "text": "ওষুধ কিনছি। এখন ঠিক আছে।",
   "found": true,
-  "char_start": 4071,
-  "char_end": 4095,
+  "char_start": 4150,
+  "char_end": 4174,
   "word_ids": [
    711,
    712,
@@ -359,14 +605,57 @@
   "speaker": "mithu",
   "mode": "DIALOGUE",
   "text": "স্যার যেই অংক দিছিলেন, বাসায় বইসা করছি। তুই স্যাররে দিস।",
-  "found": false
+  "found": true,
+  "char_start": 4330,
+  "char_end": 4387,
+  "word_ids": [
+   743,
+   744,
+   745,
+   746,
+   747,
+   748,
+   749,
+   750,
+   751,
+   752
+  ],
+  "start": 377.52,
+  "end": 381.26,
+  "start_frame": 11326,
+  "end_frame": 11438
  },
  {
   "id": "W03",
   "speaker": "mithu",
   "mode": "WRITTEN_TEXT",
   "text": "হাসপাতালের বাকি ছয় হাজার পাঁচশ টাকা। দোকানের মাল এক হাজার আটশ টাকা। মৌয়ের ওষুধ দুইশ বিশ টাকা।",
-  "found": false
+  "found": true,
+  "char_start": 4422,
+  "char_end": 4517,
+  "word_ids": [
+   759,
+   760,
+   761,
+   762,
+   763,
+   764,
+   765,
+   766,
+   767,
+   768,
+   769,
+   770,
+   771,
+   772,
+   773,
+   774,
+   775
+  ],
+  "start": 385.36,
+  "end": 393.1,
+  "start_frame": 11561,
+  "end_frame": 11793
  },
  {
   "id": "W04",
@@ -374,8 +663,8 @@
   "mode": "WRITTEN_TEXT",
   "text": "আম্মার জন্য নতুন স্যান্ডেল একশ পঞ্চাশ টাকা।",
   "found": true,
-  "char_start": 4454,
-  "char_end": 4497,
+  "char_start": 4539,
+  "char_end": 4582,
   "word_ids": [
    780,
    781,
@@ -395,28 +684,116 @@
   "speaker": "head_sir",
   "mode": "DIALOGUE",
   "text": "আপনার ছেলে মেধাবী। কিন্তু নিয়মিত না হইলে ওর পড়াশোনার ক্ষতি হবে।",
-  "found": false
+  "found": true,
+  "char_start": 4896,
+  "char_end": 4961,
+  "word_ids": [
+   838,
+   839,
+   840,
+   841,
+   842,
+   843,
+   844,
+   845,
+   846,
+   847,
+   848
+  ],
+  "start": 425.9,
+  "end": 430.26,
+  "start_frame": 12777,
+  "end_frame": 12908
  },
  {
   "id": "D28",
   "speaker": "teacher2",
   "mode": "DIALOGUE",
   "text": "মা হিসাবে আপনার দায়িত্ব আছে। পোলারে বুঝান।",
-  "found": false
+  "found": true,
+  "char_start": 5012,
+  "char_end": 5055,
+  "word_ids": [
+   857,
+   858,
+   859,
+   860,
+   861,
+   862,
+   863
+  ],
+  "start": 435.62,
+  "end": 438.12,
+  "start_frame": 13069,
+  "end_frame": 13144
  },
  {
   "id": "D29",
   "speaker": "rehana",
   "mode": "DIALOGUE",
   "text": "স্যার, আমি ওরে বুঝাই। প্রতিদিন বুঝাই। কিন্তু ভোরে আমি যদি দোকান না খুলি, বাজারের মানুষ অন্য দোকানে চা খায়। দোকান না চললে ঘরে চাল আসে না।",
-  "found": false
+  "found": true,
+  "char_start": 5097,
+  "char_end": 5234,
+  "word_ids": [
+   871,
+   872,
+   873,
+   874,
+   875,
+   876,
+   877,
+   878,
+   879,
+   880,
+   881,
+   882,
+   883,
+   884,
+   885,
+   886,
+   887,
+   888,
+   889,
+   890,
+   891,
+   892,
+   893,
+   894,
+   895,
+   896
+  ],
+  "start": 441.72,
+  "end": 453.58,
+  "start_frame": 13252,
+  "end_frame": 13607
  },
  {
   "id": "D30",
   "speaker": "rehana",
   "mode": "DIALOGUE",
   "text": "মিঠু না থাকলে আমারে একা দুইটা হাত দিয়া তিনজনের কাজ করতে হয়।",
-  "found": false
+  "found": true,
+  "char_start": 5258,
+  "char_end": 5319,
+  "word_ids": [
+   901,
+   902,
+   903,
+   904,
+   905,
+   906,
+   907,
+   908,
+   909,
+   910,
+   911,
+   912
+  ],
+  "start": 456.2,
+  "end": 460.28,
+  "start_frame": 13686,
+  "end_frame": 13808
  },
  {
   "id": "D31",
@@ -424,8 +801,8 @@
   "mode": "DIALOGUE",
   "text": "তাই বইলা পোলার ভবিষ্যৎ নষ্ট করবেন?",
   "found": true,
-  "char_start": 5240,
-  "char_end": 5274,
+  "char_start": 5333,
+  "char_end": 5367,
   "word_ids": [
    915,
    916,
@@ -444,7 +821,38 @@
   "speaker": "rehana",
   "mode": "DIALOGUE",
   "text": "আমি কি নিজের হাতে নষ্ট করতেছি স্যার? আপনার কাছে কি এমন কোনো রাস্তা আছে, যেই রাস্তা দিয়া ওর পেটের ভাতও আসবো, পড়াও হইবো?",
-  "found": false
+  "found": true,
+  "char_start": 5402,
+  "char_end": 5522,
+  "word_ids": [
+   927,
+   928,
+   929,
+   930,
+   931,
+   932,
+   933,
+   934,
+   935,
+   936,
+   937,
+   938,
+   939,
+   940,
+   941,
+   942,
+   943,
+   944,
+   945,
+   946,
+   947,
+   948,
+   949
+  ],
+  "start": 468.74,
+  "end": 476.4,
+  "start_frame": 14062,
+  "end_frame": 14292
  },
  {
   "id": "D33",
@@ -452,8 +860,8 @@
   "mode": "DIALOGUE",
   "text": "স্যার, চিনি কম?",
   "found": true,
-  "char_start": 5706,
-  "char_end": 5721,
+  "char_start": 5803,
+  "char_end": 5818,
   "word_ids": [
    1000,
    1001,
@@ -470,8 +878,8 @@
   "mode": "DIALOGUE",
   "text": "তুমি জানো আমি কম চিনি খাই?",
   "found": true,
-  "char_start": 5734,
-  "char_end": 5760,
+  "char_start": 5831,
+  "char_end": 5857,
   "word_ids": [
    1005,
    1006,
@@ -491,8 +899,8 @@
   "mode": "DIALOGUE",
   "text": "আগেরবার আসছিলেন। তখন দুই চামচ চিনি দিছিলাম। পরে কইছিলেন এক চামচ দিতে।",
   "found": true,
-  "char_start": 5772,
-  "char_end": 5841,
+  "char_start": 5869,
+  "char_end": 5938,
   "word_ids": [
    1013,
    1014,
@@ -517,7 +925,18 @@
   "speaker": "class_sir",
   "mode": "DIALOGUE",
   "text": "তুমি পড়তে চাও?",
-  "found": false
+  "found": true,
+  "char_start": 5999,
+  "char_end": 6014,
+  "word_ids": [
+   1035,
+   1036,
+   1037
+  ],
+  "start": 518.32,
+  "end": 519.06,
+  "start_frame": 15550,
+  "end_frame": 15572
  },
  {
   "id": "D37",
@@ -525,8 +944,8 @@
   "mode": "DIALOGUE",
   "text": "চাই স্যার।",
   "found": true,
-  "char_start": 5928,
-  "char_end": 5938,
+  "char_start": 6026,
+  "char_end": 6036,
   "word_ids": [
    1040,
    1041
@@ -542,8 +961,8 @@
   "mode": "DIALOGUE",
   "text": "তাহলে স্কুলে আসো না কেন?",
   "found": true,
-  "char_start": 5939,
-  "char_end": 5963,
+  "char_start": 6037,
+  "char_end": 6061,
   "word_ids": [
    1042,
    1043,
@@ -561,7 +980,28 @@
   "speaker": "mithu",
   "mode": "DIALOGUE",
   "text": "স্কুলে গেলে ভালো লাগে স্যার। কিন্তু আম্মারে একা ফালাইয়া আইতে মন চায় না।",
-  "found": false
+  "found": true,
+  "char_start": 6096,
+  "char_end": 6169,
+  "word_ids": [
+   1052,
+   1053,
+   1054,
+   1055,
+   1056,
+   1057,
+   1058,
+   1059,
+   1060,
+   1061,
+   1062,
+   1063,
+   1064
+  ],
+  "start": 528.18,
+  "end": 532.98,
+  "start_frame": 15845,
+  "end_frame": 15989
  },
  {
   "id": "D40",
@@ -569,8 +1009,8 @@
   "mode": "DIALOGUE",
   "text": "তোমার আম্মারে আর একা দোকান চালাইতে হইবো না। এই ব্যবস্থা আমরা করতে পারি কি না দেখি।",
   "found": true,
-  "char_start": 6119,
-  "char_end": 6201,
+  "char_start": 6219,
+  "char_end": 6301,
   "word_ids": [
    1073,
    1074,
@@ -599,7 +1039,22 @@
   "speaker": "rehana",
   "mode": "DIALOGUE",
   "text": "মানুষের টাকা নিয়া দোকান চালাইতে পারমু না।",
-  "found": false
+  "found": true,
+  "char_start": 7060,
+  "char_end": 7102,
+  "word_ids": [
+   1216,
+   1217,
+   1218,
+   1219,
+   1220,
+   1221,
+   1222
+  ],
+  "start": 598.46,
+  "end": 600.2,
+  "start_frame": 17954,
+  "end_frame": 18006
  },
  {
   "id": "D42",
@@ -607,8 +1062,8 @@
   "mode": "DIALOGUE",
   "text": "আপা, এইটা আপনারে সাহায্য করা না। দোকানের কাজের জন্য একজন মানুষ রাখতেছেন। আর আপনার ছেলেটা স্কুলে যাইবো।",
   "found": true,
-  "char_start": 7011,
-  "char_end": 7113,
+  "char_start": 7121,
+  "char_end": 7223,
   "word_ids": [
    1226,
    1227,
@@ -639,8 +1094,8 @@
   "mode": "DIALOGUE",
   "text": "তুই এখন স্কুলে যাইবি?",
   "found": true,
-  "char_start": 7170,
-  "char_end": 7191,
+  "char_start": 7281,
+  "char_end": 7302,
   "word_ids": [
    1252,
    1253,
@@ -657,7 +1112,18 @@
   "speaker": "rehana",
   "mode": "DIALOGUE",
   "text": "মন দিয়া পড়বি?",
-  "found": false
+  "found": true,
+  "char_start": 7345,
+  "char_end": 7360,
+  "word_ids": [
+   1263,
+   1264,
+   1265
+  ],
+  "start": 619.74,
+  "end": 620.44,
+  "start_frame": 18592,
+  "end_frame": 18613
  },
  {
   "id": "D45",
@@ -665,8 +1131,8 @@
   "mode": "DIALOGUE",
   "text": "আম্মা, এবার আর অংকের খাতা বাদ যাইবো না।",
   "found": true,
-  "char_start": 7258,
-  "char_end": 7297,
+  "char_start": 7372,
+  "char_end": 7411,
   "word_ids": [
    1268,
    1269,
@@ -688,8 +1154,8 @@
   "mode": "POV_DIALOGUE",
   "text": "আজকে এত আগে?",
   "found": true,
-  "char_start": 7604,
-  "char_end": 7616,
+  "char_start": 7726,
+  "char_end": 7738,
   "word_ids": [
    1328,
    1329,
@@ -706,8 +1172,8 @@
   "mode": "DIALOGUE",
   "text": "আজকে ঘণ্টা বাজার আগেই আইছি।",
   "found": true,
-  "char_start": 7635,
-  "char_end": 7662,
+  "char_start": 7757,
+  "char_end": 7784,
   "word_ids": [
    1334,
    1335,
@@ -726,8 +1192,8 @@
   "mode": "DIALOGUE",
   "text": "মিঠু।",
   "found": true,
-  "char_start": 7729,
-  "char_end": 7734,
+  "char_start": 7851,
+  "char_end": 7856,
   "word_ids": [
    1350
   ],
@@ -742,8 +1208,8 @@
   "mode": "DIALOGUE",
   "text": "উপস্থিত স্যার।",
   "found": true,
-  "char_start": 7735,
-  "char_end": 7749,
+  "char_start": 7857,
+  "char_end": 7871,
   "word_ids": [
    1351,
    1352
@@ -759,8 +1225,8 @@
   "mode": "DIALOGUE",
   "text": "এখন কেমন?",
   "found": true,
-  "char_start": 7878,
-  "char_end": 7887,
+  "char_start": 8001,
+  "char_end": 8010,
   "word_ids": [
    1374,
    1375
@@ -776,8 +1242,8 @@
   "mode": "DIALOGUE",
   "text": "ভালো স্যার।",
   "found": true,
-  "char_start": 7899,
-  "char_end": 7910,
+  "char_start": 8022,
+  "char_end": 8033,
   "word_ids": [
    1378,
    1379
@@ -793,8 +1259,8 @@
   "mode": "DIALOGUE",
   "text": "তোর আব্বা বেঁচে থাকলে অনেক খুশি হইতো রে।",
   "found": true,
-  "char_start": 8189,
-  "char_end": 8229,
+  "char_start": 8323,
+  "char_end": 8363,
   "word_ids": [
    1427,
    1428,
@@ -816,8 +1282,8 @@
   "mode": "POV_DIALOGUE",
   "text": "এখনো দোকানে কাজ করিস?",
   "found": true,
-  "char_start": 8447,
-  "char_end": 8468,
+  "char_start": 8582,
+  "char_end": 8603,
   "word_ids": [
    1473,
    1474,
@@ -834,7 +1300,32 @@
   "speaker": "mithu",
   "mode": "DIALOGUE",
   "text": "স্কুল থেইকা আইসা একটু হিসাব করি। আম্মার পাশে বসি। কিন্তু ভোরের কাজ এখন আর করতে হয় না।",
-  "found": false
+  "found": true,
+  "char_start": 8610,
+  "char_end": 8696,
+  "word_ids": [
+   1478,
+   1479,
+   1480,
+   1481,
+   1482,
+   1483,
+   1484,
+   1485,
+   1486,
+   1487,
+   1488,
+   1489,
+   1490,
+   1491,
+   1492,
+   1493,
+   1494
+  ],
+  "start": 736.98,
+  "end": 742.98,
+  "start_frame": 22109,
+  "end_frame": 22289
  },
  {
   "id": "D55",
@@ -842,8 +1333,8 @@
   "mode": "POV_DIALOGUE",
   "text": "এইবার কিনছিস?",
   "found": true,
-  "char_start": 8721,
-  "char_end": 8734,
+  "char_start": 8857,
+  "char_end": 8870,
   "word_ids": [
    1519,
    1520
@@ -859,8 +1350,8 @@
   "mode": "DIALOGUE",
   "text": "হ। গত হাটবারে কিনছি।",
   "found": true,
-  "char_start": 8746,
-  "char_end": 8766,
+  "char_start": 8882,
+  "char_end": 8902,
   "word_ids": [
    1523,
    1524,
@@ -877,7 +1368,21 @@
   "speaker": "mithu",
   "mode": "WRITTEN_TEXT",
   "text": "আম্মা আর ভোর চারটায় উঠবো না।",
-  "found": false
+  "found": true,
+  "char_start": 8965,
+  "char_end": 8994,
+  "word_ids": [
+   1538,
+   1539,
+   1540,
+   1541,
+   1542,
+   1543
+  ],
+  "start": 774.92,
+  "end": 776.6,
+  "start_frame": 23248,
+  "end_frame": 23298
  },
  {
   "id": "D57",
@@ -885,8 +1390,8 @@
   "mode": "DIALOGUE",
   "text": "আবার দেরি কেন?",
   "found": true,
-  "char_start": 9026,
-  "char_end": 9040,
+  "char_start": 9167,
+  "char_end": 9181,
   "word_ids": [
    1573,
    1574,
@@ -903,8 +1408,8 @@
   "mode": "DIALOGUE",
   "text": "স্যার, আগে জিজ্ঞাসা করেন, ওর সকালটা কেমন কাটে।",
   "found": true,
-  "char_start": 9152,
-  "char_end": 9198,
+  "char_start": 9294,
+  "char_end": 9340,
   "word_ids": [
    1595,
    1596,
@@ -926,8 +1431,8 @@
   "mode": "DIALOGUE",
   "text": "কি হইছে বাবা?",
   "found": true,
-  "char_start": 9285,
-  "char_end": 9298,
+  "char_start": 9428,
+  "char_end": 9441,
   "word_ids": [
    1616,
    1617,

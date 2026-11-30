@@ -21,8 +21,8 @@
 
 - Words: 1788 (1788 alignable) · Sentences: 306
 - Speech starts at 0.08 s, ends at 886.74 s
-- Mean word confidence: 0.8886; low-confidence words: 0
+- Mean word confidence: 0.9047; low-confidence words: 0
 - Monotonic word order: True
-- Dialogue spans located: 36/64
+- Dialogue spans located: 64/64
 - Pauses ≥ 0.6 s: 307 (all pauses ≥ 0.18 s: 449)
 
