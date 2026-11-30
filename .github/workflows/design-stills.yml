@@ -1,0 +1,77 @@
+name: Design stills (approval packs)
+
+on:
+  workflow_dispatch:
+    inputs:
+      prefix:
+        description: "Still ID prefix to render (CD = characters, ED = environments, KS = key scenes)"
+        required: true
+        default: "CD"
+      outdir:
+        description: "Output folder under approvals/"
+        required: true
+        default: "character_designs"
+      commit:
+        description: "Commit rendered PNGs back to the repo (true/false)"
+        required: true
+        default: "true"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: design-stills-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  stills:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - name: Install
+        run: npm ci --no-audit --no-fund
+      - name: Typecheck
+        run: npx tsc --noEmit
+      - name: Ensure headless browser
+        run: npx remotion browser ensure
+      - name: Render stills
+        run: |
+          set -euo pipefail
+          OUT="approvals/${{ inputs.outdir }}"
+          mkdir -p "$OUT"
+          IDS=$(npx remotion compositions src/index.ts --quiet | tr ' ' '\n' | grep "^${{ inputs.prefix }}" || true)
+          echo "Stills: $IDS"
+          test -n "$IDS"
+          for id in $IDS; do
+            npx remotion still src/index.ts "$id" "$OUT/$id.png" --image-format=png --log=error
+          done
+          ls -la "$OUT"
+          python3 - "$OUT" <<'PY'
+          import sys, os, hashlib, json
+          out = sys.argv[1]
+          rows = []
+          for f in sorted(os.listdir(out)):
+              if f.endswith('.png'):
+                  p = os.path.join(out, f)
+                  rows.append({"file": f, "bytes": os.path.getsize(p), "sha256": hashlib.sha256(open(p,'rb').read()).hexdigest()})
+          json.dump({"run_id": os.environ.get("GITHUB_RUN_ID"), "commit": os.environ.get("GITHUB_SHA"), "stills": rows}, open(os.path.join(out, "render_manifest.json"), "w"), indent=1)
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: design-stills-${{ inputs.prefix }}
+          path: approvals/${{ inputs.outdir }}
+          retention-days: 30
+      - name: Commit stills
+        if: ${{ inputs.commit == 'true' }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add approvals/${{ inputs.outdir }}
+          git diff --cached --quiet && exit 0
+          git commit -m "Design stills (${{ inputs.prefix }}) rendered by run ${{ github.run_id }}"
+          for i in 1 2 3; do git pull --rebase origin ${{ github.ref_name }} && git push && break; sleep 5; done

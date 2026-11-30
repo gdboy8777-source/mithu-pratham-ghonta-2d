@@ -1,0 +1,21 @@
+{
+  "name": "mithu-pratham-ghonta-2d",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Code-built 2D Remotion film: স্কুলে দেরি করে আসা ছেলেটা অলস ছিল না | প্রথম ঘণ্টা",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "studio": "remotion studio src/index.ts"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.548",
+    "@remotion/google-fonts": "4.0.548",
+    "remotion": "4.0.548",
+    "react": "19.2.0",
+    "react-dom": "19.2.0"
+  },
+  "devDependencies": {
+    "@types/react": "19.2.2",
+    "typescript": "5.6.3"
+  }
+}
