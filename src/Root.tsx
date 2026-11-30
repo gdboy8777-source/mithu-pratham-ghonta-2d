@@ -1,6 +1,7 @@
 import React from 'react';
 import {Composition, Still} from 'remotion';
 import {ENV_STILLS} from './design/EnvironmentSheets';
+import {KS_STILLS} from './design/KeySceneSheets';
 import {CastLineup, Turnaround, ExpressionSheet, MouthChart, PoseSheet, PropSheet, MinorCast} from './design/CharacterSheets';
 
 export const FPS = 30;
@@ -31,7 +32,7 @@ export const DESIGN_STILLS: {id: string; component: React.FC}[] = [
 
 export const RemotionRoot: React.FC = () => (
   <>
-    {[...DESIGN_STILLS, ...ENV_STILLS].map((s) => (
+    {[...DESIGN_STILLS, ...ENV_STILLS, ...KS_STILLS].map((s) => (
       <Still key={s.id} id={s.id} component={s.component} width={1920} height={1080} />
     ))}
   </>

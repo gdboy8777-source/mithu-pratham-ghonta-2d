@@ -17,12 +17,12 @@ import {MITHU, REHANA, MOU, CLASS_SIR, HEAD_SIR, TEACHER2, NAIM, HASHEM, CUSTOME
 import {CharacterDef} from '../characters/types';
 
 const PACK = 'Environment design pack';
-const PH = (w: number) => (w * 9) / 16;
+export const PH = (w: number) => (w * 9) / 16;
 
-type Glow = {x: number; y: number; r: number; color?: string; strength?: number};
+export type Glow = {x: number; y: number; r: number; color?: string; strength?: number};
 
 /** A 16:9 frame of a set rendered at full 1920×1080 then scaled into a panel. */
-const Panel: React.FC<{x: number; y: number; w: number; label?: string; sub?: string; tod?: string; glows?: Glow[]; children: React.ReactNode; overlay?: React.ReactNode; grade?: boolean; labelInside?: boolean}> = ({x, y, w, label, sub, tod = 'day', glows, children, overlay, grade = true, labelInside = false}) => {
+export const Panel: React.FC<{x: number; y: number; w: number; label?: string; sub?: string; tod?: string; glows?: Glow[]; children: React.ReactNode; overlay?: React.ReactNode; grade?: boolean; labelInside?: boolean}> = ({x, y, w, label, sub, tod = 'day', glows, children, overlay, grade = true, labelInside = false}) => {
   const h = PH(w);
   return (
     <g>
@@ -56,7 +56,7 @@ const Panel: React.FC<{x: number; y: number; w: number; label?: string; sub?: st
   );
 };
 
-const Notes: React.FC<{x: number; y: number; lines: string[]; size?: number; title?: string; w?: number}> = ({x, y, lines, size = 20, title, w = 520}) => (
+export const Notes: React.FC<{x: number; y: number; lines: string[]; size?: number; title?: string; w?: number}> = ({x, y, lines, size = 20, title, w = 520}) => (
   <g>
     {title ? <Label x={x} y={y} text={title} size={size + 4} weight={700} anchor="start" /> : null}
     {lines.map((l, i) => (
@@ -71,10 +71,10 @@ const Notes: React.FC<{x: number; y: number; lines: string[]; size?: number; tit
   </g>
 );
 
-const fig = (def: CharacterDef, x: number, y: number, o: Partial<React.ComponentProps<typeof Character>> = {}) => <Character def={def} x={x} y={y} scale={CHAR_SCALE} pose={POSES.stand} expr="neutral" {...o} />;
+export const fig = (def: CharacterDef, x: number, y: number, o: Partial<React.ComponentProps<typeof Character>> = {}) => <Character def={def} x={x} y={y} scale={CHAR_SCALE} pose={POSES.stand} expr="neutral" {...o} />;
 
 /** Camera frame rectangle of `c` drawn over a panel rendered at `base` (both depth 1). */
-const CamFrame: React.FC<{base: Cam; c: Cam; label: string; color?: string; dash?: boolean}> = ({base, c, label, color = '#d23c2c', dash}) => {
+export const CamFrame: React.FC<{base: Cam; c: Cam; label: string; color?: string; dash?: boolean}> = ({base, c, label, color = '#d23c2c', dash}) => {
   const p = toScreen(base, c.x, c.y);
   const w = (1920 / c.zoom) * base.zoom;
   const h = (1080 / c.zoom) * base.zoom;
@@ -88,7 +88,7 @@ const CamFrame: React.FC<{base: Cam; c: Cam; label: string; color?: string; dash
     </g>
   );
 };
-const Arrow: React.FC<{pts: [number, number][]; color?: string; w?: number; dash?: boolean}> = ({pts, color = '#d23c2c', w = 8, dash}) => {
+export const Arrow: React.FC<{pts: [number, number][]; color?: string; w?: number; dash?: boolean}> = ({pts, color = '#d23c2c', w = 8, dash}) => {
   const [a, b] = [pts[pts.length - 2], pts[pts.length - 1]];
   const ang = Math.atan2(b[1] - a[1], b[0] - a[0]);
   const L = 34;
@@ -99,7 +99,7 @@ const Arrow: React.FC<{pts: [number, number][]; color?: string; w?: number; dash
     </g>
   );
 };
-const SafeGuides: React.FC = () => (
+export const SafeGuides: React.FC = () => (
   <g fill="none" strokeWidth={4}>
     <rect x={96} y={54} width={1728} height={972} stroke="#2c7be5" strokeDasharray="20 12" />
     <rect x={192} y={108} width={1536} height={864} stroke="#2c9e5b" strokeDasharray="10 10" />
@@ -125,7 +125,7 @@ const stallActors = (cam: Cam, tod: string) => ({
     </>
   ),
 });
-const stallGlows = (cam: Cam, tod: string): Glow[] => {
+export const stallGlows = (cam: Cam, tod: string): Glow[] => {
   if (tod !== 'dawn4' && tod !== 'dawn' && tod !== 'night') return [];
   const s = toScreen(cam, STALL.stoveX, STALL.counterTop - 40);
   const b = toScreen(cam, 1050, 992);
@@ -134,15 +134,15 @@ const stallGlows = (cam: Cam, tod: string): Glow[] => {
     {x: b.x, y: b.y, r: 420 * b.s, color: 'bulb', strength: tod === 'dawn' ? 0.3 : 0.7},
   ];
 };
-const Stall: React.FC<{cam?: Cam; tod?: string; frame?: number; shutter?: number; bus?: boolean; people?: boolean; uid: string; only?: 'bg' | 'mg' | 'fg'}> = ({cam = STALL.base, tod = 'day', frame = 0, shutter = 0, bus, people = true, uid, only}) => {
+export const Stall: React.FC<{cam?: Cam; tod?: string; frame?: number; shutter?: number; bus?: boolean; people?: boolean; uid: string; only?: 'bg' | 'mg' | 'fg'}> = ({cam = STALL.base, tod = 'day', frame = 0, shutter = 0, bus, people = true, uid, only}) => {
   const a = stallActors(cam, tod);
   return <TeaStallSet uid={uid} cam={cam} tod={tod} frame={frame} shutter={shutter} only={only} actorsBack={people ? a.back : null} actors={people ? a.front : null} bus={bus ? {x: 3300, scheme: 0, speed: 30} : undefined} rain={tod === 'rain'} />;
 };
 
-const SEAT_POSE = {...POSES.sit, armR: {out: 16, fwd: 18, elbow: 55, back: true}, armL: {out: 16, fwd: 18, elbow: 55, back: true}, lean: 8, headNod: 0.1};
-const noBag = (d: CharacterDef): CharacterDef => ({...d, outfits: {...d.outfits, school: {...d.outfits.school, bag: undefined}}});
-const KIDS = [noBag(SUMON), noBag(MITHU)];
-const classSeated = (empty?: boolean, uid = ''): Seated[] => {
+export const SEAT_POSE = {...POSES.sit, armR: {out: 16, fwd: 18, elbow: 55, back: true}, armL: {out: 16, fwd: 18, elbow: 55, back: true}, lean: 8, headNod: 0.1};
+export const noBag = (d: CharacterDef): CharacterDef => ({...d, outfits: {...d.outfits, school: {...d.outfits.school, bag: undefined}}});
+export const KIDS = [noBag(SUMON), noBag(MITHU)];
+export const classSeated = (empty?: boolean, uid = ''): Seated[] => {
   const kids: Seated[] = [];
   CLASSROOM.rows.forEach((Z, r) =>
     [...CLASSROOM.leftCols, ...CLASSROOM.rightCols].forEach((X, c) => {
@@ -177,7 +177,7 @@ const classSeated = (empty?: boolean, uid = ''): Seated[] => {
   return kids;
 };
 
-const BoardSum: React.FC = () => {
+export const BoardSum: React.FC = () => {
   const p = cproj(-1.6, 2.2, 9.39);
   return (
     <g fill="#f4f4ee" fontFamily={FONT_BN} opacity={0.92}>

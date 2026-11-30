@@ -1,0 +1,1472 @@
+[
+ {
+  "shot": 1,
+  "title": "স্কুলের সকালের প্রতিষ্ঠা",
+  "sb_line": 208,
+  "start": 0.0,
+  "end": 9.92,
+  "start_frame": 0,
+  "end_frame": 298,
+  "anchor_sentences": [
+   0,
+   2
+  ],
+  "anchor_ok": true
+ },
+ {
+  "shot": 2,
+  "title": "হাজিরার খাতায় লাল “দেরি”",
+  "sb_line": 218,
+  "start": 9.92,
+  "end": 15.62,
+  "start_frame": 298,
+  "end_frame": 469,
+  "anchor_sentences": [
+   3,
+   3
+  ],
+  "anchor_ok": true
+ },
+ {
+  "shot": 3,
+  "title": "সাড়ে নয়টা, কখনো দশটা",
+  "sb_line": 227,
+  "start": 15.62,
+  "end": 20.9,
+  "start_frame": 469,
+  "end_frame": 627,
+  "anchor_sentences": [
+   4,
+   6
+  ],
+  "anchor_ok": true
+ },
+ {
+  "shot": 4,
+  "title": "স্যারের প্রশ্ন",
+  "sb_line": 236,
+  "start": 20.9,
+  "end": 25.42,
+  "start_frame": 627,
+  "end_frame": 763,
+  "anchor_sentences": [
+   7,
+   8
+  ],
+  "anchor_ok": true
+ },
+ {
+  "shot": 5,
+  "title": "নীরব মিঠু ও চায়ের দাগ",
+  "sb_line": 245,
+  "start": 25.42,
+  "end": 40.66,
+  "start_frame": 763,
+  "end_frame": 1220,
+  "anchor_sentences": [
+   9,
+   14
+  ],
+  "anchor_ok": true
+ },
+ {
+  "shot": 6,
+  "title": "পাশের বেঞ্চের মিঠু",
+  "sb_line": 256,
+  "start": 40.66,
+  "end": 44.76,
+  "start_frame": 1220,
+  "end_frame": 1343,
+  "anchor_sentences": [
+   15,
+   16
+  ],
+  "anchor_ok": true
+ },
+ {
+  "shot": 7,
+  "title": "বোর্ডের অংক একবার দেখেই বোঝা",
+  "sb_line": 264,
+  "start": 44.76,
+  "end": 49.36,
+  "start_frame": 1343,
+  "end_frame": 1481,
+  "anchor_sentences": [
+   17,
+   17
+  ],
+  "anchor_ok": true
+ },
+ {
+  "shot": 8,
+  "title": "২৫০ × ৫, ২০০০ টাকা",
+  "sb_line": 272,
+  "start": 49.36,
+  "end": 57.18,
+  "start_frame": 1481,
+  "end_frame": 1715,
+  "anchor_sentences": [
+   18,
+   19
+  ],
+  "anchor_ok": true
+ },
+ {
+  "shot": 9,
+  "title": "খাতা না খুলেই উত্তর",
+  "sb_line": 280,
+  "start": 57.18,
+  "end": 61.12,
+  "start_frame": 1715,
+  "end_frame": 1834,
+  "anchor_sentences": [
+   20,
+   20
+  ],
+  "anchor_ok": true
+ },
+ {
+  "shot": 10,
+  "title": "“দোকানে হিসাব করি স্যার”",
+  "sb_line": 288,
+  "start": 61.12,
+  "end": 73.44,
+  "start_frame": 1834,
+  "end_frame": 2203,
+  "anchor_sentences": [
+   21,
+   24
+  ],
+  "anchor_ok": true
+ },
+ {
+  "shot": 11,
+  "title": "পরিবারের পেছনের ঋণ",
+  "sb_line": 299,
+  "start": 73.44,
+  "end": 78.9,
+  "start_frame": 2203,
+  "end_frame": 2367,
+  "anchor_sentences": [
+   26,
+   27
+  ],
+  "anchor_ok": true
+ },
+ {
+  "shot": 12,
+  "title": "বাসস্ট্যান্ডের পাশের দোকান",
+  "sb_line": 307,
+  "start": 78.9,
+  "end": 83.62,
+  "start_frame": 2367,
+  "end_frame": 2509,
+  "anchor_sentences": [
+   28,
+   28
+  ],
+  "anchor_ok": true
+ },
+ {
+  "shot": 13,
+  "title": "টিনের চাল, বেঞ্চ, বয়াম, তিন কেটলি",
+  "sb_line": 315,
+  "start": 83.62,
+  "end": 90.74,
+  "start_frame": 2509,
+  "end_frame": 2722,
+  "anchor_sentences": [
+   29,
+   32
+  ],
+  "anchor_ok": true
+ },
+ {
+  "shot": 14,
+  "title": "তিনজনের সংসার",
+  "sb_line": 323,
+  "start": 90.74,
+  "end": 95.62,
+  "start_frame": 2722,
+  "end_frame": 2869,
+  "anchor_sentences": [
+   33,
+   34
+  ],
+  "anchor_ok": true
+ },
+ {
+  "shot": 15,
+  "title": "দুই মায়ের কথোপকথন",
+  "sb_line": 331,
+  "start": 95.62,
+  "end": 113.3,
+  "start_frame": 2869,
+  "end_frame": 3399,
+  "anchor_sentences": [
+   35,
+   39
+  ],
+  "anchor_ok": true
+ },
+ {
+  "shot": 16,
+  "title": "ভোর চারটার আগে ঘুম ভাঙা",
+  "sb_line": 341,
+  "start": 113.3,
+  "end": 116.12,
+  "start_frame": 3399,
+  "end_frame": 3484,
+  "anchor_sentences": [
+   41,
+   41
+  ],
+  "anchor_ok": true
+ },
+ {
+  "shot": 17,
+  "title": "পানি আনা ও কাপ ধোয়া",
+  "sb_line": 349,
+  "start": 116.12,
+  "end": 118.64,
+  "start_frame": 3484,
+  "end_frame": 3559,
+  "anchor_sentences": [
+   42,
+   42
+  ],
+  "anchor_ok": true
+ },
+ {
+  "shot": 18,
+  "title": "চুলায় আগুন ধরানো",
+  "sb_line": 357,
+  "start": 118.64,
+  "end": 120.8,
+  "start_frame": 3559,
+  "end_frame": 3624,
+  "anchor_sentences": [
+   44,
+   44
+  ],
+  "anchor_ok": true
+ },
+ {
+  "shot": 19,
+  "title": "দুধ ফুটানো ও চা-পাতা মাপা",
+  "sb_line": 365,
+  "start": 120.8,
+  "end": 123.84,
+  "start_frame": 3624,
+  "end_frame": 3715,
+  "anchor_sentences": [
+   45,
+   46
+  ],
+  "anchor_ok": true
+ },
+ {
+  "shot": 20,
+  "title": "বিস্কুট সাজানো ও দোকান খোলা",
+  "sb_line": 374,
+  "start": 123.84,
+  "end": 129.6,
+  "start_frame": 3715,
+  "end_frame": 3888,
+  "anchor_sentences": [
+   47,
+   48
+  ],
+  "anchor_ok": true
+ },
+ {
+  "shot": 21,
+  "title": "ড্রাইভার, হেলপার, ব্যবসায়ী, রিকশাওয়ালা",
+  "sb_line": 382,
+  "start": 129.6,
+  "end": 136.84,
+  "start_frame": 3888,
+  "end_frame": 4105,
+  "anchor_sentences": [
+   49,
+   50
+  ],
+  "anchor_ok": true
+ },
+ {
+  "shot": 22,
+  "title": "চায়ের অর্ডার, সঠিক চিনি",
+  "sb_line": 390,
+  "start": 136.84,
+  "end": 143.8,
+  "start_frame": 4105,
+  "end_frame": 4314,
+  "anchor_sentences": [
+   51,
+   53
+  ],
+  "anchor_ok": true
+ },
+ {
+  "shot": 23,
+  "title": "বাকির হিসাব",
+  "sb_line": 398,
+  "start": 143.8,
+  "end": 149.24,
+  "start_frame": 4314,
+  "end_frame": 4477,
+  "anchor_sentences": [
+   54,
+   55
+  ],
+  "anchor_ok": true
+ },
+ {
+  "shot": 24,
+  "title": "সাড়ে আটটায় গুছিয়ে স্কুলের পথে",
+  "sb_line": 406,
+  "start": 149.24,
+  "end": 158.48,
+  "start_frame": 4477,
+  "end_frame": 4754,
+  "anchor_sentences": [
+   56,
+   58
+  ],
+  "anchor_ok": true
+ },
+ {
+  "shot": 25,
+  "title": "কখন পড়িস?",
+  "sb_line": 416,
+  "start": 158.48,
+  "end": 163.7,
+  "start_frame": 4754,
+  "end_frame": 4911,
+  "anchor_sentences": [
+   59,
+   59
+  ],
+  "anchor_ok": true
+ },
+ {
+  "shot": 26,
+  "title": "দোকান বন্ধ, মাকে হিসাব, তারপর পড়া",
+  "sb_line": 423,
+  "start": 163.7,
+  "end": 170.28,
+  "start_frame": 4911,
+  "end_frame": 5108,
+  "anchor_sentences": [
+   60,
+   60
+  ],
+  "anchor_ok": true
+ },
+ {
+  "shot": 27,
+  "title": "ঘুম পায়, অংক খুললে কমে",
+  "sb_line": 431,
+  "start": 170.28,
+  "end": 179.78,
+  "start_frame": 5108,
+  "end_frame": 5393,
+  "anchor_sentences": [
+   63,
+   66
+  ],
+  "anchor_ok": true
+ },
+ {
+  "shot": 28,
+  "title": "“আমার জীবনের লক্ষ্য” রচনা",
+  "sb_line": 439,
+  "start": 179.78,
+  "end": 184.5,
+  "start_frame": 5393,
+  "end_frame": 5535,
+  "anchor_sentences": [
+   67,
+   67
+  ],
+  "anchor_ok": true
+ },
+ {
+  "shot": 29,
+  "title": "অন্যদের বড় পেশার স্বপ্ন",
+  "sb_line": 447,
+  "start": 184.5,
+  "end": 192.82,
+  "start_frame": 5535,
+  "end_frame": 5785,
+  "anchor_sentences": [
+   68,
+   70
+  ],
+  "anchor_ok": true
+ },
+ {
+  "shot": 30,
+  "title": "মিঠুর কলম থেমে যায়",
+  "sb_line": 455,
+  "start": 192.82,
+  "end": 202.06,
+  "start_frame": 5785,
+  "end_frame": 6062,
+  "anchor_sentences": [
+   71,
+   74
+  ],
+  "anchor_ok": true
+ },
+ {
+  "shot": 31,
+  "title": "দোকান, কিন্তু মায়ের জন্য",
+  "sb_line": 463,
+  "start": 202.06,
+  "end": 214.06,
+  "start_frame": 6062,
+  "end_frame": 6422,
+  "anchor_sentences": [
+   75,
+   76
+  ],
+  "anchor_ok": true
+ },
+ {
+  "shot": 32,
+  "title": "narrator-এর ভুল হাসি, উপলব্ধি না হওয়া",
+  "sb_line": 471,
+  "start": 214.06,
+  "end": 225.22,
+  "start_frame": 6422,
+  "end_frame": 6757,
+  "anchor_sentences": [
+   77,
+   79
+  ],
+  "anchor_ok": true
+ },
+ {
+  "shot": 33,
+  "title": "অংকে ৯২, মোট ফল নিচে",
+  "sb_line": 481,
+  "start": 225.22,
+  "end": 234.34,
+  "start_frame": 6757,
+  "end_frame": 7030,
+  "anchor_sentences": [
+   80,
+   82
+  ],
+  "anchor_ok": true
+ },
+ {
+  "shot": 34,
+  "title": "মিস হওয়া বাংলা ও বিজ্ঞান পরীক্ষা",
+  "sb_line": 489,
+  "start": 234.34,
+  "end": 239.3,
+  "start_frame": 7030,
+  "end_frame": 7179,
+  "anchor_sentences": [
+   83,
+   84
+  ],
+  "anchor_ok": true
+ },
+ {
+  "shot": 35,
+  "title": "স্যারের অভিযোগ",
+  "sb_line": 497,
+  "start": 239.3,
+  "end": 252.74,
+  "start_frame": 7179,
+  "end_frame": 7582,
+  "anchor_sentences": [
+   85,
+   88
+  ],
+  "anchor_ok": true
+ },
+ {
+  "shot": 36,
+  "title": "“মা তো সকালে আসতে পারবো না”",
+  "sb_line": 505,
+  "start": 252.74,
+  "end": 258.78,
+  "start_frame": 7582,
+  "end_frame": 7763,
+  "anchor_sentences": [
+   89,
+   89
+  ],
+  "anchor_ok": true
+ },
+ {
+  "shot": 37,
+  "title": "“সময় বের করতে হয়”",
+  "sb_line": 513,
+  "start": 258.78,
+  "end": 264.38,
+  "start_frame": 7763,
+  "end_frame": 7931,
+  "anchor_sentences": [
+   91,
+   91
+  ],
+  "anchor_ok": true
+ },
+ {
+  "shot": 38,
+  "title": "স্কুল থেকে বাজারে, ট্রে হাতে",
+  "sb_line": 521,
+  "start": 264.38,
+  "end": 276.12,
+  "start_frame": 7931,
+  "end_frame": 8284,
+  "anchor_sentences": [
+   92,
+   95
+  ],
+  "anchor_ok": true
+ },
+ {
+  "shot": 39,
+  "title": "“আরেকটা স্কুল” visual metaphor",
+  "sb_line": 529,
+  "start": 276.12,
+  "end": 293.42,
+  "start_frame": 8284,
+  "end_frame": 8803,
+  "anchor_sentences": [
+   96,
+   98
+  ],
+  "anchor_ok": true
+ },
+ {
+  "shot": 40,
+  "title": "বৃষ্টির সকাল",
+  "sb_line": 539,
+  "start": 293.42,
+  "end": 299.1,
+  "start_frame": 8803,
+  "end_frame": 8973,
+  "anchor_sentences": [
+   100,
+   102
+  ],
+  "anchor_ok": true
+ },
+ {
+  "shot": 41,
+  "title": "খালি বেঞ্চ, ১০টা, ১১টা",
+  "sb_line": 547,
+  "start": 299.1,
+  "end": 308.08,
+  "start_frame": 8973,
+  "end_frame": 9242,
+  "anchor_sentences": [
+   103,
+   103
+  ],
+  "anchor_ok": true
+ },
+ {
+  "shot": 42,
+  "title": "পরের দিনও নেই, তার পরের দিনও নেই",
+  "sb_line": 555,
+  "start": 308.08,
+  "end": 318.98,
+  "start_frame": 9242,
+  "end_frame": 9569,
+  "anchor_sentences": [
+   108,
+   110
+  ],
+  "anchor_ok": true
+ },
+ {
+  "shot": 43,
+  "title": "স্কুল ছুটির পর বাসস্ট্যান্ডে যাওয়া",
+  "sb_line": 563,
+  "start": 318.98,
+  "end": 324.86,
+  "start_frame": 9569,
+  "end_frame": 9746,
+  "anchor_sentences": [
+   111,
+   112
+  ],
+  "anchor_ok": true
+ },
+ {
+  "shot": 44,
+  "title": "দোকানে রেহানা খালা ও মিঠু",
+  "sb_line": 571,
+  "start": 324.86,
+  "end": 338.86,
+  "start_frame": 9746,
+  "end_frame": 10166,
+  "anchor_sentences": [
+   113,
+   115
+  ],
+  "anchor_ok": true
+ },
+ {
+  "shot": 45,
+  "title": "মৌয়ের জ্বর, মায়ের জ্বর",
+  "sb_line": 579,
+  "start": 338.86,
+  "end": 352.62,
+  "start_frame": 10166,
+  "end_frame": 10579,
+  "anchor_sentences": [
+   118,
+   120
+  ],
+  "anchor_ok": true
+ },
+ {
+  "shot": 46,
+  "title": "ডান হাতের দুই আঙুলে ফোসকা",
+  "sb_line": 587,
+  "start": 352.62,
+  "end": 357.72,
+  "start_frame": 10579,
+  "end_frame": 10732,
+  "anchor_sentences": [
+   123,
+   124
+  ],
+  "anchor_ok": true
+ },
+ {
+  "shot": 47,
+  "title": "ওষুধ কিনেছি, এখন ঠিক আছে",
+  "sb_line": 595,
+  "start": 357.72,
+  "end": 364.86,
+  "start_frame": 10732,
+  "end_frame": 10946,
+  "anchor_sentences": [
+   125,
+   125
+  ],
+  "anchor_ok": true
+ },
+ {
+  "shot": 48,
+  "title": "অংকের খাতা এগিয়ে দেওয়া",
+  "sb_line": 603,
+  "start": 364.86,
+  "end": 369.36,
+  "start_frame": 10946,
+  "end_frame": 11081,
+  "anchor_sentences": [
+   128,
+   133
+  ],
+  "anchor_ok": true
+ },
+ {
+  "shot": 49,
+  "title": "সব অংক করা, একটাও বাদ নয়",
+  "sb_line": 611,
+  "start": 369.36,
+  "end": 385.36,
+  "start_frame": 11081,
+  "end_frame": 11561,
+  "anchor_sentences": [
+   130,
+   132
+  ],
+  "anchor_ok": true
+ },
+ {
+  "shot": 50,
+  "title": "হিসাবের শেষ পাতার ঋণ ও স্যান্ডেল",
+  "sb_line": 619,
+  "start": 385.36,
+  "end": 407.9,
+  "start_frame": 11561,
+  "end_frame": 12237,
+  "anchor_sentences": [
+   136,
+   140
+  ],
+  "anchor_ok": true
+ },
+ {
+  "shot": 51,
+  "title": "খাতা হাতে ভারী হয়ে ওঠা",
+  "sb_line": 627,
+  "start": 407.9,
+  "end": 412.64,
+  "start_frame": 12237,
+  "end_frame": 12379,
+  "anchor_sentences": [
+   143,
+   143
+  ],
+  "anchor_ok": true
+ },
+ {
+  "shot": 52,
+  "title": "অভিভাবক সভার room geography",
+  "sb_line": 637,
+  "start": 412.64,
+  "end": 417.6,
+  "start_frame": 12379,
+  "end_frame": 12528,
+  "anchor_sentences": [
+   144,
+   145
+  ],
+  "anchor_ok": true
+ },
+ {
+  "shot": 53,
+  "title": "হাতে চায়ের গন্ধ, মায়ের নীরবতা",
+  "sb_line": 645,
+  "start": 417.6,
+  "end": 423.98,
+  "start_frame": 12528,
+  "end_frame": 12719,
+  "anchor_sentences": [
+   146,
+   148
+  ],
+  "anchor_ok": true
+ },
+ {
+  "shot": 54,
+  "title": "শিক্ষকরা নিয়মিত উপস্থিতির কথা বলেন",
+  "sb_line": 653,
+  "start": 423.98,
+  "end": 433.0,
+  "start_frame": 12719,
+  "end_frame": 12990,
+  "anchor_sentences": [
+   149,
+   150
+  ],
+  "anchor_ok": true
+ },
+ {
+  "shot": 55,
+  "title": "“মা হিসাবে আপনার দায়িত্ব”",
+  "sb_line": 661,
+  "start": 433.0,
+  "end": 438.98,
+  "start_frame": 12990,
+  "end_frame": 13169,
+  "anchor_sentences": [
+   152,
+   153
+  ],
+  "anchor_ok": true
+ },
+ {
+  "shot": 56,
+  "title": "দোকান না খুললে ঘরে চাল আসে না",
+  "sb_line": 669,
+  "start": 438.98,
+  "end": 454.18,
+  "start_frame": 13169,
+  "end_frame": 13625,
+  "anchor_sentences": [
+   154,
+   157
+  ],
+  "anchor_ok": true
+ },
+ {
+  "shot": 57,
+  "title": "“দুইটা হাত দিয়া তিনজনের কাজ”",
+  "sb_line": 677,
+  "start": 454.18,
+  "end": 471.8,
+  "start_frame": 13625,
+  "end_frame": 14154,
+  "anchor_sentences": [
+   158,
+   158
+  ],
+  "anchor_ok": true
+ },
+ {
+  "shot": 58,
+  "title": "প্রশ্নের ভারে room নীরব",
+  "sb_line": 685,
+  "start": 471.8,
+  "end": 480.04,
+  "start_frame": 14154,
+  "end_frame": 14401,
+  "anchor_sentences": [
+   161,
+   162
+  ],
+  "anchor_ok": true
+ },
+ {
+  "shot": 59,
+  "title": "হেডস্যারের চশমা খুলে রাখা",
+  "sb_line": 693,
+  "start": 480.04,
+  "end": 489.88,
+  "start_frame": 14401,
+  "end_frame": 14696,
+  "anchor_sentences": [
+   163,
+   165
+  ],
+  "anchor_ok": true
+ },
+ {
+  "shot": 60,
+  "title": "স্কুলের পর দোকানে স্যার",
+  "sb_line": 703,
+  "start": 489.88,
+  "end": 493.78,
+  "start_frame": 14696,
+  "end_frame": 14813,
+  "anchor_sentences": [
+   166,
+   166
+  ],
+  "anchor_ok": true
+ },
+ {
+  "shot": 61,
+  "title": "এক কাপ চা, স্যারের পছন্দ",
+  "sb_line": 711,
+  "start": 493.78,
+  "end": 502.86,
+  "start_frame": 14813,
+  "end_frame": 15086,
+  "anchor_sentences": [
+   167,
+   168
+  ],
+  "anchor_ok": true
+ },
+ {
+  "shot": 62,
+  "title": "দুই চামচ থেকে এক চামচ",
+  "sb_line": 719,
+  "start": 502.86,
+  "end": 512.88,
+  "start_frame": 15086,
+  "end_frame": 15386,
+  "anchor_sentences": [
+   170,
+   173
+  ],
+  "anchor_ok": true
+ },
+ {
+  "shot": 63,
+  "title": "“তুমি পড়তে চাও?”",
+  "sb_line": 727,
+  "start": 512.88,
+  "end": 526.5,
+  "start_frame": 15386,
+  "end_frame": 15795,
+  "anchor_sentences": [
+   174,
+   178
+  ],
+  "anchor_ok": true
+ },
+ {
+  "shot": 64,
+  "title": "স্কুল ভালো লাগে, মাকে একা রেখে আসতে মন চায় না",
+  "sb_line": 735,
+  "start": 526.5,
+  "end": 536.18,
+  "start_frame": 15795,
+  "end_frame": 16085,
+  "anchor_sentences": [
+   181,
+   182
+  ],
+  "anchor_ok": true
+ },
+ {
+  "shot": 65,
+  "title": "স্যারের প্রতিশ্রুতির প্রথম ইঙ্গিত",
+  "sb_line": 743,
+  "start": 536.18,
+  "end": 548.42,
+  "start_frame": 16085,
+  "end_frame": 16453,
+  "anchor_sentences": [
+   184,
+   185
+  ],
+  "anchor_ok": true
+ },
+ {
+  "shot": 66,
+  "title": "শুক্রবারের ছোট বৈঠক",
+  "sb_line": 753,
+  "start": 548.42,
+  "end": 553.54,
+  "start_frame": 16453,
+  "end_frame": 16606,
+  "anchor_sentences": [
+   188,
+   188
+  ],
+  "anchor_ok": true
+ },
+ {
+  "shot": 67,
+  "title": "নাঈমের কাজের সুযোগ",
+  "sb_line": 761,
+  "start": 553.54,
+  "end": 562.38,
+  "start_frame": 16606,
+  "end_frame": 16871,
+  "anchor_sentences": [
+   189,
+   191
+  ],
+  "anchor_ok": true
+ },
+ {
+  "shot": 68,
+  "title": "ভোর ৪টা থেকে ৮:৩০: দায়িত্বের সময় ভাগ",
+  "sb_line": 769,
+  "start": 562.38,
+  "end": 573.28,
+  "start_frame": 16871,
+  "end_frame": 17198,
+  "anchor_sentences": [
+   192,
+   193
+  ],
+  "anchor_ok": true
+ },
+ {
+  "shot": 69,
+  "title": "মজুরি ও হিসাবের স্বচ্ছতা",
+  "sb_line": 777,
+  "start": 573.28,
+  "end": 584.38,
+  "start_frame": 17198,
+  "end_frame": 17531,
+  "anchor_sentences": [
+   194,
+   196
+  ],
+  "anchor_ok": true
+ },
+ {
+  "shot": 70,
+  "title": "স্কুলের বই, খাতা, পোশাক",
+  "sb_line": 785,
+  "start": 584.38,
+  "end": 590.1,
+  "start_frame": 17531,
+  "end_frame": 17703,
+  "anchor_sentences": [
+   197,
+   197
+  ],
+  "anchor_ok": true
+ },
+ {
+  "shot": 71,
+  "title": "“কেউ কারো হাতে শুধু দান তুলে দিল না”",
+  "sb_line": 793,
+  "start": 590.1,
+  "end": 595.72,
+  "start_frame": 17703,
+  "end_frame": 17872,
+  "anchor_sentences": [
+   198,
+   199
+  ],
+  "anchor_ok": true
+ },
+ {
+  "shot": 72,
+  "title": "রেহানা খালার দ্বিধা",
+  "sb_line": 801,
+  "start": 595.72,
+  "end": 601.1,
+  "start_frame": 17872,
+  "end_frame": 18033,
+  "anchor_sentences": [
+   200,
+   201
+  ],
+  "anchor_ok": true
+ },
+ {
+  "shot": 73,
+  "title": "“কাজের জন্য মানুষ রাখতেছেন”",
+  "sb_line": 809,
+  "start": 601.1,
+  "end": 611.52,
+  "start_frame": 18033,
+  "end_frame": 18346,
+  "anchor_sentences": [
+   202,
+   203
+  ],
+  "anchor_ok": true
+ },
+ {
+  "shot": 74,
+  "title": "মা ছেলেকে জিজ্ঞেস করেন",
+  "sb_line": 817,
+  "start": 611.52,
+  "end": 625.42,
+  "start_frame": 18346,
+  "end_frame": 18763,
+  "anchor_sentences": [
+   206,
+   209
+  ],
+  "anchor_ok": true
+ },
+ {
+  "shot": 75,
+  "title": "সকাল ৮:৫৫, gate পুরো খোলেনি",
+  "sb_line": 827,
+  "start": 625.42,
+  "end": 635.48,
+  "start_frame": 18763,
+  "end_frame": 19064,
+  "anchor_sentences": [
+   210,
+   211
+  ],
+  "anchor_ok": true
+ },
+ {
+  "shot": 76,
+  "title": "ব্যাগ, পরিষ্কার সাদা শার্ট, পুরোনো জুতা",
+  "sb_line": 835,
+  "start": 635.48,
+  "end": 643.0,
+  "start_frame": 19064,
+  "end_frame": 19290,
+  "anchor_sentences": [
+   214,
+   216
+  ],
+  "anchor_ok": true
+ },
+ {
+  "shot": 77,
+  "title": "হাতে কেটলি নেই, ট্রে নেই",
+  "sb_line": 843,
+  "start": 643.0,
+  "end": 651.58,
+  "start_frame": 19290,
+  "end_frame": 19547,
+  "anchor_sentences": [
+   217,
+   220
+  ],
+  "anchor_ok": true
+ },
+ {
+  "shot": 78,
+  "title": "“আজকে ঘণ্টা বাজার আগেই আইছি”",
+  "sb_line": 851,
+  "start": 651.58,
+  "end": 660.24,
+  "start_frame": 19547,
+  "end_frame": 19807,
+  "anchor_sentences": [
+   221,
+   223
+  ],
+  "anchor_ok": true
+ },
+ {
+  "shot": 79,
+  "title": "উপস্থিতির নাম ডাকা",
+  "sb_line": 859,
+  "start": 660.24,
+  "end": 667.28,
+  "start_frame": 19807,
+  "end_frame": 20018,
+  "anchor_sentences": [
+   224,
+   224
+  ],
+  "anchor_ok": true
+ },
+ {
+  "shot": 80,
+  "title": "“উপস্থিত স্যার” এবং কালো কালি",
+  "sb_line": 867,
+  "start": 667.28,
+  "end": 677.08,
+  "start_frame": 20018,
+  "end_frame": 20312,
+  "anchor_sentences": [
+   227,
+   229
+  ],
+  "anchor_ok": true
+ },
+ {
+  "shot": 81,
+  "title": "ফোসকার দাগ দেখে স্যারের প্রশ্ন",
+  "sb_line": 875,
+  "start": 677.08,
+  "end": 690.38,
+  "start_frame": 20312,
+  "end_frame": 20711,
+  "anchor_sentences": [
+   231,
+   232
+  ],
+  "anchor_ok": true
+ },
+ {
+  "shot": 82,
+  "title": "কয়েক মাস পর: সব পরীক্ষা দেওয়া",
+  "sb_line": 885,
+  "start": 690.38,
+  "end": 701.4,
+  "start_frame": 20711,
+  "end_frame": 21042,
+  "anchor_sentences": [
+   236,
+   240
+  ],
+  "anchor_ok": true
+ },
+ {
+  "shot": 83,
+  "title": "রেহানা খালা ফলাফল দেখেন",
+  "sb_line": 893,
+  "start": 701.4,
+  "end": 707.68,
+  "start_frame": 21042,
+  "end_frame": 21230,
+  "anchor_sentences": [
+   241,
+   242
+  ],
+  "anchor_ok": true
+ },
+ {
+  "shot": 84,
+  "title": "বাবার কথা, মায়ের হাত",
+  "sb_line": 901,
+  "start": 707.68,
+  "end": 718.68,
+  "start_frame": 21230,
+  "end_frame": 21560,
+  "anchor_sentences": [
+   243,
+   245
+  ],
+  "anchor_ok": true
+ },
+ {
+  "shot": 85,
+  "title": "দোকানে এখন নাঈম চা বানায়",
+  "sb_line": 909,
+  "start": 718.68,
+  "end": 727.9,
+  "start_frame": 21560,
+  "end_frame": 21837,
+  "anchor_sentences": [
+   246,
+   248
+  ],
+  "anchor_ok": true
+ },
+ {
+  "shot": 86,
+  "title": "স্কুল শেষে পাশে বসে হিসাব",
+  "sb_line": 917,
+  "start": 727.9,
+  "end": 749.62,
+  "start_frame": 21837,
+  "end_frame": 22489,
+  "anchor_sentences": [
+   249,
+   252
+  ],
+  "anchor_ok": true
+ },
+ {
+  "shot": 87,
+  "title": "নতুন হিসাবের খাতা",
+  "sb_line": 925,
+  "start": 749.62,
+  "end": 758.62,
+  "start_frame": 22489,
+  "end_frame": 22759,
+  "anchor_sentences": [
+   256,
+   260
+  ],
+  "anchor_ok": true
+ },
+ {
+  "shot": 88,
+  "title": "“এইবার কিনছিস?” / “হ, গত হাটবারে কিনছি”",
+  "sb_line": 933,
+  "start": 758.62,
+  "end": 769.2,
+  "start_frame": 22759,
+  "end_frame": 23076,
+  "anchor_sentences": [
+   261,
+   264
+  ],
+  "anchor_ok": true
+ },
+ {
+  "shot": 89,
+  "title": "খাতার প্রথম পাতায় অঙ্গীকার",
+  "sb_line": 941,
+  "start": 769.2,
+  "end": 777.2,
+  "start_frame": 23076,
+  "end_frame": 23316,
+  "anchor_sentences": [
+   265,
+   267
+  ],
+  "anchor_ok": true
+ },
+ {
+  "shot": 90,
+  "title": "ক্লাস সেভেন, নতুন ছাত্র সুমন",
+  "sb_line": 951,
+  "start": 777.2,
+  "end": 783.74,
+  "start_frame": 23316,
+  "end_frame": 23512,
+  "anchor_sentences": [
+   268,
+   268
+  ],
+  "anchor_ok": true
+ },
+ {
+  "shot": 91,
+  "title": "সুমনের দেরি, দরজায় স্যার",
+  "sb_line": 959,
+  "start": 783.74,
+  "end": 791.14,
+  "start_frame": 23512,
+  "end_frame": 23734,
+  "anchor_sentences": [
+   271,
+   272
+  ],
+  "anchor_ok": true
+ },
+ {
+  "shot": 92,
+  "title": "সুমনের নীরবতা",
+  "sb_line": 967,
+  "start": 791.14,
+  "end": 794.72,
+  "start_frame": 23734,
+  "end_frame": 23842,
+  "anchor_sentences": [
+   273,
+   273
+  ],
+  "anchor_ok": true
+ },
+ {
+  "shot": 93,
+  "title": "মিঠু বেঞ্চ থেকে উঠে দাঁড়ায়",
+  "sb_line": 975,
+  "start": 794.72,
+  "end": 799.78,
+  "start_frame": 23842,
+  "end_frame": 23993,
+  "anchor_sentences": [
+   275,
+   276
+  ],
+  "anchor_ok": true
+ },
+ {
+  "shot": 94,
+  "title": "“আগে জিজ্ঞাসা করেন, ওর সকালটা কেমন কাটে”",
+  "sb_line": 983,
+  "start": 799.78,
+  "end": 806.74,
+  "start_frame": 23993,
+  "end_frame": 24202,
+  "anchor_sentences": [
+   277,
+   278
+  ],
+  "anchor_ok": true
+ },
+ {
+  "shot": 95,
+  "title": "স্যার সুমনকে পাশে বসান",
+  "sb_line": 991,
+  "start": 806.74,
+  "end": 812.96,
+  "start_frame": 24202,
+  "end_frame": 24389,
+  "anchor_sentences": [
+   279,
+   280
+  ],
+  "anchor_ok": true
+ },
+ {
+  "shot": 96,
+  "title": "মিঠু আবার অংক করতে থাকে",
+  "sb_line": 999,
+  "start": 812.96,
+  "end": 816.72,
+  "start_frame": 24389,
+  "end_frame": 24502,
+  "anchor_sentences": [
+   281,
+   282
+  ],
+  "anchor_ok": true
+ },
+ {
+  "shot": 97,
+  "title": "narrator বুঝতে পারে জীবনের হিসাব",
+  "sb_line": 1009,
+  "start": 816.72,
+  "end": 827.16,
+  "start_frame": 24502,
+  "end_frame": 24815,
+  "anchor_sentences": [
+   283,
+   285
+  ],
+  "anchor_ok": true
+ },
+ {
+  "shot": 98,
+  "title": "এখন ঘণ্টার আগেই মিঠু ক্লাসে",
+  "sb_line": 1017,
+  "start": 827.16,
+  "end": 831.84,
+  "start_frame": 24815,
+  "end_frame": 24955,
+  "anchor_sentences": [
+   286,
+   287
+  ],
+  "anchor_ok": true
+ },
+ {
+  "shot": 99,
+  "title": "স্কুলের পরও দোকান, কিন্তু ভোরে নয়",
+  "sb_line": 1025,
+  "start": 831.84,
+  "end": 840.78,
+  "start_frame": 24955,
+  "end_frame": 25223,
+  "anchor_sentences": [
+   288,
+   288
+  ],
+  "anchor_ok": true
+ },
+ {
+  "shot": 100,
+  "title": "দেনা ও কষ্ট পুরো শেষ হয়নি",
+  "sb_line": 1033,
+  "start": 840.78,
+  "end": 847.08,
+  "start_frame": 25223,
+  "end_frame": 25412,
+  "anchor_sentences": [
+   292,
+   294
+  ],
+  "anchor_ok": true
+ },
+ {
+  "shot": 101,
+  "title": "লাল কালি আর পড়ে না",
+  "sb_line": 1041,
+  "start": 847.08,
+  "end": 854.6,
+  "start_frame": 25412,
+  "end_frame": 25638,
+  "anchor_sentences": [
+   295,
+   295
+  ],
+  "anchor_ok": true
+ },
+ {
+  "shot": 102,
+  "title": "আগে ঘণ্টার পর, এখন ঘণ্টার আগে",
+  "sb_line": 1049,
+  "start": 854.6,
+  "end": 861.8,
+  "start_frame": 25638,
+  "end_frame": 25854,
+  "anchor_sentences": [
+   297,
+   298
+  ],
+  "anchor_ok": true
+ },
+ {
+  "shot": 103,
+  "title": "মানুষের সকাল না জেনে বিচার",
+  "sb_line": 1057,
+  "start": 861.8,
+  "end": 871.78,
+  "start_frame": 25854,
+  "end_frame": 26153,
+  "anchor_sentences": [
+   299,
+   300
+  ],
+  "anchor_ok": true
+ },
+ {
+  "shot": 104,
+  "title": "শিশুর হাতে বই, সংসারের পুরো হিসাব নয়",
+  "sb_line": 1065,
+  "start": 871.78,
+  "end": 877.46,
+  "start_frame": 26153,
+  "end_frame": 26324,
+  "anchor_sentences": [
+   301,
+   302
+  ],
+  "anchor_ok": true
+ },
+ {
+  "shot": 105,
+  "title": "শেষ প্রশ্ন ও দর্শকের সঙ্গে সম্পর্ক",
+  "sb_line": 1073,
+  "start": 877.46,
+  "end": 886.99,
+  "start_frame": 26324,
+  "end_frame": 26610,
+  "anchor_sentences": [
+   303,
+   305
+  ],
+  "anchor_ok": true
+ }
+]
