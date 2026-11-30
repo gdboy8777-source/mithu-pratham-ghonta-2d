@@ -23,6 +23,7 @@ import math
 import re
 import sys
 import time
+import unicodedata
 import wave
 from pathlib import Path
 
@@ -55,7 +56,7 @@ def load_script(path: Path):
         s = line.strip()
         if not s or s.startswith("#"):
             continue
-        s = s.replace("\\", "").replace("**", "").strip()
+        s = unicodedata.normalize("NFC", s.replace("\\", "").replace("**", "").strip())
         if s:
             paras.append(s)
     return paras
@@ -266,6 +267,7 @@ def main():
     cursor = 0
     dmap = []
     for sp in spans_cfg["spans"]:
+        sp = {**sp, "text": unicodedata.normalize("NFC", sp["text"])}
         idx = joined.find(sp["text"], cursor)
         if idx < 0:
             # allow sentence-join newline differences
