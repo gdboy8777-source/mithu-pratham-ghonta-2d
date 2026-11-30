@@ -214,10 +214,10 @@ export const PoseSheet: React.FC = () => {
   return (
     <Sheet title="ভঙ্গি ও শরীরী ভাষা" subtitle="Pose sheet · personality & body language" code="CD-P">
       <line x1={40} y1={g} x2={1880} y2={g} stroke="#c9b9a0" strokeWidth={2} />
-      <Character def={MITHU} x={200} y={g} scale={0.88} turn={70} pose={{...POSES.runA}} expr="worried" />
-      <Label x={200} y={g + 34} text="দেরিতে দৌড়" size={20} weight={700} />
-      <Character def={MITHU} outfit="shop" x={380} y={g} scale={0.88} turn={40} pose={POSES.carryKettle} expr="determined" holdR={<Kettle s={0.55} y={-6} />} />
-      <Label x={380} y={g + 34} text="কেটলি হাতে" size={20} weight={700} />
+      <Character def={MITHU} x={170} y={g} scale={0.8} turn={70} pose={{...POSES.runA}} expr="worried" />
+      <Label x={170} y={g + 34} text="দেরিতে দৌড়" size={20} weight={700} />
+      <Character def={MITHU} outfit="shop" x={410} y={g} scale={0.88} turn={40} pose={POSES.carryKettle} expr="determined" holdR={<Kettle s={0.55} y={-6} />} />
+      <Label x={410} y={g + 34} text="কেটলি হাতে" size={20} weight={700} />
       <Character def={MITHU} x={600} y={g} scale={0.88} turn={-15} pose={POSES.headDown} expr="ashamed" />
       <Label x={600} y={g + 34} text="মাথা নিচু" size={20} weight={700} />
       <Character def={MITHU} outfit="clean" x={810} y={g} scale={0.88} turn={10} pose={POSES.strap} expr="happy" lacesTied />
@@ -229,7 +229,7 @@ export const PoseSheet: React.FC = () => {
       <Label x={1260} y={g + 34} text="রেহানা — অনুরোধ" size={20} weight={700} />
       <Character def={REHANA} outfit="meeting" x={1480} y={g} scale={0.8} turn={20} pose={POSES.wipeEyes} expr="proud" />
       <Label x={1480} y={g + 34} text="রেহানা — গর্বের কান্না" size={20} weight={700} />
-      <Character def={CLASS_SIR} x={1730} y={g} scale={0.8} turn={-25} pose={POSES.handsHip} expr="stern" />
+      <Character def={CLASS_SIR} x={1730} y={g} scale={0.72} turn={-25} pose={POSES.handsHip} expr="stern" />
       <Label x={1720} y={g + 34} text="স্যার — কড়া" size={20} weight={700} />
 
       <line x1={40} y1={1010} x2={1880} y2={1010} stroke="#c9b9a0" strokeWidth={2} />

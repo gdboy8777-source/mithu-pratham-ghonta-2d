@@ -99,7 +99,7 @@ export const Book: React.FC<P & {kind: BookKind; worn?: number}> = ({kind, worn 
       <rect x={-b.w / 2} y={-b.h / 2} width={b.w} height={b.h} rx={6} fill={b.color} stroke={INK} strokeWidth={3} />
       <rect x={-b.w / 2} y={-b.h / 2} width={16} height={b.h} rx={4} fill={b.spine} stroke={INK} strokeWidth={2} />
       <rect x={-b.w / 2 + 26} y={-b.h / 2 + 26} width={b.w - 40} height={34} rx={4} fill="#f3ead6" stroke={INK} strokeWidth={2} />
-      <text x={8} y={-b.h / 2 + 50} fontFamily={FONT_BN} fontSize={kind === 'register' ? 19 : 18} fontWeight={600} textAnchor="middle" fill="#2a1d18">
+      <text x={8} y={-b.h / 2 + 50} fontFamily={FONT_BN} fontSize={kind === 'credit' ? 15 : kind === 'register' ? 19 : 18} fontWeight={600} textAnchor="middle" fill="#2a1d18">
         {b.label}
       </text>
       <path d={`M${b.w / 2 - 4},${-b.h / 2 + 10} L${b.w / 2 - 4},${b.h / 2 - 10}`} stroke={shade(b.color, 0.25)} strokeWidth={3} opacity={worn} />
