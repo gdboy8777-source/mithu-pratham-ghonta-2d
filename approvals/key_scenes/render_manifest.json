@@ -1,0 +1,81 @@
+{
+ "run_id": "46510924003",
+ "commit": "e4f9df3ee23bc3f3354d09417f1133fed2772491",
+ "stills": [
+  {
+   "file": "KS01-school-morning.png",
+   "bytes": 473127,
+   "sha256": "ff7893b5a2cf1041cd7dc2aa5a04c776382eacf6a6aa6a0edafef22fcc880637"
+  },
+  {
+   "file": "KS02-late-silence.png",
+   "bytes": 458803,
+   "sha256": "27e6ec63406b96398eaa37dd5c3d8278fe4713f4ec7ed26cf6a9349b7304f7bb"
+  },
+  {
+   "file": "KS03-maths.png",
+   "bytes": 474411,
+   "sha256": "dfbc3efaccc94800f987c5eb66049d0c783d6d38122c8ba34112fa6d5bf408b8"
+  },
+  {
+   "file": "KS04-stall-family.png",
+   "bytes": 579358,
+   "sha256": "ec899993736b938145c80e6d27f6a96c5e777901ccf2a653660af14efeb388da"
+  },
+  {
+   "file": "KS05-dawn-work.png",
+   "bytes": 919563,
+   "sha256": "5d8f447288d35f8eaafd88d34f25012ee0aaa2f9cfb791850537c0f9640f1fc5"
+  },
+  {
+   "file": "KS06-customers-school.png",
+   "bytes": 602538,
+   "sha256": "304b4f77cef2ea9c00c83174c5a95c555312924192b3641cd10e4e1f3b05e3a2"
+  },
+  {
+   "file": "KS07-essay.png",
+   "bytes": 496474,
+   "sha256": "a9903db0df907f82ca1b91552f70ea62d2a389715087f734a124af83766a90ed"
+  },
+  {
+   "file": "KS08-judgement-bazaar.png",
+   "bytes": 471605,
+   "sha256": "d2c47851a01f1604a42a8784192b7c3a9ba7040606d97c6f32647dd6887bc42c"
+  },
+  {
+   "file": "KS09-rain-blisters.png",
+   "bytes": 418630,
+   "sha256": "132afae01484d641b7037ccb7a6098630f796a21c09f13284571f83f03462bdd"
+  },
+  {
+   "file": "KS10-ledger.png",
+   "bytes": 554690,
+   "sha256": "cb4772601084801a1c4a6132b0f691d58f866b63963ee8d2442566a39bcdb1ce"
+  },
+  {
+   "file": "KS11-meeting-teacher.png",
+   "bytes": 573345,
+   "sha256": "5a8e9471d8cf5bbd537361ec53ae1029c5811f1bc8107a07d3f8814ffdf0ec60"
+  },
+  {
+   "file": "KS12-work-arrangement.png",
+   "bytes": 448461,
+   "sha256": "c86572a43c9811bc2e6de41ea9e12b7482b5962e51a7176805edced659c70a2a"
+  },
+  {
+   "file": "KS13-return.png",
+   "bytes": 449261,
+   "sha256": "59048d97a6081961fb5747f8714e3579ed155f845ddd6bab27b213a4f52362b9"
+  },
+  {
+   "file": "KS14-pride-sandals.png",
+   "bytes": 417224,
+   "sha256": "25b63a21c92a97e36bd5abad842bb95b3fa33edad7f2361a6910b5d8d80e04b1"
+  },
+  {
+   "file": "KS15-legacy-ending.png",
+   "bytes": 530726,
+   "sha256": "6a69bb8d68595412fe5ce4f0994a2543e14e4b40e697d44a16c6151c2f03a9e8"
+  }
+ ]
+}
