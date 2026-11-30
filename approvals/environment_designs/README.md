@@ -1,6 +1,6 @@
 # Environment design pack — approval gate (Stage 5)
 
-Status: **AWAITING APPROVAL**
+Status: **APPROVED 2026-11-30** (see APPROVAL.md)
 
 Rendered remotely by GitHub Actions ("Design stills" workflow, run 46506547823, committed as 2d64d1d) from `src/env/` (textures, parallax `Layer`, vehicles, six set components) and `src/design/EnvironmentSheets.tsx`. Everything is procedural, seeded SVG, so every frame gives the same result. No generative-AI images or photos are used. Characters appear only as approved Stage 4 scale and blocking figures.
 

@@ -6,8 +6,8 @@
 | 2 | Audio analysis and timing map (remote forced alignment) | ✅ done — run 2 [https://github.com/gdboy8777-source/mithu-pratham-ghonta-2d/actions/runs/46496415813](https://github.com/gdboy8777-source/mithu-pratham-ghonta-2d/actions/runs/46496415813): 64/64 dialogue spans, 1788 words, 306 sentences, mean word score 0.905 |
 | 3 | Bilingual (Bengali → English), one-subject-at-a-time visual research | ✅ done (`research/`) |
 | 4 | Character design pack → **user approval gate** | ✅ APPROVED 2026-11-30 (run [https://github.com/gdboy8777-source/mithu-pratham-ghonta-2d/actions/runs/46501276204](https://github.com/gdboy8777-source/mithu-pratham-ghonta-2d/actions/runs/46501276204), commit 347cb58) |
-| 5 | Environment design pack → **user approval gate** | ⏳ awaiting approval (run 46506547823, commit 2d64d1d) |
-| 6 | Key-scene board → **user approval gate** | ⏳ |
+| 5 | Environment design pack → **user approval gate** | ✅ APPROVED 2026-11-30 (run 46506547823, commit bd5ba38) |
+| 6 | Key-scene board → **user approval gate** | ⏳ in progress |
 | 7 | Remotion project and remote render workflows | ⏳ (repo + backup done) |
 | 8 | Animation production (audio-locked shots, lip-sync on dialogue only) | blocked by gates 4–6 |
 | 9 | Technical implementation / deterministic timing | blocked |
