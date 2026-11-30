@@ -119,3 +119,6 @@ export const blinkAt = (g: number, seed = 0) => {
 export const breath = (g: number, seed = 0, amp = 1.6) => Math.sin((g + seed * 17) * ((Math.PI * 2) / 105)) * amp;
 /** Small oscillation used for repetitive work (writing, stirring) – returns -1..1. */
 export const osc = (g: number, period: number, seed = 0) => Math.sin(((g + seed * 7) / period) * Math.PI * 2);
+
+/** M6: switch from pose `a` to pose `b` around frame `t` with an eased ~10-frame blend (no 1-frame snaps). */
+export const sw = (f: number, t: number, a: Pose, b: Pose, d = 10): Pose => mixPose(a, b, seg(f, t - d / 2, t + d / 2));

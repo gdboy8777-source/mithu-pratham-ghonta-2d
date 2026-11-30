@@ -102,14 +102,13 @@ export const ShirtAromaInsert: React.FC<{f: number}> = ({f}) => (
         <circle cx={421} cy={y + 5} r={3} fill="#bdb6a8" />
       </g>
     ))}
+    {/* blue pen inside the pocket: only the cap + clip show above the pocket edge (his identifier) */}
+    <g transform="translate(980 330) scale(4.2)">
+      <Pen x={0} y={0} s={1} />
+    </g>
     {/* pocket */}
     <path d="M760,360 L1360,360 L1360,880 Q1060,940 760,880 Z" fill="#f9f8f3" stroke="#bdb6a8" strokeWidth={5} />
     <line x1={760} y1={410} x2={1360} y2={410} stroke="#d9d4c8" strokeWidth={4} strokeDasharray="10 8" />
-    {/* blue pen clipped in the pocket (his identifier) */}
-    <g transform="translate(980 300) scale(4.2)">
-      <Pen x={0} y={0} s={1} />
-    </g>
-    <path d="M760,360 L1360,360 L1360,520 L760,520 Z" fill="#f9f8f3" opacity={0} />
     {/* faint tea mark beside the pocket (washed shirt: barely visible) */}
     <ellipse cx={1500} cy={760} rx={70} ry={52} fill="#d9b77a" opacity={0.18} />
     <ellipse cx={1500} cy={760} rx={70} ry={52} fill="none" stroke="#c9a060" strokeWidth={4} opacity={0.14} />
@@ -237,14 +236,15 @@ export const BookGeoInsert: React.FC<{f: number}> = ({f}) => {
       <PlasterWall x={0} y={0} w={1920} h={1080} color="#e6dcc2" seed={7} damp={0.3} />
       <rect x={0} y={700} width={1920} height={380} fill="#8fae94" />
       <g transform={`translate(0 ${bob})`}>
-        <g transform="translate(960 560) rotate(-4)">
-          <Book kind="maths" x={0} y={0} s={3.6} worn={0.2} />
+        {/* left hand: the maths book; right hand: the geometry box — nothing else */}
+        <g transform="translate(720 560) rotate(-6)">
+          <Book kind="maths" x={0} y={0} s={3.4} worn={0.2} />
         </g>
-        <g transform="translate(960 300) rotate(-4)">
-          <GeometryBox x={0} y={0} s={3.0} />
+        <Hand x={560} y={760} s={1.6} rot={35} sleeve="#fbfaf6" skin="#b07a52" />
+        <g transform="translate(1290 600) rotate(8)">
+          <GeometryBox x={0} y={0} s={3.2} />
         </g>
-        <Hand x={620} y={680} s={1.6} rot={60} sleeve="#fbfaf6" skin="#b07a52" />
-        <Hand x={1300} y={700} s={1.6} rot={-60} sleeve="#fbfaf6" skin="#b07a52" />
+        <Hand x={1330} y={760} s={1.6} rot={-20} sleeve="#fbfaf6" skin="#b07a52" />
       </g>
     </g>
   );

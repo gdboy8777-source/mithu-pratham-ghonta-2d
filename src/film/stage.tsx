@@ -21,7 +21,13 @@ export const EXTRAS = EXTRA_NOBAG.slice(0, 4);
 export const EXTRAS_BAG = EXTRA_POOL;
 
 /** Zoom wrapper for full-frame inserts: scale z around (cx, cy) which is moved to the frame centre. */
-export const Zm: React.FC<{z: number; cx?: number; cy?: number; children: React.ReactNode}> = ({z, cx = 960, cy = 540, children}) => <g transform={`translate(960 540) scale(${z}) translate(${-cx} ${-cy})`}>{children}</g>;
+export const Zm: React.FC<{z: number; cx?: number; cy?: number; children: React.ReactNode}> = ({z, cx = 960, cy = 540, children}) => {
+  // never expose the frame edge: keep the zoom centre inside the safe range for this zoom
+  const zz = Math.max(1, z);
+  const x = Math.min(1920 - 960 / zz, Math.max(960 / zz, cx));
+  const y = Math.min(1080 - 540 / zz, Math.max(540 / zz, cy));
+  return <g transform={`translate(960 540) scale(${zz}) translate(${-x} ${-y})`}>{children}</g>;
+};
 
 /** Hard-cut helper: pick the active segment of a shot by local frame. */
 export const pick = <T,>(f: number, cuts: number[], items: T[]): {i: number; item: T; f0: number; f1: number} => {

@@ -1,7 +1,7 @@
 // SEQ 11–14 · shots 81–105 (11:17.1 – 14:47.0). Staging follows KS13–KS15.
 import React from 'react';
 import {ShotDef, Actor, exprAt, keyAt} from './core';
-import {seg, camMove, camPath, push, posePath, walkTo, walk, run, osc, mixPose} from './anim';
+import {seg, camMove, camPath, push, posePath, walkTo, walk, run, osc, mixPose, sw} from './anim';
 import {dA, dB, sA} from './timing';
 import {NewLedgerInsert, PledgePageInsert, ShirtAromaInsert} from './inserts3';
 import {Chalk, Zm, pick, inClass, ClassWide, Bench, BENCH, mithuSeat, mithuStand, DeskBook, OpenBook, Stall, STALL, Students, EXTRAS, EXTRAS_BAG} from './stage';
@@ -90,7 +90,7 @@ export const SEQ_D: ShotDef[] = [
       const rx = keyAt([[0, 2950], [take - 14, 2470]], c.f);
       const walking = c.f < take - 14;
       const hasPaper = c.f >= take;
-      const cam = camPath([[0, {x: 2560, y: 1230, zoom: 1.25}], [take, {x: 2420, y: 1200, zoom: 1.45}], [c.dur, {x: 2440, y: 1010, zoom: 3.0}]], c.f);
+      const cam = camPath([[0, {x: 2560, y: 1230, zoom: 1.25}], [take, {x: 2420, y: 1200, zoom: 1.45}], [c.dur, {x: 2370, y: 1205, zoom: 2.9}]], c.f);
       return (
         <SchoolExteriorSet
           uid="s83"
@@ -115,7 +115,7 @@ export const SEQ_D: ShotDef[] = [
       const off = c.g - c.f;
       const d52 = dA('D52') - off;
       const cam = camPath([[0, {x: 1420, y: 1180, zoom: 1.35}], [d52, {x: 1500, y: 1080, zoom: 2.0}], [c.dur, {x: 1530, y: 1060, zoom: 2.5}]], c.f);
-      return <HomeSet uid="s84" cam={cam} tod="day" window="day" lamp={false} actors={<><Actor def={MOU} x={1180} y={HOME.floor} turn={30} expr="happy" /><Actor def={REHANA} x={1460} y={HOME.floor} turn={40} expr={exprAt([[0, 'crying'], [dB('D52') - off, 'gentle']], c.f)} pose={c.f > d52 - 20 ? handOnHead : POSES.holdFront} holdL={resultPaper} /><Actor def={MITHU} outfit="school" x={1620} y={HOME.floor} turn={-45} expr={exprAt([[0, 'proud'], [d52, 'gentle']], c.f)} pose={c.f > d52 + 30 ? {...POSES.stand, armR: {out: 30, fwd: 50, elbow: 60, hand: 'hold', front: true}} : POSES.stand} /></>} />;
+      return <HomeSet uid="s84" cam={cam} tod="day" window="day" lamp={false} actors={<><Actor def={MOU} x={1180} y={HOME.floor} turn={30} expr="happy" /><Actor def={REHANA} x={1460} y={HOME.floor} turn={40} expr={exprAt([[0, 'crying'], [dB('D52') - off, 'gentle']], c.f)} pose={sw(c.f, d52 - 20, POSES.holdFront, handOnHead)} holdL={resultPaper} /><Actor def={MITHU} outfit="school" x={1620} y={HOME.floor} turn={-45} expr={exprAt([[0, 'proud'], [d52, 'gentle']], c.f)} pose={c.f > d52 + 30 ? {...POSES.stand, armR: {out: 30, fwd: 50, elbow: 60, hand: 'hold', front: true}} : POSES.stand} /></>} />;
     },
   },
   {
@@ -142,7 +142,7 @@ export const SEQ_D: ShotDef[] = [
           front={
             <>
               <Actor def={REHANA} x={760} y={STALL.benchSeat + 12} anchor="hip" pose={writeSit} turn={40} shadow={false} expr="gentle" newSandals holdL={<Book kind="credit" s={0.4} y={-10} />} />
-              <Actor def={MITHU} outfit="school" x={980} y={STALL.benchSeat + 12} anchor="hip" pose={c.f > c.dur * 0.25 ? POSES.sit : writeSit} turn={c.f > c.dur * 0.25 ? -20 : 30} shadow={false} expr="gentle" holdL={<Book kind="maths" s={0.4} y={-10} />} />
+              <Actor def={MITHU} outfit="school" x={980} y={STALL.benchSeat + 12} anchor="hip" pose={sw(c.f, c.dur * 0.25, writeSit, POSES.sit)} turn={c.f > c.dur * 0.25 ? -20 : 30} shadow={false} expr="gentle" holdL={<Book kind="maths" s={0.4} y={-10} />} />
             </>
           }
         />
@@ -216,7 +216,7 @@ export const SEQ_D: ShotDef[] = [
       const d57 = dA('D57') - off;
       const sp = cproj(2.6, 0, 8.3);
       const cam = c.f < d57 - 6 ? {x: 1130, y: 500, zoom: 2.1} : {x: sp.x + 40, y: sp.y - 150, zoom: 3.0};
-      return <ClassWide c={c} uid="s91" cam={cam} board={<Chalk k="lesson" seed={5} />} empty={false} extra={[inClass(CLASS_SIR, 2.6, 8.3, {turn: keyAt([[0, -60], [d57 - 30, 70]], c.f), pose: c.f > d57 ? palm : POSES.holdFront, holdL: reg, expr: 'stern'}), sumonDoor()]} />;
+      return <ClassWide c={c} uid="s91" cam={cam} board={<Chalk k="lesson" seed={5} />} empty={false} extra={[inClass(CLASS_SIR, 2.6, 8.3, {turn: keyAt([[0, -60], [d57 - 30, 70]], c.f), pose: sw(c.f, d57, POSES.holdFront, palm), holdL: reg, expr: 'stern'}), sumonDoor()]} />;
     },
   },
   {
@@ -314,10 +314,11 @@ export const SEQ_D: ShotDef[] = [
       // C7: “শার্টে চায়ের হালকা গন্ধ” → ECU of the shirt pocket with a faint tea mark and an aroma wisp.
       if (c.f < 64) return <Zm z={1.02 + 0.04 * seg(c.f, 0, 64)} cx={1100} cy={600}>{<ShirtAromaInsert f={c.g} />}</Zm>;
       const m = walkTo(c.f, 64, c.dur * 0.8, 300, 1000, 120, POSES.strap, POSES.strap);
-      return <Resolution c={c} uid="s99b" cam={camMove({x: 1150, y: 1230, zoom: 1.0}, {x: 1150, y: 1230, zoom: 1.15}, c.f, 64, c.dur)} mithu={{x: m.x, y: STALL.ground + 20, anchor: 'feet', turn: m.moving ? 75 : 30, pose: m.pose, holdL: undefined, expr: 'happy', shadow: true}} />;
+      return <Resolution c={c} uid="s99b" cam={camMove({x: 1150, y: 1230, zoom: 1.0}, {x: 1150, y: 1230, zoom: 1.15}, c.f, 64, c.dur)} mithu={{x: m.x, y: STALL.ground + 20, anchor: 'feet', turn: m.moving ? 75 : 30, pose: m.pose, holdL: undefined, expr: 'happy', shadow: true}} customers />;
     },
   },
-  {shot: 100, tod: 'afternoon', render: (c) => <Resolution c={c} uid="s100" cam={{x: 1150, y: 1230, zoom: 1.15}} customers />},
+  // M4: SH99→100 is now a clear change of size/axis — Rehana MCU (“রেহানা খালা এখনো দোকান চালান”); Mithu is off-frame right.
+  {shot: 100, tod: 'afternoon', render: (c) => <Resolution c={c} uid="s100" cam={push({x: 820, y: 1000, zoom: 2.6}, 0.06, c.f, c.dur)} mithu={{x: 1260}} customers />},
   {shot: 101, tod: 'neutral', render: (c) => <Zm z={1 + 0.03 * seg(c.f, 0, c.dur)} cx={1180} cy={560}>{<RegisterInsert ink="regular" progress={1} hand={false} />}</Zm>},
   {
     shot: 102,

@@ -31,7 +31,29 @@ export const Actor: React.FC<CharacterProps & {seed?: number; talk?: boolean; st
   const mouth = p.mouth ?? (talk ? mouthAt(p.def.id, g) : undefined);
   const blink = p.blink ?? blinkAt(g, sd);
   const base: Pose = p.pose ?? POSES.stand;
-  const pose: Pose = still ? base : {...base, bob: (base.bob ?? 0) + breath(g, sd)};
+  // M8 idle life (one place for every actor): breathing bob + slow head sway/turn + a weight shift every ~4 s
+  // + tiny elbow drift. Amplitudes are small so acting poses and lip-sync read unchanged.
+  const ph = (sd * 7.31) % 6.283;
+  const idle = still
+    ? null
+    : {
+        tilt: Math.sin(g / 47 + ph) * 1.1 + Math.sin(g / 113 + ph * 2) * 0.7,
+        turn: Math.sin(g / 89 + ph * 1.3) * 2.2,
+        lean: Math.sin((g / 120) * Math.PI + ph) * 0.9,
+        elbow: Math.sin(g / 61 + ph * 0.7) * 2.5,
+      };
+  const arm = (a: Pose['armR'], k: number) => (a && idle ? {...a, elbow: (a.elbow ?? 0) + idle.elbow * k} : a);
+  const pose: Pose = !idle
+    ? base
+    : {
+        ...base,
+        bob: (base.bob ?? 0) + breath(g, sd),
+        headTilt: (base.headTilt ?? 0) + idle.tilt,
+        headTurn: (base.headTurn ?? 0) + idle.turn,
+        lean: (base.lean ?? 0) + idle.lean,
+        armR: arm(base.armR, 1),
+        armL: arm(base.armL, -0.8),
+      };
   return <Character scale={CHAR_SCALE} {...p} pose={pose} mouth={mouth} blink={blink} />;
 };
 

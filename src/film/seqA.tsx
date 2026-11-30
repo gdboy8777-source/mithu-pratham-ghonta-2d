@@ -1,7 +1,7 @@
 // SEQ 01–04 · shots 1–27 (0:00 – 2:59.8). Staging follows the approved key-scene board.
 import React from 'react';
 import {ShotDef, Actor, exprAt, keyAt} from './core';
-import {seg, camMove, camPath, push, posePath, walkTo, osc, lin, run, lerp, mixPose} from './anim';
+import {seg, camMove, camPath, push, posePath, walkTo, osc, lin, run, lerp, mixPose, sw} from './anim';
 import {sA, dA, dB, shotSents} from './timing';
 import {StallCrowd, Chalk, homeGlow, Zm, pick, inClass, ClassWide, Bench, BENCH, mithuSeat, mithuStand, DeskBook, OpenBook, Stall, STALL, cupRow, Students, TypeOverlay} from './stage';
 import {RegisterInsert} from '../design/Inserts';
@@ -102,7 +102,7 @@ export const SEQ_A: ShotDef[] = [
           empty
           board={<Chalk k="lesson" seed={1} />}
           extra={[
-            inClass(CLASS_SIR, 0.6, 8.5, {turn: keyAt([[0, -60], [d1 - 20, 60]], c.f), pose: c.f > d1 ? palm : POSES.holdFront, holdL: reg, expr: sirE}),
+            inClass(CLASS_SIR, 0.6, 8.5, {turn: keyAt([[0, -60], [d1 - 20, 60]], c.f), pose: sw(c.f, d1, POSES.holdFront, palm), holdL: reg, expr: sirE}),
             inClass(MITHU, mx, 7.95, {outfit: 'school', turn: -70, pose: walking ? posePath([[0, POSES.walkA], [12, POSES.walkB], [24, POSES.walkA], [36, POSES.walkB]], c.f % 36) : POSES.headDown, expr: 'ashamed'}),
           ]}
         />
@@ -170,7 +170,7 @@ export const SEQ_A: ShotDef[] = [
       const d = dA('D02') - (c.g - c.f);
       const cam = camPath([[0, {x: 960, y: 430, zoom: 2.2}], [d + 40, {x: 960, y: 430, zoom: 2.3}], [c.dur, {x: 960, y: 560, zoom: 1.15}]], c.f);
       const turn = keyAt([[0, -150], [d - 10, -150], [d + 14, 30]], c.f);
-      return <ClassWide c={c} uid="s8" cam={cam} board={<Chalk k="sum" />} extra={[inClass(CLASS_SIR, 1.25, 8.6, {turn, pose: c.f > d ? palm : pointBoard, expr: 'neutral'})]} />;
+      return <ClassWide c={c} uid="s8" cam={cam} board={<Chalk k="sum" />} extra={[inClass(CLASS_SIR, 1.25, 8.6, {turn, pose: sw(c.f, d, pointBoard, palm), expr: 'neutral'})]} />;
     },
   },
   {
@@ -195,7 +195,7 @@ export const SEQ_A: ShotDef[] = [
   {
     shot: 11,
     tod: 'night',
-    glows: (c) => (c.f < sA(27) - (c.g - c.f) - 8 ? [] : [{x: 880, y: 600, r: 700, strength: 0.9}]),
+    glows: (c) => (c.f < sA(27) - (c.g - c.f) - 8 ? [{x: 960, y: 520, r: 760, strength: 0.75}] : [{x: 880, y: 600, r: 700, strength: 0.9}]),
     render: (c) => {
       // C18: father's death → his framed (faceless) photo + medicine; debt line → the family, nobody smiling.
       const s2 = sA(27) - (c.g - c.f) - 8;
@@ -293,7 +293,7 @@ export const SEQ_A: ShotDef[] = [
           uid="s15"
           cam={cam}
           back={<Actor def={REHANA} x={920} y={STALL.platform} turn={35} pose={posePath([[0, POSES.holdFront], [60, {...POSES.holdFront, armR: {...POSES.holdFront.armR, elbow: 70}}], [120, POSES.holdFront]], c.f % 120)} expr={rehE} />}
-          front={<Actor def={NARRATOR_MOTHER} x={1300} y={STALL.ground} turn={-45} pose={c.f > d7a ? POSES.palmsOpen : POSES.standRelaxed} expr="gentle" />}
+          front={<Actor def={NARRATOR_MOTHER} x={1300} y={STALL.ground} turn={-45} pose={sw(c.f, d7a, POSES.standRelaxed, POSES.palmsOpen)} expr="gentle" />}
         />
       );
     },
@@ -345,7 +345,7 @@ export const SEQ_A: ShotDef[] = [
           bus={{x: 3800 - f * 16, scheme: 1}}
           back={
             <>
-              <Actor def={MITHU} outfit="shop" x={1150} y={STALL.platform} turn={30} pose={f > 30 ? pourAt(c.g) : POSES.holdFront} holdR={f > 30 ? <Kettle s={0.55} y={-6} /> : undefined} expr="determined" />
+              <Actor def={MITHU} outfit="shop" x={1150} y={STALL.platform} turn={30} pose={sw(f, 30, POSES.holdFront, pourAt(c.g))} holdR={f > 30 ? <Kettle s={0.55} y={-6} /> : undefined} expr="determined" />
               <Actor def={REHANA} x={850} y={STALL.platform} turn={15} pose={POSES.holdFront} expr="tired" />
             </>
           }
@@ -398,7 +398,7 @@ export const SEQ_A: ShotDef[] = [
           back={
             <>
               <Actor def={REHANA} x={820} y={STALL.platform} turn={20} pose={POSES.holdFront} />
-              <Actor def={MITHU} outfit="shop" x={1080} y={STALL.platform} turn={keyAt([[0, -40], [d10, 30], [d10 + 30, -20]], c.f)} pose={c.f > d10 + 30 ? pourAt(c.g) : POSES.holdFront} expr="happy" holdR={<Kettle s={0.55} y={-6} />} />
+              <Actor def={MITHU} outfit="shop" x={1080} y={STALL.platform} turn={keyAt([[0, -40], [d10, 30], [d10 + 30, -20]], c.f)} pose={sw(c.f, d10 + 30, POSES.holdFront, pourAt(c.g))} expr="happy" holdR={<Kettle s={0.55} y={-6} />} />
             </>
           }
           front={
@@ -435,7 +435,7 @@ export const SEQ_A: ShotDef[] = [
           c={c}
           uid="s24b"
           cam={{x: Math.max(250, x + 200), y: 1240, zoom: 0.85}}
-          back={<Actor def={REHANA} x={950} y={STALL.platform} turn={-20} pose={f < 50 ? POSES.wave : POSES.holdFront} expr="gentle" />}
+          back={<Actor def={REHANA} x={950} y={STALL.platform} turn={-20} pose={sw(f, 50, POSES.wave, POSES.holdFront)} expr="gentle" />}
           front={<Actor def={MITHU} outfit="school" x={x} y={STALL.ground + 10} turn={-75} pose={run(f * 14)} expr="determined" />}
         />
       );

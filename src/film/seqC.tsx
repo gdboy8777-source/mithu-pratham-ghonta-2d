@@ -1,7 +1,7 @@
 // SEQ 08–11 · shots 57–80 (7:34.2 – 11:17.1). Staging follows KS11–KS13.
 import React from 'react';
 import {ShotDef, Actor, exprAt, keyAt} from './core';
-import {seg, camMove, camPath, push, posePath, walkTo, walk, osc, mixPose} from './anim';
+import {seg, camMove, camPath, push, posePath, walkTo, walk, osc, mixPose, sw} from './anim';
 import {dA, dB, sA} from './timing';
 import {WageLedgerInsert, BookGeoInsert} from './inserts3';
 import {TRADER, DRIVER_2} from '../characters/extras';
@@ -110,6 +110,14 @@ const SirStall: React.FC<{c: {g: number; f: number; dur: number; t: number}; cam
   />
 );
 
+/** M4: one continuous, linear push on Rehana across the SH57→58 boundary (D32), driven by the global frame. */
+const rehanaPush = (g: number): Cam => {
+  const g0 = dA('D32') - 10;
+  const g1 = dB('D32') + 12;
+  const t = Math.max(0, Math.min(1, (g - g0) / (g1 - g0)));
+  return {...MEETING.rehanaClose, y: 1235, zoom: MEETING.rehanaClose.zoom * (1 + 0.12 * t)};
+};
+
 export const SEQ_C: ShotDef[] = [
   {
     shot: 57,
@@ -121,7 +129,7 @@ export const SEQ_C: ShotDef[] = [
       const rehA = dA('D32') - off - 10;
       if (c.f < sirA) return <Zm z={1 + 0.03 * seg(c.f, 0, sirA)}>{<TwoHandsInsert f={c.g} />}</Zm>;
       if (c.f < Math.max(sirB, rehA)) return <Meeting c={c} uid="s57s" cam={{x: 1480, y: 1080, zoom: 2.8}} sir={{turn: 40, pose: palm, expr: 'stern'}} />;
-      return <Meeting c={c} uid="s57r" cam={push({...MEETING.rehanaClose, y: 1235}, 0.04, c.f - rehA, c.dur - rehA)} rehana={{expr: 'crying', pose: POSES.palmsOpen}} />;
+      return <Meeting c={c} uid="s57r" cam={rehanaPush(c.g)} rehana={{expr: 'crying', pose: POSES.palmsOpen}} />;
     },
   },
   {
@@ -130,7 +138,7 @@ export const SEQ_C: ShotDef[] = [
     render: (c) => {
       const off = c.g - c.f;
       const end32 = dB('D32') - off;
-      if (c.f < end32 + 12) return <Meeting c={c} uid="s58" cam={push({...MEETING.rehanaClose, y: 1235}, 0.1, c.f, end32)} rehana={{expr: 'crying', pose: POSES.palmsOpen}} />;
+      if (c.f < end32 + 12) return <Meeting c={c} uid="s58" cam={rehanaPush(c.g)} rehana={{expr: 'crying', pose: POSES.palmsOpen}} />;
       return <Meeting c={c} uid="s58w" cam={{x: 1850, y: 1120, zoom: 0.92}} head={{pose: POSES.headDown}} sir={{expr: 'sad', pose: POSES.headDown}} t2={{expr: 'sad'}} rehana={{expr: 'sad', pose: POSES.headDown}} />;
     },
   },
@@ -159,7 +167,7 @@ export const SEQ_C: ShotDef[] = [
       const d33 = dA('D33') - off;
       const insert = c.f > c.dur * 0.35 && c.f < d33 - 8;
       if (insert) return <Stall c={c} uid="s61i" tod="afternoon" cam={{x: 1180, y: 1180, zoom: 4.0}} back={<Actor def={MITHU} outfit="school" x={1120} y={STALL.platform} turn={-20} pose={pourAt(c.g)} holdR={<Kettle s={0.55} y={-6} steam={0.6} />} />} front={<TeaCup x={1210} y={STALL.counterTop - 2} s={0.6} tea="milk" steam={0.7} />} />;
-      return <SirStall c={c} uid="s61" cam={push({x: 980, y: 1250, zoom: 1.45}, 0.04, c.f, c.dur)} sir={{holdR: c.f > d33 - 8 ? <TeaCup s={0.5} y={10} tea="milk" /> : undefined, pose: c.f > d33 - 8 ? cupLap : POSES.sit}} mithu={{pose: c.f > d33 - 8 ? POSES.standRelaxed : pourAt(c.g), holdR: c.f > d33 - 8 ? undefined : <Kettle s={0.55} y={-6} />}} />;
+      return <SirStall c={c} uid="s61" cam={push({x: 980, y: 1250, zoom: 1.45}, 0.04, c.f, c.dur)} sir={{holdR: c.f > d33 - 8 ? <TeaCup s={0.5} y={10} tea="milk" /> : undefined, pose: sw(c.f, d33 - 8, POSES.sit, cupLap)}} mithu={{pose: sw(c.f, d33 - 8, pourAt(c.g), POSES.standRelaxed), holdR: c.f > d33 - 8 ? undefined : <Kettle s={0.55} y={-6} />}} />;
     },
   },
   {
@@ -194,7 +202,7 @@ export const SEQ_C: ShotDef[] = [
   {
     shot: 64,
     tod: 'afternoon',
-    render: (c) => <SirStall c={c} uid="s64" cam={push({x: 1160, y: 1145, zoom: 3.2}, 0.1, c.f, c.dur)} mithu={{expr: exprAt([[0, 'gentle'], [c.dur * 0.45, 'sad']], c.f), pose: posePath([[0, POSES.holdFront], [c.dur * 0.3, POSES.standRelaxed]], c.f)}} />,
+    render: (c) => <SirStall c={c} uid="s64" cam={push({x: 1160, y: 1145, zoom: 3.2}, 0.1, c.f, c.dur)} mithu={{expr: exprAt([[0, 'sad'], [10, 'gentle'], [c.dur * 0.45, 'sad']], c.f, 10), pose: posePath([[0, POSES.headDown], [12, POSES.holdFront], [c.dur * 0.3, POSES.standRelaxed]], c.f)}} />,
   },
   {
     shot: 65,
@@ -316,7 +324,7 @@ export const SEQ_C: ShotDef[] = [
       const off = c.g - c.f;
       const d45 = dA('D45') - off;
       const cam = c.f < d45 ? {x: 1650, y: 1250, zoom: 1.7} : push({x: 1700, y: 1180, zoom: 2.1}, 0.1, c.f - d45, c.dur - d45);
-      return <Common c={c} uid="s74" layout="k24" cam={cam} rehana={{expr: exprAt([[0, 'worried'], [d45 + 40, 'gentle']], c.f), pose: c.f > d45 ? POSES.stand : POSES.headDown}} mithu={{expr: exprAt([[0, 'neutral'], [d45, 'determined']], c.f)}} />;
+      return <Common c={c} uid="s74" layout="k24" cam={cam} rehana={{expr: exprAt([[0, 'worried'], [d45 + 40, 'gentle']], c.f), pose: sw(c.f, d45, POSES.headDown, POSES.stand)}} mithu={{expr: exprAt([[0, 'neutral'], [d45, 'determined']], c.f)}} />;
     },
   },
   {
@@ -358,7 +366,7 @@ export const SEQ_C: ShotDef[] = [
           <GeometryBox s={0.24} y={-48} />
         </g>
       );
-      return <SchoolExteriorSet uid="s77" hideFg cam={cam} tod="morning" frame={c.g} actors={<Actor def={MITHU} outfit="clean" x={m} y={SCHOOL.ground} turn={75} pose={walk(c.f * 5, 110, carry)} holdR={books} lacesTied expr="gentle" talk={false} />} />;
+      return <SchoolExteriorSet uid="s77" hideFg cam={cam} tod="morning" frame={c.g} actors={<Actor def={{...MITHU, outfits: {...MITHU.outfits, clean: {...MITHU.outfits.clean, bag: undefined}}}} outfit="clean" x={m} y={SCHOOL.ground} turn={75} pose={walk(c.f * 5, 110, carry)} holdR={books} lacesTied expr="gentle" talk={false} />} />;
     },
   },
   {

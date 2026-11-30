@@ -1,7 +1,7 @@
 // SEQ 05–08 · shots 28–56 (2:59.8 – 7:34.2). Staging follows KS07–KS11.
 import React from 'react';
 import {ShotDef, Actor, exprAt, keyAt} from './core';
-import {seg, camMove, camPath, push, posePath, walkTo, walk, run, osc, mixPose} from './anim';
+import {seg, camMove, camPath, push, posePath, walkTo, walk, run, osc, mixPose, sw} from './anim';
 import {dA, dB, sA, wA, wB, shotSents} from './timing';
 import {Chalk, Zm, pick, inClass, ClassWide, Bench, BENCH, mithuSeat, mithuStand, DeskBook, OpenBook, Stall, STALL, Students, RainFx, PovHands, EXTRAS} from './stage';
 import {EssayInsert, LedgerInsert, BlisterInsert, RegisterInsert, TeaTray} from '../design/Inserts';
@@ -56,21 +56,21 @@ const Meeting: React.FC<{c: {g: number}; cam: React.ComponentProps<typeof Meetin
 
 /** C19 — Mou with fever: lying on the chouki under a kantha, wet cloth on her forehead, eyes closed, slow breathing. */
 const MouInBed: React.FC<{f: number}> = ({f}) => {
-  const fx = 1400;
-  const fy = HOME.bed.top - 40;
-  const H = 448;
+  const H = 448 * CHAR_SCALE; // Actor draws at CHAR_SCALE
+  const fx = 1855 - H; // head rests on the pillow (x ≈ 1750–1940)
+  const fy = HOME.bed.top - 26;
   const br = 1 + 0.012 * Math.sin(f / 22);
   return (
     <g>
       <g transform={`rotate(90 ${fx} ${fy})`}>
         <Actor def={MOU} x={fx} y={fy} pose={{...POSES.stand, armR: {out: 6, fwd: 0, elbow: 10}, armL: {out: 6, fwd: 0, elbow: 10}}} turn={-90} expr="tired" blink={1} talk={false} shadow={false} />
         {/* folded wet cloth on the forehead */}
-        <rect x={fx - 46} y={fy - H * 0.95} width={34} height={58} rx={6} fill="#f4f7f8" stroke={INK} strokeWidth={2.5} />
-        <line x1={fx - 40} y1={fy - H * 0.95 + 18} x2={fx - 18} y2={fy - H * 0.95 + 18} stroke="#b9c7cf" strokeWidth={2} />
+        <rect x={fx - 30} y={fy - H * 0.96} width={22} height={38} rx={4} fill="#f4f7f8" stroke={INK} strokeWidth={2} />
+        <line x1={fx - 26} y1={fy - H * 0.96 + 12} x2={fx - 12} y2={fy - H * 0.96 + 12} stroke="#b9c7cf" strokeWidth={1.5} />
       </g>
       {/* kantha over the body up to the shoulders (breathing) */}
-      <g transform={`translate(${fx - 120} ${HOME.bed.top + 30}) scale(1 ${br}) translate(${-(fx - 120)} ${-(HOME.bed.top + 30)})`}>
-        <Kantha x={fx - 120} y={HOME.bed.top - 122} w={H * 0.78 + 120} h={140} />
+      <g transform={`translate(${fx - 80} ${HOME.bed.top + 20}) scale(1 ${br}) translate(${-(fx - 80)} ${-(HOME.bed.top + 20)})`}>
+        <Kantha x={fx - 80} y={HOME.bed.top - 78} w={H * 0.74 + 80} h={100} />
       </g>
       {/* bowl of water on the bed edge */}
       <ellipse cx={HOME.bed.x0 + 120} cy={HOME.bed.top + 4} rx={50} ry={12} fill="#9aa3a8" stroke={INK} strokeWidth={2.5} />
@@ -154,7 +154,7 @@ export const SEQ_B: ShotDef[] = [
     render: (c) => {
       const off = c.g - c.f;
       const cam = push({x: 980, y: 1250, zoom: 1.9}, 0.06, c.f, c.dur, 0.7, 1);
-      return <Bench c={c} uid="s35" cam={cam} back="worried" look={20} mithu={<><Actor def={CLASS_SIR} x={700} y={BENCH.floor - 4} turn={55} pose={c.f > dA('D17') - off ? palm : POSES.holdFront} holdL={reg} expr={exprAt([[0, 'stern'], [dA('D18') - off, 'angry']], c.f)} />{mithuStand({def: MITHU, turn: -35, expr: 'sad'})}</>} desk={<><DeskBook /><OpenBook x={BENCH.narratorX} /></>} />;
+      return <Bench c={c} uid="s35" cam={cam} back="worried" look={20} mithu={<><Actor def={CLASS_SIR} x={700} y={BENCH.floor - 4} turn={55} pose={sw(c.f, dA('D17') - off, POSES.holdFront, palm)} holdL={reg} expr={exprAt([[0, 'stern'], [dA('D18') - off, 'angry']], c.f)} />{mithuStand({def: MITHU, turn: -35, expr: 'sad'})}</>} desk={<><DeskBook /><OpenBook x={BENCH.narratorX} /></>} />;
     },
   },
   {
@@ -165,7 +165,7 @@ export const SEQ_B: ShotDef[] = [
   {
     shot: 37,
     tod: 'morning',
-    render: (c) => <Bench c={c} uid="s37" cam={push({x: 740, y: 1150, zoom: 3.4}, 0.06, c.f, c.dur)} back="worried" look={20} mithu={<><Actor def={CLASS_SIR} x={700} y={BENCH.floor - 4} turn={55} pose={c.f > 10 ? timeGest : POSES.holdFront} holdL={reg} expr="stern" />{mithuStand({def: MITHU, turn: -40, expr: 'ashamed'})}</>} desk={<OpenBook x={BENCH.narratorX} />} />,
+    render: (c) => <Bench c={c} uid="s37" cam={push({x: 740, y: 1150, zoom: 3.4}, 0.06, c.f, c.dur)} back="worried" look={20} mithu={<><Actor def={CLASS_SIR} x={700} y={BENCH.floor - 4} turn={55} pose={sw(c.f, 10, POSES.holdFront, timeGest)} holdL={reg} expr="stern" />{mithuStand({def: MITHU, turn: -40, expr: 'ashamed'})}</>} desk={<OpenBook x={BENCH.narratorX} />} />,
   },
   {
     shot: 38,
@@ -182,11 +182,11 @@ export const SEQ_B: ShotDef[] = [
       const mx = c.f < a95 ? walkX : Math.min(1400, xAt95 + (c.f - a95) * 16.5);
       const running = c.f >= a95 && c.f < runEnd;
       const stopT = seg(c.f, a94, a94 + 70, (t) => 1 - (1 - t) * (1 - t));
-      const bx = 4200 - (4200 - 2350) * stopT;
+      const bx = 4000 - (4000 - 1900) * stopT;
       const hasTray = c.f >= take;
       const dropped = c.f >= runEnd - 2;
       const pose = c.f < a95 ? walk(c.f * 3.4, 120, POSES.strap) : running ? run((c.f - a95) * 16.5) : hasTray ? {...POSES.carryKettle} : {...POSES.holdFront, armR: {out: 20, fwd: 80, elbow: 30, hand: 'open' as const, front: true}};
-      const cam = camPath([[0, {x: 900, y: 1240, zoom: 0.6}], [a94, {x: 1150, y: 1240, zoom: 0.6}], [a95, {x: 1350, y: 1240, zoom: 0.68}], [c.dur, {x: 1400, y: 1250, zoom: 0.8}]], c.f);
+      const cam = camPath([[0, {x: 900, y: 1330, zoom: 0.6}], [a94, {x: 1200, y: 1340, zoom: 0.6}], [a95, {x: 1350, y: 1330, zoom: 0.66}], [c.dur, {x: 1400, y: 1310, zoom: 0.76}]], c.f);
       const bag = (
         <g transform={`translate(${1150} ${STALL.benchSeat - 28})`}>
           <rect x={-34} y={-44} width={68} height={58} rx={12} fill="#3c5a73" stroke={INK} strokeWidth={3} />
@@ -230,7 +230,7 @@ export const SEQ_B: ShotDef[] = [
         case 4:
           return <ClassWide c={c} uid="s39d" cam={{x: 960, y: 430, zoom: 2.6}} board={<BoardSum />} />;
         default:
-          return <Stall c={c} uid="s39e" tod="afternoon" cam={{x: 1180, y: 1220, zoom: 1.7}} back={<Actor def={MITHU} outfit="school" x={1120} y={STALL.platform} turn={-30} pose={lf < 30 ? pourAt(c.g) : offer} holdR={lf < 30 ? <Kettle s={0.55} y={-6} /> : <TeaCup s={0.5} y={6} />} expr="gentle" />} front={<Actor def={CUSTOMER_A} x={1450} y={STALL.ground} turn={-60} pose={lf > 30 ? {...POSES.standRelaxed, armR: {out: 10, fwd: 60, elbow: 30, hand: 'open', front: true}} : POSES.standRelaxed} talk={false} />} />;
+          return <Stall c={c} uid="s39e" tod="afternoon" cam={{x: 1180, y: 1220, zoom: 1.7}} back={<Actor def={MITHU} outfit="school" x={1120} y={STALL.platform} turn={-30} pose={sw(lf, 30, pourAt(c.g), offer)} holdR={lf < 30 ? <Kettle s={0.55} y={-6} /> : <TeaCup s={0.5} y={6} />} expr="gentle" />} front={<Actor def={CUSTOMER_A} x={1450} y={STALL.ground} turn={-60} pose={lf > 30 ? {...POSES.standRelaxed, armR: {out: 10, fwd: 60, elbow: 30, hand: 'open', front: true}} : POSES.standRelaxed} talk={false} />} />;
       }
     },
   },
@@ -317,7 +317,7 @@ export const SEQ_B: ShotDef[] = [
       const d25 = dA('D25') - off;
       const cam = c.f < d25 - 6 ? camMove({x: 1190, y: 1200, zoom: 3.4}, {x: 1205, y: 1215, zoom: 3.6}, c.f, 0, d25) : push({x: 1160, y: 1080, zoom: 3.2}, 0.04, c.f - d25, c.dur - d25);
       const hide: Pose = {armR: {out: 4, fwd: 10, elbow: 40, hand: 'fist', back: true}, armL: {out: 10, fwd: 35, elbow: 60, hand: 'hold', front: true}};
-      return <Stall c={c} uid="s47" tod="rain" rain cam={cam} back={<Actor def={MITHU} outfit="shop" x={1160} y={STALL.platform} turn={-15} pose={c.f > d25 ? hide : POSES.holdFront} blisters expr={exprAt([[0, 'embarrassed'], [d25 + 20, 'gentle']], c.f)} />} />;
+      return <Stall c={c} uid="s47" tod="rain" rain cam={cam} back={<Actor def={MITHU} outfit="shop" x={1160} y={STALL.platform} turn={-15} pose={sw(c.f, d25, POSES.holdFront, hide)} blisters expr={exprAt([[0, 'embarrassed'], [d25 + 20, 'gentle']], c.f)} />} />;
     },
   },
   {
@@ -380,7 +380,7 @@ export const SEQ_B: ShotDef[] = [
         );
       }
       const f = c.f - c.dur * 0.5;
-      return <Stall c={c} uid="s51" tod="rain" rain cam={camMove({x: 1100, y: 1210, zoom: 1.4}, {x: 1100, y: 1210, zoom: 1.2}, f, 0, c.dur * 0.5)} back={<><Actor def={REHANA} x={830} y={STALL.platform} turn={15} pose={POSES.slump} expr="tired" /><Actor def={MITHU} outfit="shop" x={1160} y={STALL.platform} turn={keyAt([[0, -20], [30, 30]], f)} pose={f > 30 ? pourAt(c.g) : POSES.stand} holdR={f > 30 ? <Kettle s={0.55} y={-6} /> : undefined} blisters expr="tired" /></>} />;
+      return <Stall c={c} uid="s51" tod="rain" rain cam={camMove({x: 1100, y: 1210, zoom: 1.4}, {x: 1100, y: 1210, zoom: 1.2}, f, 0, c.dur * 0.5)} back={<><Actor def={REHANA} x={830} y={STALL.platform} turn={15} pose={POSES.slump} expr="tired" /><Actor def={MITHU} outfit="shop" x={1160} y={STALL.platform} turn={keyAt([[0, -20], [30, 30]], f)} pose={sw(f, 30, POSES.stand, pourAt(c.g))} holdR={f > 30 ? <Kettle s={0.55} y={-6} /> : undefined} blisters expr="tired" /></>} />;
     },
   },
   {
@@ -428,7 +428,7 @@ export const SEQ_B: ShotDef[] = [
       const mid = dA('D29') - off + (dB('D29') - dA('D29')) * 0.5;
       if (c.f >= mid && c.f < mid + 50) return <Stall c={c} uid="s56c" tod="dawn4" cam={STALL.medium} shutter={0.3} back={null} />;
       const cam = push(MEETING.rehanaClose, 0.08, c.f, c.dur);
-      return <Meeting c={c} uid="s56" cam={{...cam, y: 1235}} rehana={{expr: 'sad', pose: c.f > mid ? POSES.palmsOpen : POSES.holdFront}} />;
+      return <Meeting c={c} uid="s56" cam={{...cam, y: 1235}} rehana={{expr: 'sad', pose: sw(c.f, mid, POSES.holdFront, POSES.palmsOpen)}} />;
     },
   },
 ];
