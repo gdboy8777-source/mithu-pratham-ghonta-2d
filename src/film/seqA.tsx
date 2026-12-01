@@ -444,7 +444,7 @@ export const SEQ_A: ShotDef[] = [
         // M14: he reaches the school gate as the first bell is due
         const g = c.f - gate;
         const gx = 200 + g * 13;
-        return <SchoolExteriorSet uid="s24g" cam={{x: 760, y: 1250, zoom: 1.0}} tod="morning" frame={c.g} actors={<><Students c={c} ground={SCHOOL.ground} n={3} x0={1100} x1={2400} seed={47} /><Actor def={MITHU} outfit="school" x={gx} y={SCHOOL.ground} turn={75} pose={run(g * 13)} expr="determined" /></>} />;
+        return <SchoolExteriorSet uid="s24g" hideFg cam={{x: 760, y: 1250, zoom: 1.0}} tod="morning" frame={c.g} actors={<><Students c={c} ground={SCHOOL.ground} n={3} x0={1100} x1={2400} seed={47} /><Actor def={MITHU} outfit="school" x={gx} y={SCHOOL.ground} turn={75} pose={run(g * 13)} expr="determined" /></>} />;
       }
       const f = c.f - cut;
       const x = 1100 - f * 14;
