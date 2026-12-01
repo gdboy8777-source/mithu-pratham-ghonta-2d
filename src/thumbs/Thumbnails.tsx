@@ -37,8 +37,6 @@ const C: Ctx = {g: 0, f: 0, dur: 1, t: 0};
 
 const pour: Pose = {armR: {out: 18, fwd: 55, elbow: 35, hand: 'hold', front: true, handRot: -25}, armL: {out: 10, fwd: 42, elbow: 72, hand: 'hold', front: true}, lean: 8};
 const scold: Pose = {armR: {out: 55, fwd: 35, elbow: 15, hand: 'point', front: true}, armL: {out: 8, fwd: 30, elbow: 80, hand: 'hold', front: true}, lean: 6};
-const handOnHead: Pose = {armR: {out: 40, fwd: 100, elbow: 12, hand: 'open', front: true, handRot: 40}, armL: {out: 8, fwd: 30, elbow: 70, hand: 'hold', front: true}};
-const hugArm: Pose = {...POSES.stand, armR: {out: 16, fwd: 40, elbow: 118, cross: 40, hand: 'hold', front: true}, lean: 10, headNod: 0.1};
 
 const ResultSlip: React.FC = () => (
   <g transform="rotate(-8)">
@@ -113,16 +111,16 @@ const Frame: React.FC<{tod: string; children: React.ReactNode; overlay: React.Re
 export const TH1: React.FC = () => (
   <Frame
     tod="dawn"
-    glows={[{x: 1500, y: 640, r: 700, strength: 0.9}]}
+    glows={[{x: 1380, y: 520, r: 620, strength: 1}]}
     overlay={<Overlay title="ভোর চারটায় চায়ের দোকান" titleSize={128} l1="৬০ কাপ চা বানাইয়া" l2="তারপর স্কুলে দৌড়" />}
   >
     <Stall
       c={C}
       uid="th1"
       tod="dawn"
-      cam={mcu(1150, STALL.platform, 142, {span: 0.78, lead: 0.2})}
-      back={<Actor def={MITHU} outfit="shop" x={1150} y={STALL.platform} turn={-30} pose={pour} holdR={<Kettle s={0.55} y={-6} steam={0.8} />} expr="tired" talk={false} still />}
-      front={<TeaCup x={1290} y={STALL.counterTop - 2} s={0.7} tea="milk" steam={0.8} />}
+      cam={mcu(1300, STALL.ground, 142, {span: 0.95, lead: 0.2, up: 0.2})}
+      back={<TeaCup x={1160} y={STALL.counterTop - 2} s={0.8} tea="milk" steam={0.9} />}
+      front={<Actor def={MITHU} outfit="shop" x={1300} y={STALL.ground} turn={-35} pose={pour} holdR={<Kettle s={0.6} y={-6} steam={0.9} />} expr="tired" talk={false} still />}
       hideFg
     />
   </Frame>
@@ -134,7 +132,7 @@ export const TH2: React.FC = () => {
   const boy = inClass(MITHU, 3.35, 7.95, {outfit: 'school', turn: -45, pose: {...POSES.strap, headNod: 0.14}, expr: 'ashamed', talk: false});
   return (
     <Frame tod="morning" overlay={<Overlay title="প্রতিদিন দেরি, লাল দাগ" titleSize={134} l1="সবাই ৯টায় ক্লাসে" l2="মিঠু আসে সাড়ে ৯টায়" />}>
-      <ClassWide c={C} uid="s4" cam={classMCU(2.85, 8.1, 168, {span: 0.95, lead: 0.2})} drop={(k) => k.X > 0.5} extra={[sir, boy]} />
+      <ClassWide c={C} uid="s4" cam={classMCU(2.85, 8.1, 168, {span: 1.12, lead: 0.17, seated: -0.22})} drop={(k) => k.X > 0.5} extra={[sir, boy]} />
     </Frame>
   );
 };
@@ -144,14 +142,14 @@ export const TH3: React.FC = () => (
   <Frame tod="day" overlay={<Overlay title="আম্মা, আর ভোর চারটায় উঠবো না" titleSize={112} l1="অংকে ৯৬ পাইয়া" l2="মায়ের চোখে পানি" />}>
     <HomeSet
       uid="th3"
-      cam={mcu(1495, HOME.floor, 152, {span: 0.8, lead: 0.2})}
+      cam={mcu(1510, HOME.floor, 152, {span: 0.98, lead: 0.2, up: 0.18})}
       tod="day"
       window="day"
       lamp={false}
       actors={
         <>
-          <Actor def={REHANA} x={1460} y={HOME.floor} turn={40} expr="crying" pose={handOnHead} holdL={<ResultSlip />} talk={false} still />
-          <Actor def={MITHU} outfit="school" x={1525} y={HOME.floor} turn={-45} expr="proud" pose={hugArm} talk={false} still />
+          <Actor def={REHANA} x={1440} y={HOME.floor} turn={35} expr="crying" pose={{...POSES.holdFront, headTilt: -6}} holdR={<ResultSlip />} talk={false} still />
+          <Actor def={MITHU} outfit="school" x={1600} y={HOME.floor} turn={-35} expr="proud" pose={{...POSES.strap, headTilt: 5}} talk={false} still />
         </>
       }
     />
@@ -163,7 +161,7 @@ export const TH4: React.FC = () => {
   const boy = inClass(MITHU, 1.7, 7.2, {outfit: 'clean', turn: -25, pose: POSES.strap, expr: 'happy', talk: false});
   return (
     <Frame tod="morning" overlay={<Overlay title="আজ সবার আগে ক্লাসে!" titleSize={138} l1="যে ছেলেটা রোজ দেরি করত" l2="আজ ৮:৫৫-তেই হাজির" />}>
-      <ClassWide c={C} uid="s98" board={<Chalk k="erased" seed={3} />} cam={classMCU(1.7, 7.2, 142, {span: 0.85, lead: 0.2})} seated={[boy]} />
+      <ClassWide c={C} uid="s98" board={<Chalk k="erased" seed={3} />} cam={classMCU(1.7, 7.2, 142, {span: 1.0, lead: 0.2, seated: -0.3})} seated={[boy]} />
     </Frame>
   );
 };
