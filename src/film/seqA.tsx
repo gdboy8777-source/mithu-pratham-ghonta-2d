@@ -3,7 +3,7 @@ import React from 'react';
 import {ShotDef, Actor, exprAt, keyAt} from './core';
 import {seg, camMove, camPath, push, posePath, walkTo, osc, lin, run, lerp, mixPose, sw, mcu, nod} from './anim';
 import {sA, dA, dB, shotSents} from './timing';
-import {StallCrowd, Chalk, homeGlow, Zm, pick, inClass, ClassWide, Bench, BENCH, mithuSeat, mithuStand, DeskBook, OpenBook, Stall, STALL, cupRow, Students, TypeOverlay, classMCU} from './stage';
+import {InBed, Passers, StallCrowd, Chalk, homeGlow, Zm, pick, inClass, ClassWide, Bench, BENCH, mithuSeat, mithuStand, DeskBook, OpenBook, Stall, STALL, cupRow, Students, TypeOverlay, classMCU} from './stage';
 import {RegisterInsert} from '../design/Inserts';
 import {ClockInsert, StoveInsert, MilkInsert, JarInsert, CreditInsert} from './inserts2';
 import {FatherPhotoInsert, KalshiInsert, WashCupInsert} from './inserts3';
@@ -310,7 +310,11 @@ export const SEQ_A: ShotDef[] = [
     tod: 'dawn4',
     glows: () => [{x: 880, y: 600, r: 700, strength: 1}],
     render: (c) => {
-      const pose = posePath([[0, POSES.wipeEyes], [c.dur * 0.55, POSES.wipeEyes], [c.dur * 0.85, POSES.stand]], c.f);
+      // M14: actually wake up — asleep on the chouki at 4 a.m., eyes open, then he is up wiping his eyes
+      const up = Math.round(c.dur * 0.42);
+      if (c.f < up)
+        return <HomeSet uid="s16a" cam={camMove({x: 1600, y: 1180, zoom: 2.3}, {x: 1560, y: 1160, zoom: 2.45}, c.f, 0, up)} tod="dawn4" window="dark" actors={<InBed def={MITHU} outfit="shop" f={c.g} expr="tired" wake={seg(c.f, up * 0.45, up * 0.6) * (c.f % 50 < 4 ? 0.3 : 1)} />} />;
+      const pose = posePath([[0, POSES.wipeEyes], [c.dur * 0.7, POSES.wipeEyes], [c.dur * 0.92, POSES.stand]], c.f);
       return (
         <HomeSet
           uid="s16"
@@ -356,7 +360,7 @@ export const SEQ_A: ShotDef[] = [
               <Actor def={REHANA} x={850} y={STALL.platform} turn={15} pose={POSES.holdFront} expr="tired" />
             </>
           }
-          front={<StallCrowd c={{...c, f}} arrive={[0, 0, 0, 10, 34, 58]} />}
+          front={<><Passers c={c} ground={STALL.ground + 40} n={3} x0={-300} x1={3600} seed={5} /><StallCrowd c={{...c, f}} arrive={[0, 0, 0, 10, 34, 58]} /></>}
         />
       );
     },
@@ -485,7 +489,7 @@ export const SEQ_A: ShotDef[] = [
           tod="night"
           window="dark"
           actorsBack={<Mora x={600} y={HOME.floor} />}
-          actors={<Actor def={MITHU} outfit="shop" x={600} y={HOME.floor - MORA_H} anchor="hip" pose={POSES.sitWrite} turn={20} expr="tired" holdL={<Book kind="maths" s={0.35} y={-10} />} />}
+          actors={<Actor def={MITHU} outfit="shop" x={600} y={HOME.floor - MORA_H} anchor="hip" pose={POSES.sitWrite} turn={20} expr="tired" holdL={<Book kind="maths" s={0.5} y={-14} />} />}
         />
       );
     },
@@ -505,7 +509,7 @@ export const SEQ_A: ShotDef[] = [
           tod="night"
           window="dark"
           actorsBack={<Mora x={600} y={HOME.floor} />}
-          actors={<Actor def={MITHU} outfit="shop" x={600} y={HOME.floor - MORA_H} anchor="hip" pose={POSES.sitWrite} turn={20} expr={e} blink={c.f < d14 && c.f % 90 < 14 ? 0.6 : undefined} holdL={<Book kind="maths" s={0.35} y={-10} />} />}
+          actors={<Actor def={MITHU} outfit="shop" x={600} y={HOME.floor - MORA_H} anchor="hip" pose={POSES.sitWrite} turn={20} expr={e} blink={c.f < d14 && c.f % 90 < 14 ? 0.6 : undefined} holdL={<Book kind="maths" s={0.5} y={-14} />} />}
         />
       );
     },

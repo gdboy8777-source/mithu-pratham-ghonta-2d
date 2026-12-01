@@ -359,7 +359,7 @@ def main(narr_path, out_path):
         mix[k0:k1] *= np.interp(np.arange(k0, k1) / SR, tc, duck).astype(np.float32)
 
     # overall: bed sits ~26 dB under the speech level; hard safety limiter
-    target = 20 * np.log10(speech_rms) - 23
+    target = 20 * np.log10(speech_rms) - 28  # v1.3: 5 dB lower than v1.2 (user: "sfx volume ektu komao")
     cur_db = 20 * np.log10(rms(mix))
     mix *= db(target - cur_db)
     peak = np.max(np.abs(mix))

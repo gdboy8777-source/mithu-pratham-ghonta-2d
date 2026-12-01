@@ -8,6 +8,7 @@ import {shade} from '../../utils/geom';
 export const MEETING = {
   floor: 1480,
   tableTop: 1260,
+  parentSeat: 1499, // bench seat (hip line) for the seated parents: floor+120 − MORA_H
   table: {x0: 620, x1: 1980},
   base: {x: 1500, y: 1060, zoom: 0.74} as Cam,
   rehanaClose: {x: 2250, y: 1330, zoom: 3.4} as Cam,
@@ -107,8 +108,11 @@ export const MeetingRoomSet: React.FC<SetProps & {layout?: 'meeting' | 'common'}
         <path d={`M1600,${MEETING.tableTop} L1606,${MEETING.tableTop - 70} L1650,${MEETING.tableTop - 70} L1656,${MEETING.tableTop}Z`} fill="rgba(200,230,240,0.6)" stroke={INK} strokeWidth={2} />
         <rect x={1606} y={MEETING.tableTop - 40} width={44} height={36} fill="rgba(140,190,215,0.45)" />
       </g>
-      {/* parents' chairs (foreground, side-on) */}
-      <WoodPlanks x={2160} y={MEETING.floor - 140} w={560} h={30} color="#6a5a48" plank={15} seed={2} />
+      {/* m9: parents' bench (foreground, side-on) — a real bench with legs; the parents sit on it */}
+      {[2140, 2420, 2700].map((x) => (
+        <rect key={x} x={x} y={MEETING.parentSeat + 14} width={18} height={MEETING.floor + 120 - MEETING.parentSeat - 14} fill="#4e3f30" stroke={INK} strokeWidth={2.5} />
+      ))}
+      <WoodPlanks x={2110} y={MEETING.parentSeat - 6} w={640} h={26} color="#6a5a48" plank={15} seed={2} />
         </>
       ) : (
         <>

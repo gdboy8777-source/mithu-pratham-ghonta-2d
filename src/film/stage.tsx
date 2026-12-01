@@ -51,7 +51,7 @@ export const inClass = (def: CharacterDef, X: number, Z: number, o: AP = {}): Se
 };
 /** Scene time + class sign for every classroom wide (story continuity: C3/C4). Keys are shot uids. */
 const CLASS_SCENE: Record<string, {clock: string; seven?: boolean}> = {
-  s3: {clock: '09:05'}, s4: {clock: '09:30'},
+  s3: {clock: '09:00'}, s4: {clock: '09:30'},
   s7: {clock: '10:10'}, s8: {clock: '10:15'}, s10: {clock: '10:18'},
   s28: {clock: '11:05'}, s33: {clock: '11:40'}, s34: {clock: '12:20'},
   s39d: {clock: '10:10'}, s42: {clock: '09:15'}, s79: {clock: '09:10'},
@@ -293,3 +293,49 @@ export const StallCrowd: React.FC<{c: Ctx; n?: number; arrive?: number[]; call?:
     })}
   </>
 );
+
+// ------------------------------------------------------------------ sleeping figure on the chouki (generalised from C19 Mou)
+import {HOME, Kantha} from '../env/sets/Home';
+/** A character lying on the home chouki under a kantha (head on the pillow), eyes closed by default, slow breathing.
+ *  `wake` 0..1 opens the eyes (used for SH16 waking). */
+export const InBed: React.FC<{def: CharacterDef; f: number; outfit?: string; expr?: CharacterProps['expr']; wake?: number; cloth?: boolean}> = ({def, f, outfit, expr = 'neutral', wake = 0, cloth}) => {
+  const H = def.heightCm * 4 * CHAR_SCALE;
+  const fx = 1855 - H;
+  const fy = HOME.bed.top - 26;
+  const br = 1 + 0.012 * Math.sin(f / 22);
+  return (
+    <g>
+      <g transform={`rotate(90 ${fx} ${fy})`}>
+        <Actor def={def} outfit={outfit} x={fx} y={fy} pose={{...POSES.stand, armR: {out: 6, fwd: 0, elbow: 10}, armL: {out: 6, fwd: 0, elbow: 10}}} turn={-90} expr={expr} blink={1 - wake} talk={false} shadow={false} />
+        {cloth ? <rect x={fx - 30} y={fy - H * 0.96} width={22} height={38} rx={4} fill="#f4f7f8" stroke={INK} strokeWidth={2} /> : null}
+      </g>
+      <g transform={`translate(${fx - 80} ${HOME.bed.top + 20}) scale(1 ${br}) translate(${-(fx - 80)} ${-(HOME.bed.top + 20)})`}>
+        <Kantha x={fx - 80} y={HOME.bed.top - 78} w={H * 0.74 + 80} h={100} />
+      </g>
+    </g>
+  );
+};
+
+// ------------------------------------------------------------------ M15: background passers-by (adults) for streets / bus stand / bazaar
+/** Adults walking both ways through a street, wrapping around [x0, x1] on the global clock so they never pop between
+ *  cuts of the same set. Evenly phased (no clumps), alternating depth lanes, depth-sorted. */
+export const Passers: React.FC<{c: Ctx; ground: number; n?: number; x0?: number; x1?: number; seed?: number; scale?: number; lane?: number}> = ({c, ground, n = 4, x0 = -200, x1 = 4000, seed = 1, scale = 1, lane = 22}) => {
+  const span = x1 - x0;
+  return (
+    <>
+      {Array.from({length: n})
+        .map((_, i) => {
+          const dir = (i + seed) % 2 ? 1 : -1;
+          const sp = 3.0 + hash(seed * 5 + i) * 1.2;
+          const phase = (i / n) * span + hash(seed * 13 + i) * (span / n) * 0.4;
+          const d = (((phase + dir * c.g * sp) % span) + span) % span;
+          const dy = (i % 2 ? lane : -lane * 0.6) + hash(seed + i * 3) * 10;
+          return {i, x: x0 + d, dir, dy, dist: c.g * sp};
+        })
+        .sort((a, b) => a.dy - b.dy)
+        .map(({i, x, dir, dy, dist}) => (
+          <Actor key={i} def={STALL_CROWD[(i * 2 + seed) % STALL_CROWD.length]} x={x} y={ground + dy} scale={CHAR_SCALE * scale} turn={dir * 80} pose={walk(dist, 118 + (i % 3) * 6)} expr="neutral" seed={seed * 17 + i} talk={false} />
+        ))}
+    </>
+  );
+};

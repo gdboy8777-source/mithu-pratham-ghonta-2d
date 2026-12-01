@@ -80,8 +80,10 @@ export const RegisterInsert: React.FC<{ink: 'late' | 'present' | 'absent' | 'reg
                 }
                 const filled = ink === 'late' ? c < 5 : c < 6;
                 const isNew = ink === 'late' ? c === 5 : c === 6;
+                // m8: register history stays continuous — the absent days (—) from SH42 come before the new উপস্থিত entries
+                if (mode === 'present' && c < 3) return <line key={c} x1={cx - 16} y1={cy - 10} x2={cx + 16} y2={cy - 10} stroke="#6a6a6a" strokeWidth={3} opacity={0.6} />;
                 if (filled) {
-                  const late = ink === 'late' || c < 4;
+                  const late = ink === 'late';
                   return (
                     <text key={c} x={cx} y={cy} fontFamily={FONT_BN} fontSize={late ? 32 : 26} fontWeight={600} textAnchor="middle" fill={late ? PALETTE.redInk : PALETTE.blackInk} opacity={0.9}>
                       {late ? 'দেরি' : 'উপস্থিত'}

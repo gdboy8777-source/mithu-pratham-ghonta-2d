@@ -3,7 +3,7 @@ import React from 'react';
 import {ShotDef, Actor, exprAt, keyAt} from './core';
 import {seg, camMove, camPath, push, posePath, walkTo, walk, run, osc, mixPose, sw, mcu, nod} from './anim';
 import {dA, dB, sA, wA, wB, shotSents} from './timing';
-import {Chalk, Zm, pick, inClass, ClassWide, Bench, BENCH, mithuSeat, mithuStand, DeskBook, OpenBook, Stall, STALL, Students, RainFx, PovHands, EXTRAS, classMCU} from './stage';
+import {InBed, Passers, Chalk, Zm, pick, inClass, ClassWide, Bench, BENCH, mithuSeat, mithuStand, DeskBook, OpenBook, Stall, STALL, Students, RainFx, PovHands, EXTRAS, classMCU} from './stage';
 import {EssayInsert, LedgerInsert, BlisterInsert, RegisterInsert, TeaTray} from '../design/Inserts';
 import {NotebookInsert, ResultInsert, ClockInsert, TwoHandsInsert} from './inserts2';
 import {SchoolExteriorSet, SCHOOL} from '../env/sets/SchoolExterior';
@@ -44,14 +44,19 @@ const teachers = (o: {head?: Partial<React.ComponentProps<typeof Actor>>; sir?: 
     <Actor def={TEACHER2} x={1800} y={MEETING.floor} turn={10} {...o.t2} />
   </>
 );
-const parents = (rx: number, o: Partial<React.ComponentProps<typeof Actor>> = {}) => (
-  <>
-    <Actor def={REHANA} outfit="meeting" x={rx} y={MEETING.floor + 120} turn={-40} expr="sad" {...o} />
-    <Actor def={NARRATOR_MOTHER} x={2560} y={MEETING.floor + 120} turn={-40} expr="worried" talk={false} />
-  </>
-);
-const Meeting: React.FC<{c: {g: number}; cam: React.ComponentProps<typeof MeetingRoomSet>['cam']; uid: string; rehana?: Partial<React.ComponentProps<typeof Actor>>; rx?: number; head?: object; sir?: object; t2?: object}> = ({c, cam, uid, rehana, rx = 2250, head, sir, t2}) => (
-  <MeetingRoomSet uid={uid} cam={cam} tod="neutral" frame={c.g} actorsBack={teachers({head, sir, t2})} actors={parents(rx, rehana)} />
+/** m9: the parents SIT on the bench (Rehana stands only while she walks in, SH52). */
+export const SEAT_DY = 76; // seated head drop vs standing — every Rehana close-up camera adds this
+const parents = (rx: number, o: Partial<React.ComponentProps<typeof Actor>> = {}, stand = false) => {
+  const seatPose = (p?: Pose): Pose => ({...POSES.sit, armR: p?.armR ?? POSES.sit.armR, armL: p?.armL ?? POSES.sit.armL, headNod: p?.headNod, headTurn: p?.headTurn, shoulderSlump: p?.shoulderSlump});
+  return (
+    <>
+      <Actor def={NARRATOR_MOTHER} x={2600} y={stand ? MEETING.floor + 120 : MEETING.parentSeat} anchor={stand ? 'feet' : 'hip'} pose={stand ? undefined : POSES.sit} turn={-40} expr="worried" talk={false} shadow={stand} />
+      {stand ? <Actor def={REHANA} outfit="meeting" x={rx} y={MEETING.floor + 120} turn={-40} expr="sad" {...o} /> : <Actor def={REHANA} outfit="meeting" x={rx} turn={-40} expr="sad" {...o} y={MEETING.parentSeat} anchor="hip" pose={seatPose(o.pose as Pose | undefined)} shadow={false} />}
+    </>
+  );
+};
+export const Meeting: React.FC<{c: {g: number}; cam: React.ComponentProps<typeof MeetingRoomSet>['cam']; uid: string; rehana?: Partial<React.ComponentProps<typeof Actor>>; rx?: number; head?: object; sir?: object; t2?: object; stand?: boolean}> = ({c, cam, uid, rehana, rx = 2250, head, sir, t2, stand}) => (
+  <MeetingRoomSet uid={uid} cam={cam} tod="neutral" frame={c.g} actorsBack={teachers({head, sir, t2})} actors={parents(rx, rehana, stand)} />
 );
 
 /** C19 — Mou with fever: lying on the chouki under a kantha, wet cloth on her forehead, eyes closed, slow breathing. */
@@ -127,6 +132,10 @@ export const SEQ_B: ShotDef[] = [
     shot: 32,
     tod: 'morning',
     render: (c) => {
+      // M14: “মায়ের আরেকটু ঘুমানোও অনেক বড় স্বপ্ন” → the image of that dream: Rehana sleeping in, morning light on the chouki
+      const dream = sA(shotSents(32)[0] + 2) - (c.g - c.f) + 40;
+      if (c.f >= dream)
+        return <HomeSet uid="s32d" cam={camMove({x: 1620, y: 1170, zoom: 2.0}, {x: 1660, y: 1160, zoom: 2.25}, c.f, dream, c.dur)} tod="morning" window="day" lamp={false} actors={<InBed def={REHANA} f={c.g} expr="gentle" />} />;
       const cam = camMove({x: 960, y: 1290, zoom: 3.4}, {x: 1120, y: 1250, zoom: 2.6}, c.f, c.dur * 0.25, c.dur * 0.6);
       const pose = posePath([[0, POSES.sitWrite], [c.dur * 0.6, POSES.sitWrite], [c.dur * 0.8, POSES.sit]], c.f);
       return <Bench c={c} uid="s32" cam={cam} mithu={mithuSeat({expr: 'neutral', turn: -10, pose})} desk={<>{c.f > c.dur * 0.8 ? <DeskBook /> : <OpenBook x={BENCH.mithuX + 40} />}<OpenBook x={BENCH.narratorX} text="ইঞ্জিনিয়ার" /></>} />;
@@ -145,7 +154,21 @@ export const SEQ_B: ShotDef[] = [
     tod: 'neutral',
     render: (c) => {
       const x = keyAt([[0, 0.8], [c.dur, -1.2]], c.f);
-      return <ClassWide c={c} uid="s34" tod="neutral" board={<Chalk k="erased" seed={2} />} cam={camMove({x: 700, y: 640, zoom: 1.7}, {x: 640, y: 680, zoom: 2.0}, c.f, 0, c.dur)} empty extra={[inClass(TEACHER2, x, 8.2, {turn: keyAt([[0, -80], [c.dur, -100]], c.f), pose: walk(c.f * 6, 110, POSES.holdFront), holdR: <rect x={-24} y={-30} width={48} height={40} fill="#fbf6ea" stroke={INK} strokeWidth={2} />, talk: false})]} />;
+      // M14: the exam is ON (subject on the board, a question paper on every desk) and Mithu's seat is empty with an
+      // untouched paper — the camera ends on it.
+      const sci = c.f >= sA(shotSents(34)[0] + 1) - (c.g - c.f);
+      const bp = cproj(0, 2.05, 9.39);
+      const board = <text x={bp.x} y={bp.y} fontFamily={FONT_BN} fontSize={46 * (bp.s / 110)} fontWeight={700} fill="#f3f1e8" textAnchor="middle" opacity={0.92}>{sci ? 'বিজ্ঞান পরীক্ষা' : 'বাংলা পরীক্ষা'}</text>;
+      const sheet = (X: number, Z: number, k: string, blank = true) => {
+        const q = (dx: number, dz: number) => {
+          const p = cproj(X + dx, 0.745 + 0.06 * ((Z + dz - 4.7) / 0.42) + 0.004, Z + dz);
+          return `${p.x.toFixed(1)},${p.y.toFixed(1)}`;
+        };
+        return {X: X + 0.2, Z: Z, node: <g key={k}><path d={`M${q(0, 0.06)} L${q(0.38, 0.06)} L${q(0.4, 0.36)} L${q(0.02, 0.36)} Z`} fill="#fbf6ea" stroke={INK} strokeWidth={1.2} />{blank ? null : <path d={`M${q(0.06, 0.14)} L${q(0.3, 0.14)} M${q(0.06, 0.22)} L${q(0.26, 0.22)}`} stroke="#3a3f6a" strokeWidth={1} opacity={0.6} />}</g>};
+      };
+      const papers = [[-1.75, 4.7], [1.05, 4.7], [2.3, 4.7], [-3.0, 3.5], [-1.75, 3.5], [1.05, 3.5], [-3.0, 5.9], [-1.75, 5.9], [1.05, 5.9], [2.3, 5.9], [-3.0, 7.1], [2.3, 3.5]].map(([X, Z], i) => sheet(X, Z, `p${i}`, false));
+      const cam = camPath([[0, {x: 700, y: 640, zoom: 1.7}], [c.dur * 0.5, {x: 640, y: 660, zoom: 1.8}], [c.dur, {x: 330, y: 640, zoom: 2.6}]], c.f);
+      return <ClassWide c={c} uid="s34" tod="neutral" board={board} cam={cam} empty extra={[sheet(-3.0, 4.7, 'mithu'), ...papers, inClass(TEACHER2, x, 8.2, {turn: keyAt([[0, -80], [c.dur, -100]], c.f), pose: walk(c.f * 6, 110, POSES.holdFront), holdR: <rect x={-24} y={-30} width={48} height={40} fill="#fbf6ea" stroke={INK} strokeWidth={2} />, talk: false})]} />;
     },
   },
   {
@@ -203,6 +226,7 @@ export const SEQ_B: ShotDef[] = [
           back={<Actor def={REHANA} x={1330} y={STALL.platform} turn={-20} pose={hasTray ? POSES.holdFront : {...POSES.holdFront, armR: {out: 18, fwd: 85, elbow: 25, hand: 'hold', front: true}}} holdR={!hasTray && c.f > a95 - 20 ? <TeaTray s={0.8} y={10} /> : undefined} expr="tired" talk={false} />}
           front={
             <>
+              <Passers c={c} ground={STALL.ground + 10} n={4} x0={-400} x1={3800} seed={8} lane={14} />
               {dropped ? bag : null}
               <Actor def={dropped ? {...MITHU, outfits: {...MITHU.outfits, school: {...MITHU.outfits.school, bag: undefined}}} : MITHU} outfit="school" x={mx} y={STALL.ground + 60} turn={hasTray ? 40 : 75} pose={pose} holdR={hasTray ? <TeaTray s={0.8} y={16} /> : undefined} expr={running ? 'determined' : 'tired'} talk={false} />
             </>
@@ -268,7 +292,7 @@ export const SEQ_B: ShotDef[] = [
       const bob = Math.abs(Math.sin((c.f / 16) * Math.PI)) * 10;
       const cut = c.dur * 0.45;
       if (c.f < cut) return <SchoolExteriorSet uid="s43a" cam={{x: 900 + c.f * 14, y: 1280 + bob, zoom: 0.9}} tod="afternoon" frame={c.g} actors={<Students c={c} ground={SCHOOL.ground} n={4} x0={1200} x1={2600} seed={21} />} />;
-      return <BazaarSet uid="s43b" cam={{x: 800 + (c.f - cut) * 12, y: 1250 + bob, zoom: 0.85}} tod="afternoon" frame={c.g} actorsBack={<Actor def={HASHEM} x={1500} y={BAZAAR.shopFloor} turn={25} pose={POSES.standRelaxed} talk={false} />} />;
+      return <BazaarSet uid="s43b" cam={{x: 800 + (c.f - cut) * 12, y: 1250 + bob, zoom: 0.85}} tod="afternoon" frame={c.g} actorsBack={<Actor def={HASHEM} x={1500} y={BAZAAR.shopFloor} turn={25} pose={POSES.standRelaxed} talk={false} />} actors={<Passers c={c} ground={BAZAAR.road + 40} n={5} x0={0} x1={4200} seed={12} />} />;
     },
   },
   {
@@ -324,7 +348,18 @@ export const SEQ_B: ShotDef[] = [
     shot: 48,
     tod: 'rain',
     render: (c) => {
-      const pose = posePath([[0, {...POSES.holdFront, lean: 25, armR: {out: 10, fwd: 20, elbow: 40, hand: 'hold', front: true}}], [c.dur * 0.45, POSES.holdFront], [c.dur * 0.8, offer]], c.f);
+      // M14: “আমার দিকে বাড়াইয়া দিল” — closer on Mithu holding the khata out to the lens (POV), my hands rise to take it
+      const close = Math.round(c.dur * 0.7);
+      if (c.f >= close) {
+        const lensOffer: Pose = {armR: {out: 12, fwd: 82, elbow: 18, hand: 'hold', front: true}, armL: {out: 12, fwd: 80, elbow: 20, hand: 'hold', front: true}};
+        return (
+          <g>
+            <Stall c={c} uid="s48c" tod="rain" rain cam={push({x: 1160, y: 1095, zoom: 3.2}, 0.06, c.f - close, c.dur - close)} back={<Actor def={MITHU} outfit="shop" x={1160} y={STALL.platform} turn={0} pose={sw(c.f - close, 7, offer, lensOffer, 12)} holdR={<Book kind="maths" s={0.62} y={-30} />} blisters expr="gentle" />} />
+            <PovHands y={300 * (1 - seg(c.f, c.dur - 24, c.dur - 4))} />
+          </g>
+        );
+      }
+      const pose = posePath([[0, {...POSES.holdFront, lean: 25, armR: {out: 10, fwd: 20, elbow: 40, hand: 'hold', front: true}}], [c.dur * 0.45, POSES.holdFront], [c.dur * 0.68, offer]], c.f);
       return <Stall c={c} uid="s48" tod="rain" rain cam={push({x: 1060, y: 1190, zoom: 2.0}, 0.06, c.f, c.dur, 0.5, 1)} back={<><Actor def={REHANA} x={830} y={STALL.platform} turn={15} pose={POSES.slump} expr="tired" /><Actor def={MITHU} outfit="shop" x={1160} y={STALL.platform} turn={-10} pose={pose} holdR={<Book kind="maths" s={0.5} y={-30} />} blisters expr="gentle" /></>} />;
     },
   },
@@ -402,7 +437,7 @@ export const SEQ_B: ShotDef[] = [
     render: (c) => {
       const rk = walkTo(c.f, 0, c.dur * 0.7, 2900, 2250, 110);
       const cam = camMove(MEETING.base, {x: 1950, y: 1150, zoom: 1.0}, c.f, c.dur * 0.15, c.dur);
-      return <Meeting c={c} uid="s52" cam={cam} rx={rk.x} rehana={{turn: rk.moving ? -80 : -40, pose: rk.pose, expr: 'worried'}} />;
+      return <Meeting c={c} uid="s52" stand cam={cam} rx={rk.x} rehana={{turn: rk.moving ? -80 : -40, pose: rk.pose, expr: 'worried'}} />;
     },
   },
   {
@@ -410,7 +445,7 @@ export const SEQ_B: ShotDef[] = [
     tod: 'neutral',
     render: (c) => {
       const cam = camMove({x: 2250, y: 1260, zoom: 3.6}, MEETING.rehanaClose, c.f, c.dur * 0.15, c.dur * 0.55);
-      return <Meeting c={c} uid="s53" cam={{...cam, y: keyAt([[0, 1300], [c.dur * 0.55, 1235]], c.f)}} rehana={{pose: {...POSES.holdFront, headNod: 0.08}, expr: 'sad'}} />;
+      return <Meeting c={c} uid="s53" cam={{...cam, y: SEAT_DY + keyAt([[0, 1300], [c.dur * 0.55, 1235]], c.f)}} rehana={{pose: {...POSES.holdFront, headNod: 0.08}, expr: 'sad'}} />;
     },
   },
   {
@@ -441,7 +476,7 @@ export const SEQ_B: ShotDef[] = [
       const mid = dA('D29') - off + (dB('D29') - dA('D29')) * 0.5;
       if (c.f >= mid && c.f < mid + 50) return <Stall c={c} uid="s56c" tod="dawn4" cam={STALL.medium} shutter={0.3} back={null} />;
       const cam = push(MEETING.rehanaClose, 0.08, c.f, c.dur);
-      return <Meeting c={c} uid="s56" cam={{...cam, y: 1235}} rehana={{expr: 'sad', pose: sw(c.f, mid, POSES.holdFront, POSES.palmsOpen)}} />;
+      return <Meeting c={c} uid="s56" cam={{...cam, y: 1235 + SEAT_DY}} rehana={{expr: 'sad', pose: sw(c.f, mid, POSES.holdFront, POSES.palmsOpen)}} />;
     },
   },
 ];

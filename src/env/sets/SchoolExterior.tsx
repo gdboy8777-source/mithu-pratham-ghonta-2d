@@ -143,7 +143,7 @@ export const SchoolExteriorSet: React.FC<SetProps> = ({uid = '', cam = SCHOOL.ba
           {Array.from({length: 90}).map((_, i) => {
             const x = -2500 + rand(i * 2.3) * 8000;
             const y = 1560 + rand(i * 3.7) * 900;
-            return <path key={i} d={`M${x},${y} l6,-22 l6,22 l6,-16 l4,16`} stroke={rain ? '#4f6640' : '#6f8a45'} strokeWidth={3} fill="none" />;
+            return <path key={i} d={`M${x},${y} q-3,-12 -8,-20 M${x + 5},${y} q1,-16 4,-26 M${x + 9},${y} q5,-10 12,-15`} stroke={rain ? '#4f6640' : '#6f8a45'} strokeWidth={3} strokeLinecap="round" fill="none" />;
           })}
           {Array.from({length: 14}).map((_, i) => (
             <ellipse key={`b${i}`} cx={-2000 + rand(i * 5.1) * 7000} cy={1640 + rand(i * 6.3) * 700} rx={120 + rand(i) * 160} ry={26 + rand(i * 2) * 20} fill="#b9a57e" opacity={0.55} />
@@ -177,7 +177,7 @@ export const SchoolExteriorSet: React.FC<SetProps> = ({uid = '', cam = SCHOOL.ba
           <rect x={-3000} y={2190} width={10000} height={500} fill={rain ? '#55663f' : '#6f8a45'} />
           {Array.from({length: 70}).map((_, i) => {
             const x = -1000 + i * 90 + rand(i * 1.9) * 60;
-            return <path key={i} d={`M${x},2200 l10,-46 l8,46 l12,-34 l6,34`} stroke={rain ? '#3f5230' : '#56702f'} strokeWidth={5} fill="none" />;
+            return <path key={i} d={`M${x},2200 q-6,-24 -16,-40 M${x + 10},2200 q2,-30 8,-52 M${x + 18},2200 q10,-20 24,-30`} stroke={rain ? '#3f5230' : '#56702f'} strokeWidth={5} strokeLinecap="round" fill="none" />;
           })}
           <g>
             {[0, 1, 2, 3].map((k) => (

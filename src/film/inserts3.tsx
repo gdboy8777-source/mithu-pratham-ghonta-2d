@@ -269,9 +269,10 @@ export const PledgePageInsert: React.FC<{open: number; finger: number}> = ({open
         <g>
           <path d={`M370,110 L${370 + coverW},${110 - 30 * Math.sin(o * Math.PI)} L${370 + coverW},${970 + 30 * Math.sin(o * Math.PI)} L370,970 Z`} fill={coverW > 0 ? '#c9b37a' : '#e9dfc6'} stroke={INK} strokeWidth={4} />
           {coverW > 300 ? (
-            <g opacity={clamp((coverW - 300) / 400)}>
-              <rect x={370 + coverW * 0.3} y={200} width={coverW * 0.4} height={110} rx={8} fill="#f3ead6" stroke={INK} strokeWidth={3} />
-              <T x={370 + coverW * 0.5} y={278} s={64} w={700} c="#2a1d18" a="middle">
+            <g opacity={clamp((coverW - 300) / 400)} transform={`translate(370 0) scale(${coverW / 1180} 1) translate(-370 0)`}>
+              {/* label foreshortens WITH the cover, so it never spills over the pledge page */}
+              <rect x={370 + 1180 * 0.3} y={200} width={1180 * 0.4} height={110} rx={8} fill="#f3ead6" stroke={INK} strokeWidth={3} />
+              <T x={370 + 1180 * 0.5} y={278} s={64} w={400} c="#2a1d18" a="middle">
                 হিসাব
               </T>
             </g>

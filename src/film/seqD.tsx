@@ -9,7 +9,6 @@ import {RegisterInsert, LedgerInsert, BlisterInsert, FloorInsert} from '../desig
 import {ResultInsert, PledgeInsert, ClockInsert, BookLedgerInsert, NotebookInsert} from './inserts2';
 import {SchoolExteriorSet, SCHOOL} from '../env/sets/SchoolExterior';
 import {HomeSet, HOME, Mora, MORA_H} from '../env/sets/Home';
-import {BoardSum} from '../design/EnvironmentSheets';
 import {Character} from '../characters/Character';
 import {POSES, Pose} from '../characters/pose';
 import {MITHU, REHANA, MOU, CLASS_SIR, NAIM, SUMON, CUSTOMER_A, CUSTOMER_B} from '../characters/cast';
@@ -246,7 +245,8 @@ export const SEQ_D: ShotDef[] = [
     tod: 'morning',
     render: (c) => {
       const t = seg(c.f, c.dur * 0.2, c.dur * 0.7);
-      const cam = camMove({x: 1150, y: 1290, zoom: 2.8}, {x: 1150, y: 1180, zoom: 2.6}, c.f, c.dur * 0.2, c.dur * 0.75);
+      // M10: a different framing from the other bench shots — tight and low on the seated boy, tilting up with him as he rises
+      const cam = camMove({x: 1180, y: 1330, zoom: 3.6}, {x: 1160, y: 1130, zoom: 2.5}, c.f, c.dur * 0.2, c.dur * 0.8);
       const node = t < 0.5 ? mithuSeat({def: MITHU, outfit: 'clean', pose: mixPose(POSES.sit, {...POSES.sit, lean: 20}, t * 2), turn: -25, expr: 'determined'}) : mithuStand({def: MITHU, outfit: 'clean', pose: mixPose({...POSES.stand, lean: 15}, POSES.stand, (t - 0.5) * 2), turn: -40, expr: 'determined', y: BENCH.floor + (1 - t) * 40});
       return <Bench c={c} uid="s93" cam={cam} back="surprised" look={20} mithu={node} desk={<><DeskBook /><OpenBook x={BENCH.narratorX} /></>} />;
     },
@@ -267,14 +267,22 @@ export const SEQ_D: ShotDef[] = [
     render: (c) => {
       const off = c.g - c.f;
       const d59 = dA('D59') - off;
-      // sir crouches to Sumon at the door (D59 on screen), then leads him to the bench beside Mithu
+      // M14: “সুমনরে পাশে বসাইয়া” — sir walks Sumon in from the door and SEATS him on the front bench right beside where
+      // he stands; D59 “কি হইছে বাবা?” is asked leaning down to the seated boy (MCU of both).
       const lead = seg(c.f, 0, d59 - 30);
-      const sx = 3.55 - lead * 0.25;
-      const tx = 2.6 + lead * 0.3;
+      const seated = c.f >= d59 - 6;
+      const sx = 3.55 - lead * 0.3;
+      const sz = 7.95 - lead * 0.8;
+      const tx = 2.6 + lead * 1.0;
+      const tz = 8.0 - lead * 0.95;
       const d59b = dB('D59') - off;
-      // M1: sir MCU (Sumon at the right edge of frame) for D59
-      const cam = c.f >= d59 - 6 && c.f < d59b + 10 ? classMCU(2.9, 8.0, 168, {span: 0.85, lead: -0.14}) : camMove({x: 1150, y: 520, zoom: 2.0}, {x: 1230, y: 480, zoom: 2.6}, c.f, 0, d59);
-      return <ClassWide c={c} uid="s95" board={<Chalk k="lesson" seed={5} />} cam={cam} drop={(k) => c.f >= d59 - 6 && c.f < d59b + 10 && k.Z < 7.4 && k.X > 1.4} extra={[inClass(CLASS_SIR, tx, 8.0, {turn: keyAt([[0, 90], [d59 - 20, 60]], c.f), pose: c.f > d59 - 20 ? {...palm, lean: 14} : {...walk(c.f * 3, 120), armR: {out: 30, fwd: 40, elbow: 40, hand: 'open', front: true}}, expr: 'gentle'}), inClass(SUMON, sx, 7.95, {outfit: 'school', turn: -60, pose: POSES.strap, expr: 'sad', talk: false})]} />;
+      const close = c.f >= d59 - 6 && c.f < d59b + 10;
+      const cam = close ? classMCU(3.4, 6.95, 168, {span: 0.95, lead: 0.02}) : camMove({x: 1150, y: 520, zoom: 2.0}, {x: 1230, y: 480, zoom: 2.6}, c.f, 0, d59);
+      const sp = cproj(3.22, 0.45, 6.69);
+      const sumon = seated
+        ? {X: 3.22, Z: 6.69, node: <Actor def={SUMON} outfit="school" x={sp.x} y={sp.y} scale={sp.s / 400} anchor="hip" pose={{...POSES.sit, armR: {out: 6, fwd: 35, elbow: 60, front: true}, armL: {out: 6, fwd: 35, elbow: 60, front: true}, headNod: 0.06}} turn={-70} expr="sad" talk={false} shadow={false} />}
+        : inClass(SUMON, sx, sz, {outfit: 'school', turn: -60, pose: lead < 1 && lead > 0 ? walk(c.f * 2.4, 100, POSES.strap) : POSES.strap, expr: 'sad', talk: false});
+      return <ClassWide c={c} uid="s95" board={<Chalk k="lesson" seed={5} />} cam={cam} drop={(k) => (seated && k.X > 2.9 && Math.abs(k.Z - 6.68) < 0.1) || (close && k.Z < 6.6 && k.X > 1.4)} extra={[inClass(CLASS_SIR, seated ? 3.62 : tx, seated ? 7.05 : tz, {turn: seated ? -80 : keyAt([[0, 90], [d59 - 30, 60]], c.f), pose: seated ? {...palm, lean: 18} : {...walk(c.f * 3, 120), armR: {out: 30, fwd: 40, elbow: 40, hand: 'open', front: true}}, expr: 'gentle'}), sumon]} />;
     },
   },
   {

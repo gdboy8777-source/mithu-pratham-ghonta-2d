@@ -2,19 +2,20 @@
 import React from 'react';
 import {ShotDef, Actor, exprAt, keyAt} from './core';
 import {seg, camMove, camPath, push, posePath, walkTo, walk, osc, mixPose, sw, mcu, nod} from './anim';
-import {dA, dB, sA} from './timing';
+import {dA, dB, sA, wA, shotSents} from './timing';
 import {WageLedgerInsert, BookGeoInsert} from './inserts3';
 import {TRADER, DRIVER_2} from '../characters/extras';
 import {CharacterDef} from '../characters/types';
 import {GeometryBox} from '../props/Props';
-import {Chalk, Zm, pick, inClass, ClassWide, Bench, BENCH, mithuSeat, DeskBook, OpenBook, Stall, STALL, Students, homeGlow, classMCU} from './stage';
+import {Passers, Chalk, Zm, pick, inClass, ClassWide, Bench, BENCH, mithuSeat, DeskBook, OpenBook, Stall, STALL, Students, homeGlow, classMCU} from './stage';
 import {RegisterInsert} from '../design/Inserts';
 import {TwoHandsInsert, GlassesInsert, SpoonInsert, ScheduleInsert, MoneyInsert, KitInsert, BookLedgerInsert, ClockInsert} from './inserts2';
+import {Meeting, SEAT_DY} from './seqB';
 import {SchoolExteriorSet, SCHOOL} from '../env/sets/SchoolExterior';
 import {HomeSet, HOME, Mora, MORA_H} from '../env/sets/Home';
 import {BazaarSet, BAZAAR} from '../env/sets/Bazaar';
 import {MeetingRoomSet, MEETING} from '../env/sets/MeetingRoom';
-import {stallGlows, BoardSum} from '../design/EnvironmentSheets';
+import {stallGlows} from '../design/EnvironmentSheets';
 import {POSES, Pose} from '../characters/pose';
 import {MITHU, REHANA, CLASS_SIR, HEAD_SIR, TEACHER2, NARRATOR_MOTHER, HASHEM, NAIM, CUSTOMER_A} from '../characters/cast';
 import {Book, Kettle, TeaCup} from '../props/Props';
@@ -39,21 +40,7 @@ const teachers = (o: {head?: object; sir?: object; t2?: object} = {}) => (
     <Actor def={TEACHER2} x={1800} y={MEETING.floor} turn={10} {...o.t2} />
   </>
 );
-const Meeting: React.FC<{c: {g: number}; cam: Cam; uid: string; rehana?: object; head?: object; sir?: object; t2?: object}> = ({c, cam, uid, rehana, head, sir, t2}) => (
-  <MeetingRoomSet
-    uid={uid}
-    cam={cam}
-    tod="neutral"
-    frame={c.g}
-    actorsBack={teachers({head, sir, t2})}
-    actors={
-      <>
-        <Actor def={REHANA} outfit="meeting" x={2250} y={MEETING.floor + 120} turn={-40} expr="sad" {...rehana} />
-        <Actor def={NARRATOR_MOTHER} x={2560} y={MEETING.floor + 120} turn={-40} expr="worried" talk={false} />
-      </>
-    }
-  />
-);
+// m9: the meeting (seated parents) is shared with seqB
 const Common: React.FC<{c: {g: number}; cam: Cam; uid: string; hashem?: object; naim?: object; sir?: object; rehana?: object; mithu?: object | false; layout?: 'k23' | 'k24'}> = ({c, cam, uid, hashem, naim, sir, rehana, mithu = false, layout = 'k23'}) =>
   layout === 'k23' ? (
     <MeetingRoomSet
@@ -115,7 +102,7 @@ const rehanaPush = (g: number): Cam => {
   const g0 = dA('D32') - 10;
   const g1 = dB('D32') + 12;
   const t = Math.max(0, Math.min(1, (g - g0) / (g1 - g0)));
-  return {...MEETING.rehanaClose, y: 1235, zoom: MEETING.rehanaClose.zoom * (1 + 0.12 * t)};
+  return {...MEETING.rehanaClose, y: 1235 + SEAT_DY, zoom: MEETING.rehanaClose.zoom * (1 + 0.12 * t)};
 };
 
 export const SEQ_C: ShotDef[] = [
@@ -156,7 +143,7 @@ export const SEQ_C: ShotDef[] = [
     render: (c) => {
       const x = 900 + c.f * 7;
       const stop = Math.min(x, 1500);
-      return <BazaarSet uid="s60" cam={{x: stop + 300, y: 1300, zoom: 1.0}} tod="afternoon" frame={c.g} actorsBack={<Actor def={HASHEM} x={1500} y={BAZAAR.shopFloor} turn={25} pose={POSES.standRelaxed} talk={false} />} actors={<Actor def={CLASS_SIR} x={stop} y={BAZAAR.road + 80} turn={x < 1500 ? 75 : 40} pose={x < 1500 ? walk(stop - 900, 125) : POSES.stand} expr="neutral" />} />;
+      return <BazaarSet uid="s60" cam={{x: stop + 300, y: 1300, zoom: 1.0}} tod="afternoon" frame={c.g} actorsBack={<Actor def={HASHEM} x={1500} y={BAZAAR.shopFloor} turn={25} pose={POSES.standRelaxed} talk={false} />} actors={<><Passers c={c} ground={BAZAAR.road + 10} n={4} x0={0} x1={4200} seed={14} lane={12} /><Actor def={CLASS_SIR} x={stop} y={BAZAAR.road + 80} turn={x < 1500 ? 75 : 40} pose={x < 1500 ? walk(stop - 900, 125) : POSES.stand} expr="neutral" /></>} />;
     },
   },
   {
@@ -254,7 +241,12 @@ export const SEQ_C: ShotDef[] = [
     tod: 'afternoon',
     render: (c) => {
       const nod = c.f > c.dur * 0.6 ? Math.max(0, osc(c.f, 24)) * 0.12 : 0;
-      return <BazaarSet uid="s67" cam={push(BAZAAR.shopMedium, 0.06, c.f, c.dur, 0.6, 1)} tod="afternoon" frame={c.g} actorsBack={<><Actor def={HASHEM} x={1500} y={BAZAAR.shopFloor} turn={40} pose={palm} expr="gentle" talk={false} /><Actor def={NAIM} x={1760} y={BAZAAR.shopFloor} turn={-30} pose={{...POSES.standRelaxed, headNod: nod}} expr={exprAt([[0, 'neutral'], [c.dur * 0.6, 'happy']], c.f)} talk={false} /></>} />;
+      // M14: introduce Naim readably — MCU on “নাঈম নামে এক যুবক কাজ খুঁজতেছিল / তার কাজ ছিল না”, then the two-shot as he agrees
+      const off = c.g - c.f;
+      const nA = wA(1113) - off - 4;
+      const nB = sA(shotSents(67)[0] + 2) - off;
+      const cam = c.f >= nA && c.f < nB ? push(mcu(1760, BAZAAR.shopFloor, 165, {span: 0.7, lead: 0.12}), 0.05, c.f - nA, nB - nA) : push(BAZAAR.shopMedium, 0.06, c.f, c.dur, 0.6, 1);
+      return <BazaarSet uid="s67" cam={cam} tod="afternoon" frame={c.g} actorsBack={<><Actor def={HASHEM} x={1500} y={BAZAAR.shopFloor} turn={40} pose={palm} expr="gentle" talk={false} /><Actor def={NAIM} x={1760} y={BAZAAR.shopFloor} turn={keyAt([[0, -30], [nA, -30], [nA + 12, -10], [nB - 10, -10], [nB, -30]], c.f)} pose={{...POSES.standRelaxed, headNod: nod, headTurn: c.f >= nA && c.f < nB ? -0.08 : 0}} expr={exprAt([[0, 'neutral'], [nA, 'worried'], [nB, 'neutral'], [c.dur * 0.6, 'happy']], c.f)} talk={false} /></>} />;
     },
   },
   {

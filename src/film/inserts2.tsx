@@ -297,27 +297,61 @@ export const StoveInsert: React.FC<{p: number; f: number}> = ({p, f}) => (
 );
 
 /** Milk on the boil and tea leaves measured. */
-export const MilkInsert: React.FC<{p: number; f: number}> = ({p, f}) => (
-  <g>
-    <BrickWall x={0} y={0} w={1920} h={1080} color="#7a4636" bh={46} soot={0.5} />
-    <rect x={0} y={0} width={1920} height={1080} fill="#ffb27a" opacity={0.12} />
-    <ellipse cx={860} cy={640} rx={460} ry={170} fill="#c9ccd0" stroke={INK} strokeWidth={6} />
-    <ellipse cx={860} cy={640} rx={410} ry={140} fill="#f6f1e4" />
-    {Array.from({length: 9}).map((_, i) => (
-      <circle key={i} cx={560 + i * 72} cy={640 + Math.sin(i * 1.7) * 40} r={(10 + (i % 3) * 6) * (0.5 + 0.5 * Math.abs(Math.sin((f + i * 9) / 7)))} fill="#fffdf6" stroke="#e5ddc8" strokeWidth={2} />
-    ))}
-    <g opacity={0.5}>
-      {[0, 1, 2].map((i) => (
-        <path key={i} d={`M${700 + i * 160},440 q-30,-80 0,-160 q30,-80 0,-160`} stroke="#fff" strokeWidth={14} fill="none" opacity={0.4 + 0.2 * Math.sin((f + i * 20) / 15)} />
+export const MilkInsert: React.FC<{p: number; f: number}> = ({p, f}) => {
+  // m7: true side view (same perspective as the wall) — milk pan on the clay stove; then the spoon measures tea leaves into it
+  const tilt = Math.min(1, Math.max(0, (p - 0.25) / 0.35)); // spoon tips over the pan
+  const fall = Math.max(0, p - 0.45);
+  const foam = 0.5 + 0.5 * Math.sin(f / 9);
+  return (
+    <g>
+      <BrickWall x={0} y={0} w={1920} h={1080} color="#7a4636" bh={46} soot={0.5} />
+      <rect x={0} y={0} width={1920} height={1080} fill="#ffb27a" opacity={0.1} />
+      {/* counter */}
+      <rect x={0} y={900} width={1920} height={180} fill="#6e4a2c" stroke={INK} strokeWidth={5} />
+      {/* clay stove (chula) with fire */}
+      <path d="M560,900 L620,640 L1240,640 L1300,900 Z" fill="#b5703f" stroke={INK} strokeWidth={6} />
+      <path d="M800,900 q130,-170 260,0 Z" fill="#2a1a12" stroke={INK} strokeWidth={5} />
+      <ellipse cx={930} cy={860} rx={95} ry={40} fill="#ffb347" opacity={0.85 + 0.15 * Math.sin(f / 4)} />
+      <path d={`M880,880 q20,${-60 - 10 * Math.sin(f / 3)} 40,-90 q10,40 30,70 q20,-50 30,-80 q14,60 20,100 Z`} fill="#ffd36b" opacity={0.9} />
+      {/* aluminium pan (side view) */}
+      <path d="M640,420 L670,640 Q930,690 1190,640 L1220,420 Z" fill="#c9ccd0" stroke={INK} strokeWidth={6} />
+      <path d="M690,470 L700,620" stroke="#e8eaec" strokeWidth={10} opacity={0.6} />
+      <rect x={1215} y={448} width={330} height={26} rx={13} fill="#8a8f95" stroke={INK} strokeWidth={5} />
+      <ellipse cx={930} cy={420} rx={292} ry={44} fill="#aab0b6" stroke={INK} strokeWidth={6} />
+      {/* milk at the boil: foam rising just above the rim */}
+      <ellipse cx={930} cy={418 - 6 * foam} rx={270} ry={34} fill="#f6f1e4" />
+      {Array.from({length: 10}).map((_, i) => (
+        <circle key={i} cx={690 + i * 53} cy={408 - 8 * foam + Math.sin(i * 1.9) * 8} r={(12 + (i % 3) * 6) * (0.6 + 0.4 * Math.abs(Math.sin((f + i * 9) / 7)))} fill="#fffdf6" stroke="#e5ddc8" strokeWidth={2} />
+      ))}
+      <g opacity={0.45}>
+        {[0, 1, 2].map((i) => (
+          <path key={i} d={`M${780 + i * 150},360 q-30,-80 0,-150 q30,-70 0,-140`} stroke="#fff" strokeWidth={14} fill="none" opacity={0.4 + 0.2 * Math.sin((f + i * 20) / 15)} />
+        ))}
+      </g>
+      {/* tea-leaf spoon from the upper right, tipping over the pan */}
+      {p > 0 ? (
+        <g transform={`translate(${1500 - 420 * Math.min(1, p * 2.2)} ${170 + 90 * Math.min(1, p * 2.2)}) rotate(${-8 - 38 * tilt})`}>
+          <rect x={0} y={-12} width={330} height={24} rx={12} fill="#c9ccd0" stroke={INK} strokeWidth={4} />
+          <ellipse cx={-14} cy={0} rx={60} ry={34} fill="#d6d9dd" stroke={INK} strokeWidth={4} />
+          <ellipse cx={-14} cy={-8} rx={46} ry={18 * (1 - 0.7 * tilt)} fill="#4a2d1c" />
+        </g>
+      ) : null}
+      {/* leaves falling into the milk */}
+      {fall > 0
+        ? Array.from({length: 14}).map((_, i) => {
+            const t = (fall * 3.2 - i * 0.06) % 1;
+            if (t < 0 || fall * 3.2 - i * 0.06 < 0) return null;
+            const x0 = 1040 + ((i * 37) % 60) - 30;
+            return <circle key={i} cx={x0 - 30 * t} cy={300 + 110 * t} r={4 + (i % 3)} fill="#3d2414" opacity={t < 0.95 ? 0.95 : 0} />;
+          })
+        : null}
+      {/* leaves already floating on the milk */}
+      {Array.from({length: Math.floor(Math.min(1, fall * 3) * 12)}).map((_, i) => (
+        <circle key={`fl${i}`} cx={980 + ((i * 53) % 140) - 70} cy={412 + ((i * 29) % 16)} r={4} fill="#5a3520" opacity={0.85} />
       ))}
     </g>
-    <g transform={`translate(${1480 - 200 * p} ${380 + 120 * p}) rotate(${-20 + 20 * p})`}>
-      <rect x={0} y={-12} width={300} height={24} rx={12} fill="#c9ccd0" stroke={INK} strokeWidth={4} />
-      <ellipse cx={-10} cy={0} rx={56} ry={32} fill="#d6d9dd" stroke={INK} strokeWidth={4} />
-      <ellipse cx={-10} cy={-8} rx={42} ry={18} fill="#4a2d1c" />
-    </g>
-  </g>
-);
+  );
+};
 
 /** Biscuit jar: a hand straightens a biscuit and settles the lid. */
 export const JarInsert: React.FC<{p: number}> = ({p}) => (
