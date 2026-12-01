@@ -39,13 +39,11 @@ const pour: Pose = {armR: {out: 18, fwd: 55, elbow: 35, hand: 'hold', front: tru
 const scold: Pose = {armR: {out: 55, fwd: 35, elbow: 15, hand: 'point', front: true}, armL: {out: 8, fwd: 30, elbow: 80, hand: 'hold', front: true}, lean: 6};
 
 const ResultSlip: React.FC = () => (
-  <g transform="rotate(-8)">
+  <g transform="translate(-40 -10) rotate(-8)">
     <rect x={-46} y={-92} width={92} height={120} fill="#fbf6ea" stroke={INK} strokeWidth={2.5} />
-    {[0, 1, 2, 3].map((i) => (
-      <line key={i} x1={-34} y1={-66 + i * 18} x2={i === 1 ? 4 : 34} y2={-66 + i * 18} stroke="#9aa0a6" strokeWidth={2} />
-    ))}
-    <text x={-34} y={-24} fontFamily={FONT_BN} fontWeight={700} fontSize={20} fill="#2a3a8a">গণিত</text>
-    <text x={14} y={-24} fontFamily={FONT_BN} fontWeight={700} fontSize={24} fill="#c0392b">৯৬</text>
+    <text x={-36} y={-58} fontFamily={FONT_BN} fontWeight={700} fontSize={22} fill="#2a3a8a">গণিত</text>
+    <text x={-30} y={-6} fontFamily={FONT_BN} fontWeight={700} fontSize={46} fill="#c0392b">৯৬</text>
+    <ellipse cx={-6} cy={-20} rx={34} ry={26} fill="none" stroke="#c0392b" strokeWidth={2.5} />
   </g>
 );
 
@@ -111,7 +109,7 @@ const Frame: React.FC<{tod: string; children: React.ReactNode; overlay: React.Re
 export const TH1: React.FC = () => (
   <Frame
     tod="dawn"
-    glows={[{x: 1380, y: 520, r: 620, strength: 1}]}
+    glows={[{x: 1180, y: 380, r: 560, strength: 0.65}]}
     overlay={<Overlay title="ভোর চারটায় চায়ের দোকান" titleSize={128} l1="৬০ কাপ চা বানাইয়া" l2="তারপর স্কুলে দৌড়" />}
   >
     <Stall
@@ -132,7 +130,7 @@ export const TH2: React.FC = () => {
   const boy = inClass(MITHU, 3.35, 7.95, {outfit: 'school', turn: -45, pose: {...POSES.strap, headNod: 0.14}, expr: 'ashamed', talk: false});
   return (
     <Frame tod="morning" overlay={<Overlay title="প্রতিদিন দেরি, লাল দাগ" titleSize={134} l1="সবাই ৯টায় ক্লাসে" l2="মিঠু আসে সাড়ে ৯টায়" />}>
-      <ClassWide c={C} uid="s4" cam={classMCU(2.85, 8.1, 168, {span: 1.12, lead: 0.17, seated: -0.22})} drop={(k) => k.X > 0.5} extra={[sir, boy]} />
+      <ClassWide c={C} uid="s4" cam={classMCU(2.9, 8.1, 168, {span: 0.92, lead: 0.17, seated: -0.3})} drop={(k) => k.X > 0.5} extra={[sir, boy]} />
     </Frame>
   );
 };
