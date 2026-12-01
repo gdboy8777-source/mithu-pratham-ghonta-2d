@@ -3,31 +3,34 @@
 import React from 'react';
 import {AbsoluteFill, continueRender, delayRender, staticFile} from 'remotion';
 import {Actor, GlobalFrame, Ctx} from '../film/core';
-import {ClassWide, Stall, STALL, inClass} from '../film/stage';
+import {ClassWide, Stall, STALL, inClass, Chalk} from '../film/stage';
 import {HomeSet, HOME} from '../env/sets/Home';
-import {cproj} from '../env/sets/Classroom';
 import {TextureDefs} from '../env/textures';
 import {Grade} from '../env/Grade';
 import {ensureFonts} from '../design/fonts';
 import {POSES, Pose} from '../characters/pose';
-import {MITHU, REHANA, MOU, CLASS_SIR} from '../characters/cast';
+import {MITHU, REHANA, CLASS_SIR} from '../characters/cast';
 import {Kettle, TeaCup} from '../props/Props';
-import {Cam} from '../env/Stage';
+import {mcu} from '../film/anim';
+import {classMCU} from '../film/stage';
 import {INK, FONT_BN} from '../design/tokens';
 
-const DISPLAY = 'Baloo Da 2';
+const DISPLAY = "'Baloo Da 2', 'Hind Siliguri'";
 let displayLoaded = false;
 const ensureDisplay = () => {
   if (displayLoaded || typeof document === 'undefined') return;
   displayLoaded = true;
   const h = delayRender('Loading Baloo Da 2');
-  new FontFace(DISPLAY, `url(${staticFile('fonts/BalooDa2.ttf')})`, {weight: '400 800'})
+  new FontFace('Baloo Da 2', `url(${staticFile('fonts/BalooDa2.ttf')}) format('truetype')`, {weight: '800'})
     .load()
     .then((ff) => {
       (document.fonts as unknown as {add: (f: FontFace) => void}).add(ff);
       continueRender(h);
     })
-    .catch(() => continueRender(h));
+    .catch((e) => {
+      console.error('Baloo Da 2 failed', e);
+      continueRender(h);
+    });
 };
 
 const C: Ctx = {g: 0, f: 0, dur: 1, t: 0};
@@ -53,7 +56,7 @@ const Overlay: React.FC<{title: string; titleSize?: number; l1: string; l2: stri
   <g>
     <defs>
       <linearGradient id="thL" x1="0" x2="1" y1="0" y2="0">
-        <stop offset="0" stopColor="#000" stopOpacity={0.82} />
+        <stop offset="0" stopColor="#000" stopOpacity={0.72} />
         <stop offset="0.42" stopColor="#000" stopOpacity={0.45} />
         <stop offset="0.7" stopColor="#000" stopOpacity={0} />
       </linearGradient>
@@ -105,8 +108,6 @@ const Frame: React.FC<{tod: string; children: React.ReactNode; overlay: React.Re
   );
 };
 
-/** Camera that puts world point (wx, wy) at screen (sx, sy) with the given zoom. */
-const place = (wx: number, wy: number, sx: number, sy: number, zoom: number): Cam => ({x: wx - (sx - 960) / zoom, y: wy - (sy - 540) / zoom, zoom});
 
 // 1 — dawn, tea stall: a sleepy boy pouring tea before school
 export const TH1: React.FC = () => (
@@ -119,7 +120,7 @@ export const TH1: React.FC = () => (
       c={C}
       uid="th1"
       tod="dawn"
-      cam={place(1150, STALL.platform - 120, 1430, 640, 3.4)}
+      cam={mcu(1150, STALL.platform, 142, {span: 0.78, lead: 0.2})}
       back={<Actor def={MITHU} outfit="shop" x={1150} y={STALL.platform} turn={-30} pose={pour} holdR={<Kettle s={0.55} y={-6} steam={0.8} />} expr="tired" talk={false} still />}
       front={<TeaCup x={1290} y={STALL.counterTop - 2} s={0.7} tea="milk" steam={0.8} />}
       hideFg
@@ -129,12 +130,11 @@ export const TH1: React.FC = () => (
 
 // 2 — classroom: late again, the teacher points at the clock
 export const TH2: React.FC = () => {
-  const m = cproj(3.35, 0, 7.95);
   const sir = inClass(CLASS_SIR, 2.35, 8.25, {turn: 55, pose: scold, expr: 'angry', talk: false});
   const boy = inClass(MITHU, 3.35, 7.95, {outfit: 'school', turn: -45, pose: {...POSES.strap, headNod: 0.14}, expr: 'ashamed', talk: false});
   return (
     <Frame tod="morning" overlay={<Overlay title="প্রতিদিন দেরি, লাল দাগ" titleSize={134} l1="সবাই ৯টায় ক্লাসে" l2="মিঠু আসে সাড়ে ৯টায়" />}>
-      <ClassWide c={C} uid="s4" cam={place(m.x - 40, m.y - 1.0 * m.s, 1420, 560, 1080 / (1.25 * m.s))} drop={(k) => k.Z > 6.5} extra={[sir, boy]} />
+      <ClassWide c={C} uid="s4" cam={classMCU(2.85, 8.1, 168, {span: 0.95, lead: 0.2})} drop={(k) => k.X > 0.5} extra={[sir, boy]} />
     </Frame>
   );
 };
@@ -144,13 +144,12 @@ export const TH3: React.FC = () => (
   <Frame tod="day" overlay={<Overlay title="আম্মা, আর ভোর চারটায় উঠবো না" titleSize={112} l1="অংকে ৯৬ পাইয়া" l2="মায়ের চোখে পানি" />}>
     <HomeSet
       uid="th3"
-      cam={place(1500, HOME.floor - 150, 1400, 600, 3.0)}
+      cam={mcu(1495, HOME.floor, 152, {span: 0.8, lead: 0.2})}
       tod="day"
       window="day"
       lamp={false}
       actors={
         <>
-          <Actor def={MOU} x={1250} y={HOME.floor} turn={30} expr="happy" talk={false} still />
           <Actor def={REHANA} x={1460} y={HOME.floor} turn={40} expr="crying" pose={handOnHead} holdL={<ResultSlip />} talk={false} still />
           <Actor def={MITHU} outfit="school" x={1525} y={HOME.floor} turn={-45} expr="proud" pose={hugArm} talk={false} still />
         </>
@@ -161,11 +160,10 @@ export const TH3: React.FC = () => (
 
 // 4 — the empty classroom at 8:55: the late boy is first today
 export const TH4: React.FC = () => {
-  const p = cproj(1.7, 0, 7.2);
   const boy = inClass(MITHU, 1.7, 7.2, {outfit: 'clean', turn: -25, pose: POSES.strap, expr: 'happy', talk: false});
   return (
     <Frame tod="morning" overlay={<Overlay title="আজ সবার আগে ক্লাসে!" titleSize={138} l1="যে ছেলেটা রোজ দেরি করত" l2="আজ ৮:৫৫-তেই হাজির" />}>
-      <ClassWide c={C} uid="s98" cam={place(p.x, p.y - 0.95 * p.s, 1420, 600, 1080 / (1.7 * p.s))} seated={[boy]} />
+      <ClassWide c={C} uid="s98" board={<Chalk k="erased" seed={3} />} cam={classMCU(1.7, 7.2, 142, {span: 0.85, lead: 0.2})} seated={[boy]} />
     </Frame>
   );
 };
