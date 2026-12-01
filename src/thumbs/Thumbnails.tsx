@@ -48,7 +48,7 @@ const ResultSlip: React.FC = () => (
 );
 
 /** Text + vignette overlay in the channel's thumbnail style (drawn in 1920×1080 space). */
-const Overlay: React.FC<{title: string; titleSize?: number; l1: string; l2: string; tag?: string}> = ({title, titleSize = 132, l1, l2, tag = 'পুরো গল্প'}) => (
+const Overlay: React.FC<{title: string; titleSize?: number; l1: string; l2: string; tag?: string}> = ({title, titleSize = 132, l1, l2, tag = 'পুরা গল্প'}) => (
   <g>
     <defs>
       <linearGradient id="thL" x1="0" x2="1" y1="0" y2="0">
@@ -63,7 +63,7 @@ const Overlay: React.FC<{title: string; titleSize?: number; l1: string; l2: stri
       </linearGradient>
       <radialGradient id="thV" cx="0.62" cy="0.55" r="0.75">
         <stop offset="0.55" stopColor="#000" stopOpacity={0} />
-        <stop offset="1" stopColor="#000" stopOpacity={0.6} />
+        <stop offset="1" stopColor="#000" stopOpacity={0.35} />
       </radialGradient>
       <filter id="thS" x="-10%" y="-30%" width="120%" height="160%">
         <feDropShadow dx={0} dy={8} stdDeviation={6} floodColor="#000" floodOpacity={0.85} />
@@ -76,12 +76,12 @@ const Overlay: React.FC<{title: string; titleSize?: number; l1: string; l2: stri
       {title}
     </text>
     <g fontFamily={DISPLAY} fontWeight={800} fill="#fff" stroke="#111" strokeWidth={12} strokeLinejoin="round" paintOrder="stroke" filter="url(#thS)">
-      <text x={80} y={370} fontSize={92}>{l1}</text>
-      <text x={80} y={480} fontSize={80}>{l2}</text>
+      <text x={78} y={360} fontSize={86}>{l1}</text>
+      <text x={78} y={458} fontSize={74}>{l2}</text>
     </g>
-    <g transform="translate(84 528)" filter="url(#thS)">
-      <rect width={250} height={78} rx={10} fill="#d42a2a" stroke="#fff" strokeWidth={4} />
-      <text x={125} y={56} textAnchor="middle" fontFamily={DISPLAY} fontWeight={700} fontSize={50} fill="#fff">{tag}</text>
+    <g transform="translate(82 500)" filter="url(#thS)">
+      <rect width={176} height={56} rx={6} fill="#d8262b" stroke="#f3d6d6" strokeWidth={2} />
+      <text x={88} y={41} textAnchor="middle" fontFamily={DISPLAY} fontWeight={700} fontSize={36} fill="#fff">{tag}</text>
     </g>
   </g>
 );
@@ -105,20 +105,30 @@ const Frame: React.FC<{tod: string; children: React.ReactNode; overlay: React.Re
 };
 
 
-// 1 — dawn, tea stall: a sleepy boy pouring tea before school
+// 1 — dawn, tea stall: a sleepy boy pouring tea before school (reference look: warm, bright, full figure, big face)
+const pourHigh: Pose = {armR: {out: 30, fwd: 78, elbow: 62, hand: 'hold', front: true, handRot: -30}, armL: {out: 12, fwd: 52, elbow: 58, hand: 'hold', front: true}, lean: 4, headNod: 0.08, headTilt: -5};
+const CupStack: React.FC<{x: number; y: number}> = ({x, y}) => (
+  <g>
+    {[7, 6, 5, 4].map((n, r) =>
+      Array.from({length: n}).map((_, i) => (
+        <TeaCup key={`${r}_${i}`} x={x + (i - (n - 1) / 2) * 36} y={y - r * 30} s={0.5} tea={(i + r) % 3 ? 'milk' : 'red'} steam={r === 3 ? 0.5 : 0} />
+      )),
+    )}
+  </g>
+);
 export const TH1: React.FC = () => (
   <Frame
-    tod="dawn"
-    glows={[{x: 1180, y: 380, r: 560, strength: 0.65}]}
-    overlay={<Overlay title="ভোর চারটায় চায়ের দোকান" titleSize={128} l1="৬০ কাপ চা বানাইয়া" l2="তারপর স্কুলে দৌড়" />}
+    tod="afternoon"
+    glows={[{x: 1700, y: 420, r: 520, strength: 0.75, color: '#ffb05a'}, {x: 1330, y: 520, r: 700, strength: 0.4, color: '#ffd9a0'}]}
+    overlay={<Overlay title="ভোর চারটায় চায়ের দোকান" titleSize={150} l1="৬০ কাপ চা বানাইয়া" l2="তারপর স্কুলে দৌড়" />}
   >
     <Stall
       c={C}
       uid="th1"
-      tod="dawn"
-      cam={mcu(1300, STALL.ground, 142, {span: 0.95, lead: 0.2, up: 0.2})}
-      back={<TeaCup x={1160} y={STALL.counterTop - 2} s={0.8} tea="milk" steam={0.9} />}
-      front={<Actor def={MITHU} outfit="shop" x={1300} y={STALL.ground} turn={-35} pose={pour} holdR={<Kettle s={0.6} y={-6} steam={0.9} />} expr="tired" talk={false} still />}
+      tod="afternoon"
+      cam={{x: 1150, y: 1300, zoom: 2.3}}
+      back={<CupStack x={1205} y={STALL.counterTop - 2} />}
+      front={<Actor def={MITHU} outfit="shop" x={1335} y={STALL.ground} turn={-35} pose={pourHigh} holdR={<Kettle s={0.62} y={-6} steam={0.9} />} holdL={<TeaCup s={1.0} y={4} tea="milk" steam={0.8} />} expr="tired" blisters talk={false} still />}
       hideFg
     />
   </Frame>
