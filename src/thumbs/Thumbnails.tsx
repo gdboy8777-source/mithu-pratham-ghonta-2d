@@ -119,15 +119,15 @@ const CupStack: React.FC<{x: number; y: number}> = ({x, y}) => (
 export const TH1: React.FC = () => (
   <Frame
     tod="afternoon"
-    glows={[{x: 1700, y: 420, r: 520, strength: 0.75, color: '#ffb05a'}, {x: 1330, y: 520, r: 700, strength: 0.4, color: '#ffd9a0'}]}
+    glows={[{x: 1650, y: 330, r: 520, strength: 0.6}, {x: 1260, y: 420, r: 620, strength: 0.45}]}
     overlay={<Overlay title="ভোর চারটায় চায়ের দোকান" titleSize={150} l1="৬০ কাপ চা বানাইয়া" l2="তারপর স্কুলে দৌড়" />}
   >
     <Stall
       c={C}
       uid="th1"
       tod="afternoon"
-      cam={{x: 1150, y: 1300, zoom: 2.3}}
-      back={<CupStack x={1205} y={STALL.counterTop - 2} />}
+      cam={{x: 1222, y: 1296, zoom: 2.8}}
+      back={<CupStack x={1500} y={STALL.counterTop - 2} />}
       front={<Actor def={MITHU} outfit="shop" x={1335} y={STALL.ground} turn={-35} pose={pourHigh} holdR={<Kettle s={0.62} y={-6} steam={0.9} />} holdL={<TeaCup s={1.0} y={4} tea="milk" steam={0.8} />} expr="tired" blisters talk={false} still />}
       hideFg
     />
