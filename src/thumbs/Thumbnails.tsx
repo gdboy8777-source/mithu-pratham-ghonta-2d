@@ -126,9 +126,12 @@ export const TH1: React.FC = () => (
       c={C}
       uid="th1"
       tod="afternoon"
-      cam={{x: 1222, y: 1296, zoom: 2.8}}
-      back={<CupStack x={1500} y={STALL.counterTop - 2} />}
-      front={<Actor def={MITHU} outfit="shop" x={1335} y={STALL.ground} turn={-35} pose={pourHigh} holdR={<Kettle s={0.62} y={-6} steam={0.9} />} holdL={<TeaCup s={1.0} y={4} tea="milk" steam={0.8} />} expr="tired" blisters talk={false} still />}
+      cam={{x: 1222, y: 1258, zoom: 2.8}}
+      back={undefined}
+      front={<>
+        <CupStack x={1010} y={STALL.benchSeat - 2} />
+        <Actor def={MITHU} outfit="shop" x={1335} y={STALL.ground} turn={-35} pose={pourHigh} holdR={<Kettle s={0.62} y={-6} steam={0.9} />} holdL={<TeaCup s={1.0} y={4} tea="milk" steam={0.8} />} expr="tired" blisters talk={false} still />
+      </>}
       hideFg
     />
   </Frame>
