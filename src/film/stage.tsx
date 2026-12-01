@@ -58,6 +58,7 @@ const CLASS_SCENE: Record<string, {clock: string; seven?: boolean}> = {
   s90: {clock: '09:10', seven: true}, s91: {clock: '09:35', seven: true}, s92: {clock: '09:35', seven: true},
   s94w: {clock: '09:36', seven: true}, s95: {clock: '09:37', seven: true}, s97: {clock: '10:00', seven: true},
   s98: {clock: '08:55', seven: true}, s103: {clock: '09:20', seven: true},
+  s31w: {clock: '11:20'}, s105w: {clock: '09:05', seven: true},
 };
 export const ClassWide: React.FC<{c: Ctx; cam?: Cam; empty?: boolean; extra?: Seated[]; board?: React.ReactNode; tod?: string; uid: string; drop?: (s: Seated) => boolean; clock?: string; seated?: Seated[]}> = ({c, cam, empty = false, extra = [], board, tod = 'morning', uid, drop, clock, seated}) => {
   const sc = CLASS_SCENE[uid] ?? {clock: '09:30'};
@@ -280,7 +281,7 @@ export const StallCrowd: React.FC<{c: Ctx; n?: number; arrive?: number[]; call?:
       const callPose: Partial<Pose> = calling ? {armR: {out: 30, fwd: 70, elbow: 50 + 20 * Math.max(0, osc(c.g, 14, k)), hand: 'open', front: true}} : {};
       if (s.sit) {
         const pose: Pose = {...POSES.sit, armR: {out: 10, fwd: 60, elbow: 70 + 30 * sip, hand: 'hold', front: true}, ...callPose};
-        return <Actor key={k} def={def} x={s.x} y={STALL.benchSeat + 12} anchor="hip" pose={pose} turn={s.turn} holdR={s.cup && !calling ? <TeaCup s={0.8} y={6} /> : undefined} shadow={false} expr={calling ? 'happy' : 'neutral'} seed={k * 17} talk={false} />;
+        return <Actor key={k} def={def} x={s.x} y={STALL.benchSeat + 12} anchor="hip" pose={pose} turn={s.turn} holdR={s.cup && !calling ? <TeaCup s={1.0} y={6} /> : undefined} shadow={false} expr={calling ? 'happy' : 'neutral'} seed={k * 17} talk={false} />;
       }
       const at = arrive[k] ?? -1;
       if (c.f < at) return null;
@@ -289,7 +290,7 @@ export const StallCrowd: React.FC<{c: Ctx; n?: number; arrive?: number[]; call?:
       const x = s.x + dir * 420 * (1 - t);
       const moving = t < 1;
       const pose: Pose = moving ? walk(c.f * 4, 110) : {...POSES.standRelaxed, armR: {out: 10, fwd: 55, elbow: 60 + 30 * sip, hand: 'hold', front: true}, ...callPose};
-      return <Actor key={k} def={def} x={x} y={STALL.ground + (k % 2) * 14} pose={pose} turn={moving ? -dir * 80 : s.turn} holdR={s.cup && !moving && !calling ? <TeaCup s={0.8} y={8} /> : undefined} expr={calling ? 'happy' : 'neutral'} seed={k * 17} talk={false} />;
+      return <Actor key={k} def={def} x={x} y={STALL.ground + (k % 2) * 14} pose={pose} turn={moving ? -dir * 80 : s.turn} holdR={s.cup && !moving && !calling ? <TeaCup s={1.0} y={8} /> : undefined} expr={calling ? 'happy' : 'neutral'} seed={k * 17} talk={false} />;
     })}
   </>
 );

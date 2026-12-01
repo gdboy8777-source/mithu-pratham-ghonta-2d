@@ -242,7 +242,7 @@ export const SEQ_A: ShotDef[] = [
           }
           front={
             <>
-              <Actor def={CUSTOMER_A} x={760} y={STALL.benchSeat + 12} anchor="hip" pose={{...POSES.sit, armR: {out: 10, fwd: 60, elbow: 90, hand: 'hold', front: true}}} holdR={<TeaCup s={0.8} y={6} />} turn={60} shadow={false} />
+              <Actor def={CUSTOMER_A} x={760} y={STALL.benchSeat + 12} anchor="hip" pose={{...POSES.sit, armR: {out: 10, fwd: 60, elbow: 90, hand: 'hold', front: true}}} holdR={<TeaCup s={1.0} y={6} />} turn={60} shadow={false} />
               <Actor def={CUSTOMER_B} x={1450} y={STALL.ground} turn={-50} pose={POSES.standRelaxed} />
               {/* M15: the bus stand is busy — passers-by on the pavement */}
               <Students c={c} ground={STALL.ground + 40} n={4} x0={600} x1={4200} seed={31} />
@@ -276,8 +276,8 @@ export const SEQ_A: ShotDef[] = [
         cam={push({x: 1000, y: 1250, zoom: 1.35}, 0.08, c.f, c.dur)}
         back={
           <>
-            <Actor def={REHANA} x={920} y={STALL.platform} turn={10} pose={POSES.holdFront} holdR={<TeaCup s={0.8} y={8} />} expr={exprAt([[0, 'tired'], [c.dur * 0.5, 'gentle']], c.f)} />
-            <Actor def={MITHU} outfit="shop" x={1200} y={STALL.platform} turn={-35} pose={posePath([[0, POSES.stand], [c.dur * 0.4, POSES.holdFront]], c.f)} holdR={<TeaCup s={0.8} y={8} tea="milk" />} expr="gentle" />
+            <Actor def={REHANA} x={920} y={STALL.platform} turn={10} pose={POSES.holdFront} holdR={<TeaCup s={1.0} y={8} />} expr={exprAt([[0, 'tired'], [c.dur * 0.5, 'gentle']], c.f)} />
+            <Actor def={MITHU} outfit="shop" x={1200} y={STALL.platform} turn={-35} pose={posePath([[0, POSES.stand], [c.dur * 0.4, POSES.holdFront]], c.f)} holdR={<TeaCup s={1.0} y={8} tea="milk" />} expr="gentle" />
           </>
         }
         front={<Actor def={MOU} x={760} y={STALL.benchSeat + 10} anchor="hip" pose={POSES.sit} turn={40} shadow={false} expr="happy" />}
@@ -299,7 +299,7 @@ export const SEQ_A: ShotDef[] = [
           c={c}
           uid="s15"
           cam={cam}
-          back={<Actor def={REHANA} x={920} y={STALL.platform} turn={35} pose={posePath([[0, POSES.holdFront], [60, {...POSES.holdFront, armR: {...POSES.holdFront.armR, elbow: 70}}], [120, POSES.holdFront]], c.f % 120)} expr={rehE} />}
+          back={<Actor def={REHANA} x={920} y={STALL.platform} turn={onMother ? 50 : 35} pose={{...posePath([[0, POSES.holdFront], [60, {...POSES.holdFront, armR: {...POSES.holdFront.armR, elbow: 70}}], [120, POSES.holdFront]], c.f % 120), ...(onMother ? {headNod: -0.06, headTurn: 12} : {})}} expr={rehE} />} // M13: eye-line up to the narrator's mother while they talk
           front={<Actor def={NARRATOR_MOTHER} x={1300} y={STALL.ground} turn={-45} pose={sw(c.f, d7a, POSES.standRelaxed, POSES.palmsOpen)} expr="gentle" />}
         />
       );
@@ -435,9 +435,16 @@ export const SEQ_A: ShotDef[] = [
             c={c}
             uid="s24"
             cam={{x: 1100, y: 1200, zoom: 2.0}}
-            back={<Actor def={MITHU} outfit="school" x={1120} y={STALL.platform} turn={-10} pose={posePath([[0, wipe], [15, {...wipe, armR: {...wipe.armR, out: 30}}], [30, wipe]], c.f % 30)} expr="determined" />}
+            back={<Actor def={MITHU} outfit="school" x={1120} y={STALL.platform} pose={c.f < cut - 28 ? posePath([[0, wipe], [15, {...wipe, armR: {...wipe.armR, out: 30}}], [30, wipe]], c.f % 30) : posePath([[0, {...POSES.strap, armR: {...POSES.strap.armR, elbow: 60, fwd: 40}}], [14, POSES.strap]], c.f - (cut - 28))} turn={c.f < cut - 28 ? -10 : -45} expr="determined" />} /* M14: bag goes onto the shoulder */
           />
         );
+      }
+      const gate = c.dur * 0.8;
+      if (c.f >= gate) {
+        // M14: he reaches the school gate as the first bell is due
+        const g = c.f - gate;
+        const gx = 200 + g * 13;
+        return <SchoolExteriorSet uid="s24g" cam={{x: 760, y: 1250, zoom: 1.0}} tod="morning" frame={c.g} actors={<><Students c={c} ground={SCHOOL.ground} n={3} x0={1100} x1={2400} seed={47} /><Actor def={MITHU} outfit="school" x={gx} y={SCHOOL.ground} turn={75} pose={run(g * 13)} expr="determined" /></>} />;
       }
       const f = c.f - cut;
       const x = 1100 - f * 14;

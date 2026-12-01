@@ -125,7 +125,11 @@ export const SEQ_B: ShotDef[] = [
       const w1 = dB('W02') - off;
       const lp = [[419, 424], [425, 429], [430, 435]].map(([a, b]) => seg(c.f, wA(a) - off, wB(b) - off, (t) => t));
       if (c.f < w1 + 10) return <Zm z={1 + 0.05 * seg(c.f, w0, w1)} cx={960} cy={500}>{<EssayInsert uid="s31" lineP={lp} stopped={c.f > w1} />}</Zm>;
-      return <Bench c={c} uid="s31" cam={{x: 1150, y: 1240, zoom: 3.6}} mithu={mithuSeat({expr: 'gentle', turn: -10, pose: POSES.sit})} desk={<><DeskBook /><OpenBook x={BENCH.narratorX} text="ইঞ্জিনিয়ার" /></>} />;
+      // M10: new angle — over Mithu's shoulder from the row behind, toward the board (was the same front-desk MCU)
+      const m = cproj(-2.7, 0.95, 4.28);
+      const b = cproj(-0.9, 1.7, 9.39);
+      const ots = {x: m.x * 0.5 + b.x * 0.5, y: m.y * 0.55 + b.y * 0.45, zoom: 1.9};
+      return <ClassWide c={c} uid="s31w" tod="neutral" board={<Chalk k="lesson" seed={7} />} cam={push(ots, 0.06, c.f - w1, c.dur - w1)} drop={(k) => k.X < -1.9 && k.Z < 4.0} />;
     },
   },
   {
@@ -255,7 +259,7 @@ export const SEQ_B: ShotDef[] = [
         case 4:
           return <ClassWide c={c} uid="s39d" cam={{x: 960, y: 430, zoom: 2.6}} board={<BoardSum />} />;
         default:
-          return <Stall c={c} uid="s39e" tod="afternoon" cam={{x: 1180, y: 1220, zoom: 1.7}} back={<Actor def={MITHU} outfit="school" x={1120} y={STALL.platform} turn={-30} pose={sw(lf, 30, pourAt(c.g), offer)} holdR={lf < 30 ? <Kettle s={0.55} y={-6} /> : <TeaCup s={0.8} y={6} />} expr="gentle" />} front={<Actor def={CUSTOMER_A} x={1450} y={STALL.ground} turn={-60} pose={lf > 30 ? {...POSES.standRelaxed, armR: {out: 10, fwd: 60, elbow: 30, hand: 'open', front: true}} : POSES.standRelaxed} talk={false} />} />;
+          return <Stall c={c} uid="s39e" tod="afternoon" cam={{x: 1180, y: 1220, zoom: 1.7}} back={<Actor def={MITHU} outfit="school" x={1120} y={STALL.platform} turn={-30} pose={sw(lf, 30, pourAt(c.g), offer)} holdR={lf < 30 ? <Kettle s={0.55} y={-6} /> : <TeaCup s={1.0} y={6} />} expr="gentle" />} front={<Actor def={CUSTOMER_A} x={1450} y={STALL.ground} turn={-60} pose={lf > 30 ? {...POSES.standRelaxed, armR: {out: 10, fwd: 60, elbow: 30, hand: 'open', front: true}} : POSES.standRelaxed} talk={false} />} />;
       }
     },
   },
@@ -293,7 +297,7 @@ export const SEQ_B: ShotDef[] = [
       const bob = Math.abs(Math.sin((c.f / 16) * Math.PI)) * 10;
       const cut = c.dur * 0.45;
       if (c.f < cut) return <SchoolExteriorSet uid="s43a" cam={{x: 900 + c.f * 14, y: 1280 + bob, zoom: 0.9}} tod="afternoon" frame={c.g} actors={<Students c={c} ground={SCHOOL.ground} n={4} x0={1200} x1={2600} seed={21} />} />;
-      return <BazaarSet uid="s43b" cam={{x: 800 + (c.f - cut) * 12, y: 1250 + bob, zoom: 0.85}} tod="afternoon" frame={c.g} actorsBack={<Actor def={HASHEM} x={1500} y={BAZAAR.shopFloor} turn={25} pose={POSES.standRelaxed} talk={false} />} actors={<Passers c={c} ground={BAZAAR.road + 40} n={5} x0={0} x1={4200} seed={12} />} />;
+      return <BazaarSet uid="s43b" cam={{x: -100 + (c.f - cut) * 18, y: 1250 + bob, zoom: 0.85}} tod="afternoon" frame={c.g} actorsBack={<Actor def={HASHEM} x={1500} y={BAZAAR.shopFloor} turn={25} pose={POSES.standRelaxed} talk={false} />} actors={<Passers c={c} ground={BAZAAR.road + 40} n={5} x0={0} x1={4200} seed={12} />} />;
     },
   },
   {

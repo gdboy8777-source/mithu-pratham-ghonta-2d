@@ -48,7 +48,7 @@ const Resolution: React.FC<{c: {g: number; f: number; dur: number; t: number}; c
         {mithu === false ? null : <Actor def={MITHU} outfit="school" x={1000} y={STALL.benchSeat + 12} anchor="hip" pose={writeSit} turn={35} shadow={false} expr="happy" holdL={<Book kind="personal" s={0.4} y={-10} />} {...mithu} />}
         {customers ? (
           <>
-            <Actor def={CUSTOMER_A} x={1640} y={STALL.ground} turn={-60} pose={{...POSES.standRelaxed, armR: {out: 10, fwd: 60, elbow: 90, hand: 'hold', front: true}}} holdR={<TeaCup s={0.8} y={6} />} talk={false} />
+            <Actor def={CUSTOMER_A} x={1640} y={STALL.ground} turn={-60} pose={{...POSES.standRelaxed, armR: {out: 10, fwd: 60, elbow: 90, hand: 'hold', front: true}}} holdR={<TeaCup s={1.0} y={6} />} talk={false} />
             <Actor def={CUSTOMER_B} x={1820} y={STALL.ground + 10} turn={-70} pose={POSES.standRelaxed} talk={false} />
           </>
         ) : null}
@@ -387,7 +387,10 @@ export const SEQ_D: ShotDef[] = [
   {
     shot: 105,
     tod: 'morning',
-    render: (c) => <Bench c={c} uid="s105" cam={camMove(BENCH.medium, {x: 1000, y: 1150, zoom: 1.3}, c.f, 0, c.dur)} mithu={mithuSeat({def: MITHU, outfit: 'clean', pose: writeSit, turn: -12, expr: 'gentle'})} desk={<><OpenBook x={BENCH.mithuX + 40} /><OpenBook x={BENCH.narratorX} /></>} />,
+    render: (c) => c.f >= c.dur * 0.5 ? (
+      // M10: closing shot cranes up into a high wide of the whole class — Mithu is just one of them now, on time
+      <ClassWide c={c} uid="s105w" board={<Chalk k="lesson" seed={11} />} cam={camMove({...cproj(-2.6, 0.9, 4.28), zoom: 2.4}, {x: 960, y: 520, zoom: 1.0}, c.f, c.dur * 0.5, c.dur, (t) => 1 - Math.pow(1 - t, 3))} />
+    ) : <Bench c={c} uid="s105" cam={camMove(BENCH.medium, {x: 1000, y: 1150, zoom: 1.3}, c.f, 0, c.dur * 0.5)} mithu={mithuSeat({def: MITHU, outfit: 'clean', pose: writeSit, turn: -12, expr: 'gentle'})} desk={<><OpenBook x={BENCH.mithuX + 40} /><OpenBook x={BENCH.narratorX} /></>} />,
   },
 ];
 void posePath;

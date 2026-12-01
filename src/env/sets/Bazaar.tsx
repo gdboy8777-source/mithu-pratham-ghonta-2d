@@ -42,6 +42,32 @@ export const BazaarSet: React.FC<SetProps> = ({uid = '', cam = BAZAAR.base, tod 
         <Tree x={2600} y={1450} s={1.2} seed={53} kind="palm" />
       </Layer>
       <Layer cam={cam} base={base} depth={1}>
+        {/* M15: two more distinct neighbours so the POV walk (SH43) never runs off the street or repeats a facade */}
+        <PlasterWall x={-1560} y={800} w={1160} h={640} color="#e3c9a8" seed={19} damp={0.5} chips={5} />
+        <CorrugatedTin x={-1500} y={1010} w={1040} h={200} color="#7d8a8f" ridge={18} seed={23} rust={0.5} horizontal />
+        <rect x={-1500} y={1210} width={1040} height={230} fill="#3b3330" stroke={INK} strokeWidth={2.5} />
+        {[0, 1, 2, 3, 4].map((i) => (
+          <g key={`hw${i}`}>
+            <rect x={-1460 + i * 200} y={1250 + (i % 2) * 30} width={120} height={150 - (i % 2) * 30} fill={['#9aa3a6', '#c07a3a', '#5c6f7a', '#b9a36a', '#7a8f6a'][i]} stroke={INK} strokeWidth={2} />
+            <line x1={-1460 + i * 200} y1={1300} x2={-1340 + i * 200} y2={1300} stroke={INK} strokeWidth={1.5} />
+          </g>
+        ))}
+        <SignBoard x={-1440} y={870} w={920} h={110} text="হার্ডওয়্যার" bg="#5a4a7a" size={54} />
+        <PlasterWall x={3360} y={700} w={1240} h={740} color="#d4dcc4" band="#c79a6a" bandH={90} seed={29} damp={0.6} chips={4} />
+        <rect x={3420} y={980} width={520} height={460} fill="#6b4b33" stroke={INK} strokeWidth={2.5} />
+        <rect x={4000} y={1000} width={540} height={300} fill="#bcd4dc" stroke={INK} strokeWidth={3} />
+        {[0, 1, 2].map((r) => (
+          <g key={`st${r}`}>
+            <rect x={3440} y={1040 + r * 120} width={480} height={10} fill="#4a3322" />
+            {Array.from({length: 9}).map((_, i) => (
+              <rect key={i} x={3450 + i * 52} y={1040 + r * 120 - 70 + (i % 2) * 10} width={38} height={70 - (i % 2) * 10} fill={['#efe6cf', '#2b6aa8', '#e0442e', '#f2c23c', '#2f8a57'][(i + r * 2) % 5]} stroke={INK} strokeWidth={1.2} />
+            ))}
+          </g>
+        ))}
+        {[4040, 4200, 4360].map((x, i) => (
+          <rect key={`wx${i}`} x={x} y={1150 - i * 20} width={130} height={130 + i * 20} rx={6} fill={['#e8d27a', '#c0392b', '#7aa0c8'][i]} stroke={INK} strokeWidth={2} opacity={0.85} />
+        ))}
+        <SignBoard x={3480} y={780} w={1000} h={120} text="লাইব্রেরি ও স্টেশনারি" bg="#2f6a5a" size={50} />
         {/* left neighbour: cloth shop */}
         <PlasterWall x={-400} y={720} w={1100} h={720} color="#d9c9a6" seed={11} damp={0.6} chips={4} />
         <rect x={-340} y={980} width={980} height={460} fill="#4c3a3a" stroke={INK} strokeWidth={2.5} />

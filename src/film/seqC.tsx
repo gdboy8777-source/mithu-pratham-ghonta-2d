@@ -93,7 +93,7 @@ const SirStall: React.FC<{c: {g: number; f: number; dur: number; t: number}; cam
         <Actor def={MITHU} outfit="school" x={1160} y={STALL.platform} turn={-35} pose={POSES.standRelaxed} expr="neutral" {...mithu} />
       </>
     }
-    front={<Actor def={CLASS_SIR} x={700} y={STALL.benchSeat + 12} anchor="hip" pose={cupLap} turn={60} shadow={false} expr="gentle" holdR={<TeaCup s={0.85} y={14} tea="milk" />} {...sir} />}
+    front={<Actor def={CLASS_SIR} x={700} y={STALL.benchSeat + 12} anchor="hip" pose={cupLap} turn={60} shadow={false} expr="gentle" holdR={<TeaCup s={1.0} y={14} tea="milk" />} {...sir} />}
   />
 );
 
@@ -154,7 +154,7 @@ export const SEQ_C: ShotDef[] = [
       const d33 = dA('D33') - off;
       const insert = c.f > c.dur * 0.35 && c.f < d33 - 8;
       if (insert) return <Stall c={c} uid="s61i" tod="afternoon" cam={{x: 1180, y: 1180, zoom: 4.0}} back={<Actor def={MITHU} outfit="school" x={1120} y={STALL.platform} turn={-20} pose={pourAt(c.g)} holdR={<Kettle s={0.55} y={-6} steam={0.6} />} />} front={<TeaCup x={1210} y={STALL.counterTop - 2} s={0.6} tea="milk" steam={0.7} />} />;
-      return <SirStall c={c} uid="s61" cam={push({x: 980, y: 1250, zoom: 1.45}, 0.04, c.f, c.dur)} sir={{holdR: c.f > d33 - 8 ? <TeaCup s={0.85} y={14} tea="milk" /> : undefined, pose: sw(c.f, d33 - 8, POSES.sit, cupLap)}} mithu={{pose: sw(c.f, d33 - 8, pourAt(c.g), POSES.standRelaxed), holdR: c.f > d33 - 8 ? undefined : <Kettle s={0.55} y={-6} />}} />;
+      return <SirStall c={c} uid="s61" cam={push({x: 980, y: 1250, zoom: 1.45}, 0.04, c.f, c.dur)} sir={{holdR: c.f > d33 - 8 ? <TeaCup s={1.0} y={14} tea="milk" /> : undefined, pose: sw(c.f, d33 - 8, POSES.sit, cupLap)}} mithu={{pose: sw(c.f, d33 - 8, pourAt(c.g), POSES.standRelaxed), holdR: c.f > d33 - 8 ? undefined : <Kettle s={0.55} y={-6} />}} />;
     },
   },
   {
@@ -357,7 +357,7 @@ export const SEQ_C: ShotDef[] = [
       }
       const f = c.f - cut;
       const m = 650 + cut * 4 + f * 4;
-      return <SchoolExteriorSet uid="s76b" hideFg cam={{x: m + 20, y: SCHOOL.ground - 60, zoom: 4.5}} tod="morning" frame={c.g} actors={<Actor def={MITHU} outfit="clean" x={m} y={SCHOOL.ground} turn={70} pose={walk(f * 4 + cut * 4, 110, POSES.strap)} lacesTied talk={false} />} />;
+      return <SchoolExteriorSet uid="s76b" hideFg cam={{x: m + 20, y: SCHOOL.ground - 60 + seg(f, 0, c.dur - cut) * 30, zoom: 4.5 + seg(f, 0, c.dur - cut) * 1.8}} /* m3: push in to the tied laces */ tod="morning" frame={c.g} actors={<Actor def={MITHU} outfit="clean" x={m} y={SCHOOL.ground} turn={70} pose={walk(f * 4 + cut * 4, 110, POSES.strap)} lacesTied talk={false} />} />;
     },
   },
   {
