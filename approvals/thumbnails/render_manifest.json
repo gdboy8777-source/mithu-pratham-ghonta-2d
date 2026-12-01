@@ -1,0 +1,26 @@
+{
+ "run_id": "46615823941",
+ "commit": "1766cc679b0b9b0a350115e68fa7f905f4175199",
+ "stills": [
+  {
+   "file": "TH1-bhor-charta.png",
+   "bytes": 861883,
+   "sha256": "1007a2cb51c6986c6d24f403905de5991dfd01a5bca24ef7d5a287196e63dcce"
+  },
+  {
+   "file": "TH2-protidin-deri.png",
+   "bytes": 734439,
+   "sha256": "9fb92c3ef59feed6490bbe5969a770a62c3100b7fee4abf2d427b3a68c1a5acf"
+  },
+  {
+   "file": "TH3-ammar-chokhe-pani.png",
+   "bytes": 778412,
+   "sha256": "1dcd3a5bfcd52b74b2f430a95b9e9c78ac45c21c585c2c19c079e4e135d601a2"
+  },
+  {
+   "file": "TH4-sobar-age.png",
+   "bytes": 688247,
+   "sha256": "25c2be84ad1a4a2e781ac6e3810e81863961c2f60446a0ed85e05ea5aab06960"
+  }
+ ]
+}
