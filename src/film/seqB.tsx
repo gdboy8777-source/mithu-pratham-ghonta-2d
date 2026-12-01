@@ -454,14 +454,14 @@ export const SEQ_B: ShotDef[] = [
     render: (c) => {
       const off = c.g - c.f;
       const rev = dB('D27') - off + 6;
-      if (c.f < rev) return <Meeting c={c} uid="s54" cam={push({x: 1250, y: 1120, zoom: 2.6}, 0.03, c.f, rev)} head={{turn: 30, pose: palm, expr: 'worried'}} />;
-      return <Meeting c={c} uid="s54b" cam={{x: 2000, y: 1160, zoom: 1.6}} head={{turn: 30, expr: 'neutral'}} rehana={{expr: 'sad', pose: POSES.headDown}} />;
+      if (c.f < rev) return <Meeting c={c} uid="s54" cam={push({x: 1300, y: 1215, zoom: 2.3}, 0.03, c.f, rev)} head={{turn: 30, pose: palm, expr: 'worried'}} />;
+      return <Meeting c={c} uid="s54b" cam={{x: 2000, y: 1215, zoom: 1.6}} head={{turn: 30, expr: 'neutral'}} rehana={{expr: 'sad', pose: POSES.headDown}} />;
     },
   },
   {
     shot: 55,
     tod: 'neutral',
-    render: (c) => <Meeting c={c} uid="s55" cam={c.g >= dA('D28') - 3 && c.g < dB('D28') + 6 ? mcu(1800, MEETING.floor, 170, {lead: 0.12}) : {x: 2050, y: 1140, zoom: 1.35}} t2={{turn: 45, pose: palm, expr: 'stern'}} rehana={{expr: exprAt([[0, 'sad'], [c.dur * 0.75, 'ashamed']], c.f), pose: POSES.headDown}} />,
+    render: (c) => <Meeting c={c} uid="s55" cam={c.g >= dA('D28') - 3 && c.g < dB('D28') + 6 ? mcu(1800, MEETING.floor, 170, {lead: 0.12}) : {x: 2050, y: 1210, zoom: 1.3}} t2={{turn: 45, pose: palm, expr: 'stern'}} rehana={{expr: exprAt([[0, 'sad'], [c.dur * 0.75, 'ashamed']], c.f), pose: POSES.headDown}} />,
   },
   {
     shot: 56,
