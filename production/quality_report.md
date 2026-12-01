@@ -124,3 +124,15 @@ Source of issues: 7 viewer screenshots of v1.1.0 supplied by the user.
 * Spot effects: buses (engine, horn, brake where the bus stops), school bell (SH98 / SH102), page flips (SH49), pen on paper (SH02, SH31, SH80), kettle set down.
 * Level: SFX RMS ≈ −41.6 dBFS vs speech ≈ −18.6 dBFS (≈ 23 dB below), extra −6 dB ducking whenever the narrator speaks, peak ≤ −12 dBFS.
 * Mix: `amix normalize=0` in `final-render.yml`; narration gain and timing untouched.
+
+---
+
+## v1.3.0 — quieter SFX + all remaining audit items
+
+- Code commit `561a18a`; render-segments run 46609335193 (20/20 segments, 21/21 jobs OK) → final-render run 46609773857.
+- Release: https://github.com/gdboy8777-source/mithu-pratham-ghonta-2d/releases/tag/v1.3.0
+- MP4: H.264 High 1920×1080, 30 fps, yuv420p, 26,610 frames, 887.0 s; AAC 48 kHz. 188,177,646 bytes.
+- SHA-256 `bbf1d7e61a09b594a7821271bd49314eb11dbf32b7939b8729d05f9d4e3f2168` (matches SHA256SUMS.txt on the downloaded file). `verify.json`: all 7 checks true.
+- Audio check (decoded release vs original narration): lag 0 samples, narration gain 0.996 (unity), SFX residual −45.8 dBFS (v1.2.0: −41.4 dBFS → ≈4.4 dB quieter; ≈25–28 dB below speech), duck −6 dB under speech unchanged.
+- Visual fixes: every hand-held tea cup 1.0 (user screenshot); M10 new classroom angles (SH31 OTS, SH93, SH95, SH98, SH105 crane-up); M13 SH15 eye-line; M14 missing beats (SH01, 16, 24 bag + gate, 27, 32, 34, 48, 67, 84 hand on head, 95 Sumon seated); M15 passers in SH20/38/43/60 + two new bazaar shops; m3 SH76 lace push-in; m7 SH19 side view; m8 register continuity; m9 seated parents with lowered framing.
+- QA: tsc clean; dense smoke 0 problems; remote previews v13b, v13c, v13d, v13e, v13f, v13g reviewed; 9 frames from the released MP4 spot-checked.

@@ -130,3 +130,22 @@ Severity: 🔴 **Critical** = a story/logic error any viewer will notice · 🟠
 | **Deferred to a later round** | M10 (new classroom angles), M14 (missing beats), the rest of M15 (bazaar tiling, SH20/38/43/60), m3, m7, m9, and m12 (ambience/music — needs your approval). |
 
 Locked shot timing and the original audio are unchanged.
+
+---
+
+## v1.3.0 fix status (remote previews v13b–v13g)
+
+| Group | Status |
+|---|---|
+| M10 | **Fixed**: new classroom angles — SH31 over-the-shoulder from the row behind toward the board, SH93 camera move to the board, SH95 front MCU of seated Sumon, SH98 empty-classroom entrance, SH105 crane-up into a high wide. The narrator-desk dialogue shots (SH05/06/09/10/25/30/32) keep the POV desk because the narrator speaks from that seat. |
+| M13 | **Fixed** SH15: Rehana turns and lifts her head to the narrator's mother while they talk. |
+| M14 | **Fixed**: SH01 sixty-cups montage + "৬০ কাপ"; SH16 wake-up; SH24 bag onto the shoulder → reaches the school gate; SH27 bigger study book; SH32 Rehana sleeping a little longer; SH34 exam papers, board text, ends on the empty seat; SH48 notebook held out toward the POV; SH67 Naim MCU; SH84 mother's hand on Mithu's head; SH95 Sumon seated beside the teacher. |
+| M15 | **Fixed**: passers-by in SH20/38/43/60 (one speed per direction so they never bunch); bazaar gets two more distinct shops (hardware, library/stationery) so SH43 never repeats or runs off the street. |
+| m3 | **Fixed**: natural curved grass blades; SH76 pushes in to the tied laces. |
+| m7 | **Fixed**: SH19 side view of the milk pan, leaves falling from the spoon. |
+| m8 | **Fixed**: register history continuous (earlier absent dashes kept; উপস্থিত / দেরি only where the ink is late). |
+| m9 | **Fixed**: parents seated on a bench in SH52–56; the second woman is a seated parent; framing lowered so nobody is cut at the bottom; she no longer pokes into Rehana's close-ups. |
+| m12 | **Done** (approved): procedural low-level SFX, lowered again in v1.3 (≈28 dB below speech). |
+| Tea cups (user screenshot) | every hand-held cup now 1.0 (was 0.8 / 0.85). |
+
+All audit groups are now closed. Locked shot timing and the original narration are unchanged.
