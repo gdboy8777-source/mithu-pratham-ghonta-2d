@@ -23,7 +23,8 @@ const pour: Pose = {armR: {out: 14, fwd: 40, elbow: 50, hand: 'hold', front: tru
 const pourTilt: Pose = {armR: {out: 18, fwd: 55, elbow: 35, hand: 'hold', front: true, handRot: -25}, armL: {out: 10, fwd: 42, elbow: 72, hand: 'hold', front: true}, lean: 8};
 const pourAt = (g: number, seed = 0): Pose => mixPose(pour, pourTilt, (1 + osc(g, 36, seed)) / 2);
 const resultPaper = <rect x={-30} y={-60} width={60} height={80} fill="#fbf6ea" stroke={INK} strokeWidth={2} />;
-const handOnHead: Pose = {armR: {out: 34, fwd: 40, elbow: 70, hand: 'open', front: true}, armL: {out: 8, fwd: 30, elbow: 70, hand: 'hold', front: true}};
+// M14: the hand really rests ON Mithu's head (raised forward arm, open palm)
+const handOnHead: Pose = {armR: {out: 18, fwd: 112, elbow: 28, hand: 'open', front: true, handRot: 20}, armL: {out: 8, fwd: 30, elbow: 70, hand: 'hold', front: true}};
 const writeSit: Pose = POSES.sitWrite;
 
 /** Sumon at the classroom door (screen-right), same spot as Mithu in shot 4 (axis lock). */
@@ -116,7 +117,7 @@ export const SEQ_D: ShotDef[] = [
       const d52b = dB('D52') - off;
       // M1: Rehana MCU for D52, then the family two-shot
       const cam = c.f >= d52 - 3 && c.f < d52b + 8 ? mcu(1460, HOME.floor, 152, {lead: -0.13}) : camPath([[0, {x: 1420, y: 1180, zoom: 1.35}], [d52, {x: 1500, y: 1080, zoom: 2.0}], [c.dur, {x: 1530, y: 1060, zoom: 2.5}]], c.f);
-      return <HomeSet uid="s84" cam={cam} tod="day" window="day" lamp={false} actors={<><Actor def={MOU} x={1180} y={HOME.floor} turn={30} expr="happy" /><Actor def={REHANA} x={1460} y={HOME.floor} turn={40} expr={exprAt([[0, 'crying'], [dB('D52') - off, 'gentle']], c.f)} pose={sw(c.f, d52 - 20, POSES.holdFront, handOnHead)} holdL={resultPaper} /><Actor def={MITHU} outfit="school" x={1620} y={HOME.floor} turn={-45} expr={exprAt([[0, 'proud'], [d52, 'gentle']], c.f)} pose={c.f > d52 + 30 ? {...POSES.stand, armR: {out: 30, fwd: 50, elbow: 60, hand: 'hold', front: true}} : POSES.stand} /></>} />;
+      return <HomeSet uid="s84" cam={cam} tod="day" window="day" lamp={false} actors={<><Actor def={MOU} x={1180} y={HOME.floor} turn={30} expr="happy" /><Actor def={REHANA} x={1460} y={HOME.floor} turn={40} expr={exprAt([[0, 'crying'], [dB('D52') - off, 'gentle']], c.f)} pose={sw(c.f, d52 - 20, POSES.holdFront, handOnHead)} holdL={resultPaper} /><Actor def={MITHU} outfit="school" x={1585} y={HOME.floor} turn={-45} expr={exprAt([[0, 'proud'], [d52, 'gentle']], c.f)} pose={c.f > d52 + 30 ? {...POSES.stand, armR: {out: 30, fwd: 50, elbow: 60, hand: 'hold', front: true}} : POSES.stand} /></>} />;
     },
   },
   {

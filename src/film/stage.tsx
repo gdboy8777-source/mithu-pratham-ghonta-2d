@@ -326,7 +326,7 @@ export const Passers: React.FC<{c: Ctx; ground: number; n?: number; x0?: number;
       {Array.from({length: n})
         .map((_, i) => {
           const dir = (i + seed) % 2 ? 1 : -1;
-          const sp = 3.0 + hash(seed * 5 + i) * 1.2;
+          const sp = dir > 0 ? 3.5 : 3.1; // one speed per direction: same-way walkers never bunch up
           const phase = (i / n) * span + hash(seed * 13 + i) * (span / n) * 0.4;
           const d = (((phase + dir * c.g * sp) % span) + span) % span;
           const dy = (i % 2 ? lane : -lane * 0.6) + hash(seed + i * 3) * 10;

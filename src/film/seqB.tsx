@@ -45,12 +45,12 @@ const teachers = (o: {head?: Partial<React.ComponentProps<typeof Actor>>; sir?: 
   </>
 );
 /** m9: the parents SIT on the bench (Rehana stands only while she walks in, SH52). */
-export const SEAT_DY = 76; // seated head drop vs standing — every Rehana close-up camera adds this
+export const SEAT_DY = 120; // seated head drop vs standing — every Rehana close-up camera adds this
 const parents = (rx: number, o: Partial<React.ComponentProps<typeof Actor>> = {}, stand = false) => {
   const seatPose = (p?: Pose): Pose => ({...POSES.sit, armR: p?.armR ?? POSES.sit.armR, armL: p?.armL ?? POSES.sit.armL, headNod: p?.headNod, headTurn: p?.headTurn, shoulderSlump: p?.shoulderSlump});
   return (
     <>
-      <Actor def={NARRATOR_MOTHER} x={2600} y={stand ? MEETING.floor + 120 : MEETING.parentSeat} anchor={stand ? 'feet' : 'hip'} pose={stand ? undefined : POSES.sit} turn={-40} expr="worried" talk={false} shadow={stand} />
+      <Actor def={NARRATOR_MOTHER} x={stand ? 2600 : 2700} y={stand ? MEETING.floor + 120 : MEETING.parentSeat} anchor={stand ? 'feet' : 'hip'} pose={stand ? undefined : POSES.sit} turn={-40} expr="worried" talk={false} shadow={stand} />
       {stand ? <Actor def={REHANA} outfit="meeting" x={rx} y={MEETING.floor + 120} turn={-40} expr="sad" {...o} /> : <Actor def={REHANA} outfit="meeting" x={rx} turn={-40} expr="sad" {...o} y={MEETING.parentSeat} anchor="hip" pose={seatPose(o.pose as Pose | undefined)} shadow={false} />}
     </>
   );
@@ -167,8 +167,9 @@ export const SEQ_B: ShotDef[] = [
         return {X: X + 0.2, Z: Z, node: <g key={k}><path d={`M${q(0, 0.06)} L${q(0.38, 0.06)} L${q(0.4, 0.36)} L${q(0.02, 0.36)} Z`} fill="#fbf6ea" stroke={INK} strokeWidth={1.2} />{blank ? null : <path d={`M${q(0.06, 0.14)} L${q(0.3, 0.14)} M${q(0.06, 0.22)} L${q(0.26, 0.22)}`} stroke="#3a3f6a" strokeWidth={1} opacity={0.6} />}</g>};
       };
       const papers = [[-1.75, 4.7], [1.05, 4.7], [2.3, 4.7], [-3.0, 3.5], [-1.75, 3.5], [1.05, 3.5], [-3.0, 5.9], [-1.75, 5.9], [1.05, 5.9], [2.3, 5.9], [-3.0, 7.1], [2.3, 3.5]].map(([X, Z], i) => sheet(X, Z, `p${i}`, false));
-      const cam = camPath([[0, {x: 700, y: 640, zoom: 1.7}], [c.dur * 0.5, {x: 640, y: 660, zoom: 1.8}], [c.dur, {x: 330, y: 640, zoom: 2.6}]], c.f);
-      return <ClassWide c={c} uid="s34" tod="neutral" board={board} cam={cam} empty extra={[sheet(-3.0, 4.7, 'mithu'), ...papers, inClass(TEACHER2, x, 8.2, {turn: keyAt([[0, -80], [c.dur, -100]], c.f), pose: walk(c.f * 6, 110, POSES.holdFront), holdR: <rect x={-24} y={-30} width={48} height={40} fill="#fbf6ea" stroke={INK} strokeWidth={2} />, talk: false})]} />;
+      const endP = seg(c.f, c.dur * 0.55, c.dur);
+      const cam = camPath([[0, {x: 700, y: 640, zoom: 1.7}], [c.dur * 0.55, {x: 640, y: 660, zoom: 1.8}], [c.dur, {x: 300, y: 610, zoom: 2.5}]], c.f);
+      return <ClassWide c={c} uid="s34" tod="neutral" board={board} cam={cam} empty drop={(k) => endP > 0 && k.X < -1.9 && k.Z < 4.3} extra={[sheet(-3.0, 4.7, 'mithu'), ...papers, inClass(TEACHER2, x, 8.2, {turn: keyAt([[0, -80], [c.dur, -100]], c.f), pose: walk(c.f * 6, 110, POSES.holdFront), holdR: <rect x={-24} y={-30} width={48} height={40} fill="#fbf6ea" stroke={INK} strokeWidth={2} />, talk: false})]} />;
     },
   },
   {
@@ -354,8 +355,7 @@ export const SEQ_B: ShotDef[] = [
         const lensOffer: Pose = {armR: {out: 12, fwd: 82, elbow: 18, hand: 'hold', front: true}, armL: {out: 12, fwd: 80, elbow: 20, hand: 'hold', front: true}};
         return (
           <g>
-            <Stall c={c} uid="s48c" tod="rain" rain cam={push({x: 1160, y: 1095, zoom: 3.2}, 0.06, c.f - close, c.dur - close)} back={<Actor def={MITHU} outfit="shop" x={1160} y={STALL.platform} turn={0} pose={sw(c.f - close, 7, offer, lensOffer, 12)} holdR={<Book kind="maths" s={0.62} y={-30} />} blisters expr="gentle" />} />
-            <PovHands y={300 * (1 - seg(c.f, c.dur - 24, c.dur - 4))} />
+            <Stall c={c} uid="s48c" tod="rain" rain cam={push({x: 1170, y: 1255, zoom: 2.9}, 0.06, c.f - close, c.dur - close)} back={<Actor def={MITHU} outfit="shop" x={1160} y={STALL.platform} turn={0} pose={sw(c.f - close, 7, offer, lensOffer, 12)} holdR={<Book kind="maths" s={0.62} y={-30} />} blisters expr="gentle" />} />
           </g>
         );
       }
